@@ -145,7 +145,7 @@ export function resolveRef(ref: string, d: Awaited<ReturnType<typeof load>>) {
   const [col, id] = ref.includes(':') ? ref.split(':') : ['publications', ref];
   if (col === 'opeds') {
     const o = d.opeds.find((x) => x.id === id);
-    return o && { title: o.data.title, href: o.data.outletUrl ?? '/insights/op-eds', external: Boolean(o.data.outletUrl), meta: `${o.data.outlet} · ${monthYear(o.data.date)}`, type: o.data.kind };
+    return o && { title: o.data.title, href: o.data.outletUrl ?? (o.data.body ? `/insights/op-eds/${o.id}` : '/insights/op-eds'), external: Boolean(o.data.outletUrl), meta: `${o.data.outlet} · ${monthYear(o.data.date)}`, type: o.data.kind };
   }
   const p = d.publications.find((x) => x.id === id);
   return p && { title: p.data.title, href: url.publication(p.id), external: false, meta: `${p.data.publisher}${p.data.year ? ` · ${p.data.year}` : ''}`, type: p.data.type };

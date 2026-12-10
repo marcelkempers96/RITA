@@ -17,8 +17,8 @@ const pub = d.publications.find((p) => !p.data.featured && p.data.year === Math.
 const insight = d.insights[0];
 const oped = d.opeds[0];
 const latest = [
-  { date: oped.data.date, href: oped.data.outletUrl ?? '/insights/op-eds', external: Boolean(oped.data.outletUrl), title: oped.data.title,
-    code: oped.data.programme, label: [TYPE_LABEL[oped.data.kind], oped.data.outlet], meta: `${authorLine(oped.data.authors)} · ${monthYear(oped.data.date)}`, shot: 'Factory floor' },
+  { date: oped.data.date, href: oped.data.outletUrl ?? (oped.data.body ? `/insights/op-eds/${oped.id}` : '/insights/op-eds'), external: Boolean(oped.data.outletUrl), title: oped.data.title,
+    code: oped.data.programme, label: [TYPE_LABEL[oped.data.kind], oped.data.outlet], meta: `${authorLine(oped.data.authors)} · ${monthYear(oped.data.date)}`, shot: 'Factory floor', image: oped.data.image, alt: oped.data.imageAlt },
   { date: insight.data.date ?? `${insight.data.year}-10`, href: url.insight(insight.id), external: false, title: insight.data.title,
     code: insight.data.programme, label: ['Policy Insight', `No. ${insight.data.number}`], meta: `${fullName('Ndubuisi')} · ${insight.data.year}`, shot: 'Policymakers' },
   { date: String(pub.data.year), href: url.publication(pub.id), external: false, title: pub.data.title,

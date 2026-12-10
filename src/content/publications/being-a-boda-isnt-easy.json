@@ -1,5 +1,5 @@
 {
-  "title": "Being a boda isn’t easy",
+  "title": "Being a boda isn’t easy: navigating legacy infrastructure and lock-in in electric mobility transitions. The case of Roam in Kenya",
   "type": "thesis",
   "programmes": [
     "INN"
@@ -9,8 +9,24 @@
   ],
   "authorOrderConfirmed": true,
   "publisher": "Delft University of Technology, MSc thesis",
-  "year": null,
+  "year": 2026,
   "regions": [
     "East Africa"
+  ],
+  "externalUrl": "https://repository.tudelft.nl/record/uuid:dfa4fc5c-81c4-43a2-a7a0-0c9ee494a7d1",
+  "award": "Winner, REmagine Master Thesis Award 2026 (Sustainable Economy)",
+  "summary": "Electric motorcycles already earn Kenyan boda boda riders more than petrol ones, yet they remain a small share of new bikes. Using Roam, a Swedish-Kenyan electric motorcycle maker, as a case, the thesis maps what locks the petrol system in place and how a new company works around it.",
+  "whyItMatters": "Boda bodas are Kenya’s largest informal transport employer, with about 1.8 million riders. Knowing which barriers firms can remove, and which need public action, shows where policy and finance should go first.",
+  "methods": "Qualitative case study. 23 semi-structured interviews in Nairobi (January to March 2026) with electric and petrol riders, mechanics, Roam staff, a financier and a policy expert; document analysis and field observation; 330 coded extracts across six lock-in domains.",
+  "keyFindings": [
+    "21 barriers across six domains; charging scarcity ranks highest and was the only one raised by every stakeholder group.",
+    "Barriers reinforce each other: charging gaps cut income, which strains loan repayments and delays repairs.",
+    "Roam’s 16 strategies sort into bypass, repurpose and weaken; they succeed where the strategy matches how hard the barrier is.",
+    "Kenya’s pathway is bounded leapfrogging: leaps where barriers are soft (mobile-money finance, peer learning), building where they are hard (charging, institutions)."
+  ],
+  "note": "MSc Management of Technology. Supervisors: Gideon Ndubuisi and Linda Kamp.",
+  "sources": [
+    "https://repository.tudelft.nl/record/uuid:dfa4fc5c-81c4-43a2-a7a0-0c9ee494a7d1",
+    "https://remagine.sshraad.nl/#/en/laureates/marcel-kempers.html"
   ]
 }

@@ -163,6 +163,8 @@ const opeds = defineCollection({
     programme: programmeCode.optional(),
     summary: z.string().optional(),
     image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    imageCredit: z.string().optional(),
     note: z.string().optional(),
     body: z.string().optional(), // on-site text (RITA blogs); external pieces use outletUrl
     keyPoints: z.array(z.string()).default([]),
