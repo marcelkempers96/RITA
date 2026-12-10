@@ -287,3 +287,9 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
 
 /* Contrast: --mute fails 4.5:1 on sand, so secondary text on sand uses --mute-2. */
 .bg-sand .mute, .box-sand .mute, .bg-sand .card-meta, .box-sand .card-meta, .bg-sand .hint, .box-sand .hint { color: var(--mute-2); }
+
+/* Sections built as photo + text: when there is no photo, the text spans the page on the normal grid. */
+.split:not(:has(.ph)) { display: block !important; }
+.split:not(:has(.ph)) > .split-text { max-width: calc(var(--max) + 2 * var(--pad)) !important; margin: 0 auto; padding-left: var(--pad) !important; padding-right: var(--pad) !important; }
+.person:not(:has(.ph)) { border-top: 5px solid var(--c, var(--ink)); padding-top: 14px; }
+.split:not(:has(.ph)) > .split-text > * { max-width: 760px; }

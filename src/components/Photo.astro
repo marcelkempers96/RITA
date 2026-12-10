@@ -1,7 +1,7 @@
 ---
 // Photo slot. Resolves its `shot` (or the programme `code`, for generic slots) through src/lib/photos.ts and
 // renders a responsive <picture> (AVIF/WebP, srcset) with the credit overlaid bottom-left. If no photo is
-// available yet it renders a ▣ placeholder captioned with the shot needed (ASSETS-CHECKLIST §4).
+// available it renders nothing (no blank placeholders).
 // Pass `src` + `alt` (+ `credit`) to override with a specific image; alt text is required for real images.
 import { Picture } from 'astro:assets';
 import { resolvePhoto } from '../lib/photos';
@@ -12,22 +12,20 @@ const locals = Astro.locals as { usedPhotos?: Set<string> };
 locals.usedPhotos ??= new Set();
 const photo = !src && kind !== 'Portrait' ? resolvePhoto(shot, code, seed ?? Astro.url.pathname, locals.usedPhotos) : undefined;
 ---
-<div class:list={['ph', cls, { 'ph-top': top, 'ph-real': src || photo }]} style={`--ar:${ratio}`}>
+{(src || photo) && <div class:list={['ph', cls, { 'ph-top': top, 'ph-real': true }]} style={`--ar:${ratio}`}>
   {photo ? (
     <>
       <Picture src={photo.image} alt={photo.alt} formats={['avif', 'webp']} widths={[480, 800, 1280, 1600]} sizes={sizes} quality={60}
         loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
       {photo.credit && <span class="ph-cap credit">{photo.credit}</span>}
     </>
-  ) : src ? (
+  ) : (
     <>
       <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       {credit && <span class="ph-cap credit">{credit}</span>}
     </>
-  ) : (
-    <span class="ph-cap" aria-hidden="true">▣ {kind} · {shot}</span>
   )}
-</div>
+</div>}
 <style>
   .ph-real { background-image: none; }
   .ph-real :global(picture) { display: contents; }

@@ -106,7 +106,7 @@ export const FAQ: [string, string][] = [
   ['Can I submit more than one abstract?', 'You can present one paper. You can co-author others, as long as a different author presents each.'],
   ['Can I present online?', 'In-person presentation is preferred. A limited number of online slots exist for presenters who cannot travel, for example because of visa delays. Say so when you submit.'],
   ['Will you help with visas?', 'Yes. Accepted presenters receive an invitation letter on request. Apply early: South African visas can take several weeks.'],
-  ['Who reviews the abstracts?', 'The scientific committee, chaired by RITA’s programme leads. Each abstract gets at least two independent reviews.'],
+  ['Who reviews the abstracts?', 'The scientific committee, chaired by RITA’s programme lead. Each abstract gets at least two independent reviews.'],
   ['Can I change my abstract after submitting?', 'Yes, until the deadline. Open it in the RITA Studio, edit and resubmit.'],
   ['What happens to accepted papers?', 'They are presented in a themed session with a discussant. Strong full papers are invited to the RITA Working Paper Series and the planned special issue.'],
 ];

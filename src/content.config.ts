@@ -79,7 +79,7 @@ const people = defineCollection({
   schema: z.object({
     ...base,
     name: z.string(),
-    group: z.enum(['lead', 'fellow', 'associate', 'alumni', 'staff']),
+    group: z.enum(['lead', 'contributor', 'fellow', 'associate', 'alumni', 'staff']),
     role: z.string(),
     base: z.string(),
     focus: z.string(),

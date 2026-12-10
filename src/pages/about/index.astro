@@ -8,7 +8,7 @@ import SubNav from '../../components/about/SubNav.astro';
 import { load } from '../../lib/content';
 
 const d = await load();
-const leads = d.people.filter((p) => p.data.group === 'lead');
+const leads = [...d.people.filter((p) => p.data.group === 'lead'), ...d.people.filter((p) => p.data.group === 'contributor')];
 const fellows = d.people.filter((p) => p.data.group === 'fellow').slice(0, 2);
 const academic = d.partners.filter((p) => p.data.kind === 'academic').slice(0, 4);
 const funders = d.partners.filter((p) => p.data.trackRecord).slice(0, 2);
@@ -27,12 +27,6 @@ const values = ['Evidence first', 'Africa-led', 'Independent', 'Open (publish op
     crumbs={[['About']]}
   />
   <SubNav />
-
-  <section class="section">
-    <div class="wrap">
-      <Photo shot="Team / fieldwork" ratio="12 / 5" />
-    </div>
-  </section>
 
   <section class="section ruled">
     <div class="wrap">
@@ -85,7 +79,6 @@ const values = ['Evidence first', 'Africa-led', 'Independent', 'Open (publish op
       <ul class="grid g4 nolist">
         {leads.map((p) => <li><PersonCard person={p} /></li>)}
         {fellows.map((p) => <li><PersonCard person={p} /></li>)}
-        {Array.from({ length: Math.max(0, 4 - leads.length - fellows.length) }).map(() => <li><PersonCard placeholder="Fellow" /></li>)}
       </ul>
     </div>
   </section>

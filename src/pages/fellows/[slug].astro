@@ -35,7 +35,7 @@ const links = [
   ['Personal site', p.links.site],
 ] as const;
 const missing = links.filter(([, href]) => !href).map(([l]) => l);
-const groupLabel: Record<string, string> = { lead: 'Programme lead', fellow: 'Fellow', associate: 'Associate', alumni: 'Alumni', staff: 'Staff' };
+const groupLabel: Record<string, string> = { lead: 'Programme lead', contributor: 'Contributor', fellow: 'Fellow', associate: 'Associate', alumni: 'Alumni', staff: 'Staff' };
 const ld = {
   '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.role, description: p.bio,
   workLocation: p.base, knowsAbout: p.focusTags, award: p.awards,
@@ -49,10 +49,12 @@ const ld = {
   <span hidden data-pagefind-meta="type">Person</span>
   <div class="wrap"><Crumbs items={[['Fellows', '/fellows'], [p.name]]} /></div>
 
-  <section class="profile">
-    <div class:list={['portrait', `c-${code}`]}>
-      <Photo shot="Natural light" kind="Portrait" ratio="4 / 5" src={p.portrait} alt={`Portrait of ${p.name}`} eager />
-    </div>
+  <section class:list={['profile', { 'no-portrait': !p.portrait }]}>
+    {p.portrait && (
+      <div class:list={['portrait', `c-${code}`]}>
+        <Photo shot="Natural light" kind="Portrait" ratio="4 / 5" src={p.portrait} alt={`Portrait of ${p.name}`} eager />
+      </div>
+    )}
     <div class="intro">
       <p class="label mute">{p.group === 'staff' ? p.role : groupLabel[p.group] ?? p.role}{p.base && <><span class="sep">·</span>{p.base}</>}</p>
       <h1 class="h1 mt-16">{p.name}</h1>
@@ -140,6 +142,9 @@ const ld = {
 <style>
   .profile { display: grid; grid-template-columns: 1fr 2fr; border-top: 1px solid var(--line); margin-top: 24px; }
   .portrait { border-right: 8px solid var(--c); }
+  .profile.no-portrait { grid-template-columns: 1fr; }
+  .profile.no-portrait .intro { width: 100%; max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+  .profile.no-portrait .intro > * { max-width: 760px; }
   .portrait :global(.ph) { height: 100%; }
   .intro { padding: 56px 64px; max-width: 820px; }
   .bio { color: var(--mute-2); }

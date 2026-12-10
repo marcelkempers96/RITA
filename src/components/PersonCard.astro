@@ -4,7 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 interface Props { person?: CollectionEntry<'people'>; placeholder?: string; headingLevel?: 2 | 3 }
 const { person, placeholder = 'Fellow', headingLevel = 3 } = Astro.props;
 const H = `h${headingLevel}` as 'h2' | 'h3';
-const groupLabel: Record<string, string> = { lead: 'Programme lead', fellow: 'Fellow', associate: 'Associate', alumni: 'Alumni', staff: 'Staff' };
+const groupLabel: Record<string, string> = { lead: 'Programme lead', contributor: 'Contributor', fellow: 'Fellow', associate: 'Associate', alumni: 'Alumni', staff: 'Staff' };
 ---
 {person ? (
   <a class:list={['person', `c-${person.data.programmes[0] ?? 'INN'}`]} href={`/fellows/${person.id}`}>

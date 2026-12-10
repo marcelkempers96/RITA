@@ -8,7 +8,8 @@ import { load } from '../../lib/content';
 const d = await load();
 // Only people who have given consent are listed (load() filters on consentToList).
 const groups = [
-  { key: 'leads', group: 'lead', title: 'Programme leads' },
+  { key: 'leads', group: 'lead', title: 'Programme lead' },
+  { key: 'contributors', group: 'contributor', title: 'Contributors' },
   { key: 'fellows', group: 'fellow', title: 'Fellows' },
   { key: 'associates', group: 'associate', title: 'Associates' },
   { key: 'alumni', group: 'alumni', title: 'Alumni' },
@@ -31,13 +32,13 @@ const leads = groups[0].people;
 
   <section class="section" data-group-section="leads" aria-labelledby="g-leads">
     <div class="wrap">
-      <h2 id="g-leads" class="h2 mb-32">Programme leads</h2>
+      <h2 id="g-leads" class="h2 mb-32">Programme lead</h2>
       <ul class="grid g2 nolist">
         {leads.map((p) => (
           <li>
             <a class:list={['person lead', `c-${p.data.programmes[0] ?? 'INN'}`]} href={`/fellows/${p.id}`}>
               <Photo shot={p.data.name} kind="Portrait" ratio="4 / 5" src={p.data.portrait} alt={`Portrait of ${p.data.name}`} />
-              <span class="label mute">{p.data.role}<span class="sep">·</span>{p.data.base}</span>
+              <span class="label mute">{p.data.role}{p.data.base && <><span class="sep">·</span>{p.data.base}</>}</span>
               <h3 class="person-name">{p.data.name}</h3>
               <span class="mute small">{p.data.focus}</span>
             </a>
@@ -54,14 +55,7 @@ const leads = groups[0].people;
         {g.people.length ? (
           <ul class="grid g4 nolist">{g.people.map((p) => <li><PersonCard person={p} /></li>)}</ul>
         ) : (
-          <>
-            <p class="mute">No one listed yet.</p>
-            {g.key === 'fellows' && (
-              <ul class="grid g4 nolist mt-32" aria-hidden="true">
-                {Array.from({ length: 4 }).map(() => <li><PersonCard placeholder="Fellow" /></li>)}
-              </ul>
-            )}
-          </>
+          <p class="mute">No one listed yet.</p>
         )}
       </div>
     </section>
@@ -86,7 +80,7 @@ const leads = groups[0].people;
     tabs.forEach((t) => (t.dataset.group === group ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
     sections.forEach((s) => (s.hidden = group !== 'all' && s.dataset.groupSection !== group));
   }
-  const valid = ['leads', 'fellows', 'associates', 'alumni'];
+  const valid = ['leads', 'contributors', 'fellows', 'associates', 'alumni'];
   const initial = new URLSearchParams(location.search).get('group') ?? 'all';
   apply(valid.includes(initial) ? initial : 'all');
   tabs.forEach((t) => t.addEventListener('click', (e) => {

@@ -99,7 +99,7 @@ export const COLLECTIONS: Record<string, { label: string; singular: string; titl
   people: {
     label: 'People', singular: 'person', titleKey: 'name', fields: [
       { key: 'name', label: 'Name', type: 'text', required: true },
-      { key: 'group', label: 'Group', type: 'select', options: ['lead', 'fellow', 'associate', 'alumni', 'staff'], required: true },
+      { key: 'group', label: 'Group', type: 'select', options: ['lead', 'contributor', 'fellow', 'associate', 'alumni', 'staff'], required: true },
       { key: 'role', label: 'Role', type: 'text', required: true },
       { key: 'base', label: 'Base (city)', type: 'text' },
       { key: 'focus', label: 'Focus (one line)', type: 'text' },

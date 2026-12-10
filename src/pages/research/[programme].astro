@@ -86,7 +86,6 @@ const shortOutlet = (o: string) => o.replace(/^([A-Z][A-Z-]+),.*$/, '$1').replac
       <h2 class="h2 mb-32">People</h2>
       <ul class="grid g4 nolist">
         {people.map((x) => <li><PersonCard person={x} /></li>)}
-        {Array.from({ length: Math.max(0, 4 - people.length) }).map(() => <li><PersonCard placeholder="Fellow" /></li>)}
       </ul>
     </div>
   </section>
