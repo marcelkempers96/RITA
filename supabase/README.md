@@ -79,14 +79,9 @@ To change a secret later: `select vault.update_secret((select id from vault.secr
 
 ## How content flows
 
-```
-Studio edit ─► public.content (Supabase) ─► "Publish website" ─► site rebuild reads published rows ─► live
-```
+The website's content (research, insights, blogs, people, programmes, events, opportunities) comes only from the JSON files in `src/content/`. Those files are the final versions. Change them in the repository and push; Vercel rebuilds the site.
 
-- Drafts (status *draft*) never appear on the site.
-- Every save is kept in `content_revisions`, so any change can be rolled back.
-- If Supabase is unreachable during a build, the site builds from the JSON files in `src/content/` instead. A single invalid item is skipped and named in the build log; the rest of the site still publishes.
-- To refresh the JSON fallback from Supabase later, export the `content` table, or ask a developer to add an export script.
+Supabase is no longer used for site content. The `public.content` table and the Studio's content editor do not change the website.
 
 ## Tables
 
