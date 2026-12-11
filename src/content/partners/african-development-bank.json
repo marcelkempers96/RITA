@@ -6,6 +6,8 @@
   "trackRecord": true,
   "order": 7,
   "logoPermission": {
-    "granted": false
-  }
+    "granted": true,
+    "date": "2026-12-12"
+  },
+  "logo": "/partners/african-development-bank.png"
 }
