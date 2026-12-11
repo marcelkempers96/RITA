@@ -162,5 +162,7 @@ const track = d.partners.filter((p) => p.data.trackRecord);
     .hero-feature :global(.hero-photo) { min-height: 240px; }
     .split :global(.split-photo) { min-height: 240px; }
     .split-text { padding: 48px var(--pad); }
+    .hero-feature:not(:has(.ph)) .feature-box { padding: 40px var(--pad); }
+    .hero-feature:not(:has(.ph)) .feature-title { font-size: 28px; }
   }
 </style>
