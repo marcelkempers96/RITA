@@ -1,12 +1,12 @@
 {
   "title": "Marcel Kempers",
   "name": "Marcel Kempers",
-  "group": "lead",
-  "role": "Programme lead",
+  "group": "staff",
+  "role": "Website manager",
   "base": "",
   "authorKey": "Kempers",
   "focus": "E-mobility, transport and work in African cities",
-  "bio": "Marcel Kempers is RITA’s programme lead and runs the RITA website. His research looks at e-mobility and informal transport work in African cities, including electric motorcycle taxis (boda bodas) in Nairobi. MSc, Delft University of Technology.",
+  "bio": "Marcel Kempers manages the RITA website. His research looks at e-mobility and informal transport work in African cities, including electric motorcycle taxis (boda bodas) in Nairobi. MSc, Delft University of Technology.",
   "bioTbc": false,
   "programmes": [
     "INN"

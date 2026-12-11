@@ -8,7 +8,7 @@ import SubNav from '../../components/about/SubNav.astro';
 import { load } from '../../lib/content';
 
 const d = await load();
-const leads = [...d.people.filter((p) => p.data.group === 'lead'), ...d.people.filter((p) => p.data.group === 'contributor')];
+const leads = d.people.filter((p) => p.data.group === 'lead' || p.data.group === 'contributor');
 const fellows = d.people.filter((p) => p.data.group === 'fellow').slice(0, 2);
 const academic = d.partners.filter((p) => p.data.kind === 'academic').slice(0, 4);
 const funders = d.partners.filter((p) => p.data.trackRecord).slice(0, 2);

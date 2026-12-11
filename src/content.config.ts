@@ -30,7 +30,7 @@ const programmes = defineCollection({
     intro: z.string(),
     keyQuestions: z.array(z.string()).length(3),
     featured: z.array(z.string()).default([]), // publication ids
-    lead: reference('people'),
+    lead: reference('people').optional(),
     photo: z.string(),
   }),
 });

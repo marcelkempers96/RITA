@@ -35,7 +35,7 @@ const shortOutlet = (o: string) => o.replace(/^([A-Z][A-Z-]+),.*$/, '$1').replac
         <Crumbs items={[['Research', '/research'], [`Programme ${p.number}`]]} />
         <h1 class="display mt-24">{p.title}</h1>
         <p class="lead mt-24">{p.intro}</p>
-        {p.lead && <p class="label mt-24">Programme lead <span class="sep">·</span> <a href={url.person(p.lead.id)}>{d.people.find((x) => x.id === p.lead.id)?.data.name}</a></p>}
+        {p.lead && <p class="label mt-24">Programme lead <span class="sep">·</span> <a href={url.person(p.lead.id)}>{d.people.find((x) => x.id === p.lead!.id)?.data.name}</a></p>}
       </div>
       <Photo shot={p.photo} class="hero-photo" eager />
     </div>

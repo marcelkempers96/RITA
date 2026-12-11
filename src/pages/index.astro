@@ -25,7 +25,7 @@ const latest = [
     code: pub.data.programmes[0], label: [TYPE_LABEL[pub.data.type], pub.data.publisher.replace(/\s[\d(].*$/, '')], meta: `${authorLine(pub.data.authors)} · ${pub.data.year}`, shot: 'Topical image' },
 ];
 const recentInsights = d.insights.slice(0, 4);
-const leads = [...d.people.filter((p) => p.data.group === 'lead'), ...d.people.filter((p) => p.data.group === 'contributor')];
+const leads = d.people.filter((p) => p.data.group === 'lead' || p.data.group === 'contributor');
 const fellows = d.people.filter((p) => p.data.group === 'fellow').slice(0, 2);
 const track = d.partners.filter((p) => p.data.trackRecord);
 ---
