@@ -1,0 +1,55 @@
+---
+// Language switcher. English is the source. Other languages open the current page machine-translated
+// through Google Translate (translate.goog), so every page works in every language without extra files.
+interface Props { variant?: 'bar' | 'menu' }
+const { variant = 'bar' } = Astro.props;
+const LANGS = [
+  ['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['nl', 'NL', 'Nederlands'], ['es', 'ES', 'Español'],
+  ['sw', 'SW', 'Kiswahili'], ['ha', 'HA', 'Hausa'], ['yo', 'YO', 'Yorùbá'], ['am', 'AM', 'አማርኛ (Amharic)'],
+] as const;
+const site = (Astro.site?.toString() ?? 'https://rita.africa/').replace(/\/$/, '');
+const fallback = (l: string) => `https://translate.google.com/translate?sl=en&tl=${l}&u=${encodeURIComponent(site + Astro.url.pathname)}`;
+---
+<span class:list={['lang', `lang-${variant}`]} aria-label="Language" data-lang-switch>
+  {LANGS.map(([code, short, name], i) => (
+    <>
+      {i > 0 && <span class="pipe" aria-hidden="true">|</span>}
+      <a href={code === 'en' ? Astro.url.pathname : fallback(code)} lang={code} hreflang={code} title={name} data-lang={code}
+        aria-current={code === 'en' ? 'true' : undefined}>{short}</a>
+    </>
+  ))}
+</span>
+
+<script>
+  // Point each language at the translated copy of this page, and EN back at the original.
+  const TG = '.translate.goog';
+  const onProxy = location.hostname.endsWith(TG);
+  const origHost = onProxy
+    ? location.hostname.slice(0, -TG.length).replace(/--/g, '\u0000').replace(/-/g, '.').replace(/\u0000/g, '-')
+    : location.hostname;
+  const params = new URLSearchParams(location.search);
+  const current = onProxy ? params.get('_x_tr_tl') ?? 'en' : 'en';
+  ['_x_tr_sl', '_x_tr_tl', '_x_tr_hl', '_x_tr_pto', '_x_tr_hist'].forEach((k) => params.delete(k));
+  const q = params.toString();
+  const original = 'https://' + origHost + location.pathname + (q ? '?' + q : '');
+  const proxyHost = origHost.replace(/-/g, '--').replace(/\./g, '-') + TG;
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch] a[data-lang]').forEach((a) => {
+    const l = a.dataset.lang!;
+    if (l === 'en') a.href = onProxy ? original : location.pathname + location.search;
+    else {
+      const p = new URLSearchParams(q);
+      p.set('_x_tr_sl', 'en'); p.set('_x_tr_tl', l); p.set('_x_tr_hl', l);
+      a.href = `https://${proxyHost}${location.pathname}?${p}`;
+    }
+    if (l === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('[data-lang-current]').forEach((e) => (e.textContent = current.toUpperCase()));
+</script>
+
+<style>
+  .lang { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .lang a { text-decoration: none; opacity: .6; }
+  .lang a:hover, .lang a[aria-current='true'] { opacity: 1; }
+  .lang a[aria-current='true'] { text-decoration: underline; text-underline-offset: 4px; }
+  .pipe { opacity: .4; }
+</style>

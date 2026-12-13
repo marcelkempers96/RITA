@@ -3,6 +3,7 @@ import { NAV } from '../lib/site';
 interface Props { dark?: boolean }
 const { dark = false } = Astro.props;
 import { stripBase } from '../lib/base';
+import LangSwitch from './LangSwitch.astro';
 const path = stripBase(Astro.url.pathname);
 const isActive = (href: string) => path === href || path.startsWith(href + '/') || (href === '/research' && path.startsWith('/research'));
 ---
@@ -20,9 +21,10 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/') 
     </nav>
     <div class="tools">
       <a href="/search" class="tool hide-mobile" data-open="search" aria-haspopup="dialog"><span aria-hidden="true">⌕</span> Search</a>
-      <span class="tool lang hide-mobile" aria-label="Language">
-        <a href="/" lang="en" aria-current="true">EN</a> | <span lang="fr" title="Français : bientôt disponible" aria-disabled="true">FR</span>
-      </span>
+      <details class="tool lang-menu hide-mobile">
+        <summary aria-label="Language"><span data-lang-current>EN</span> <span aria-hidden="true">▾</span></summary>
+        <div class="lang-pop"><LangSwitch /></div>
+      </details>
       <a href="/subscribe" class="btn btn-sm subscribe hide-mobile" data-open="newsletter" aria-haspopup="dialog">Subscribe</a>
       <a href="/search" class="icon-btn search-icon show-mobile" data-open="search" aria-label="Search">⌕</a>
       <button type="button" class="icon-btn menu-btn show-mobile" data-open="menu" aria-expanded="false" aria-controls="mobile-menu">☰ Menu</button>
@@ -47,7 +49,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/') 
     <div class="mm-foot">
       <a href="/subscribe" class="btn btn-light" data-open="newsletter">Subscribe</a>
       <a href="/search" class="btn btn-secondary" data-open="search">Search</a>
-      <p class="label">EN | <span title="Français : bientôt disponible">FR (soon)</span></p>
+      <p class="label"><LangSwitch variant="menu" /></p>
     </div>
   </nav>
 </div>
@@ -69,8 +71,11 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/') 
   .tools { display: flex; align-items: center; gap: 22px; margin-left: auto; }
   @media (min-width: 900px) { .tools { margin-left: 0; } }
   .tool { font: 500 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
-  .lang a { text-decoration: none; }
-  .lang [aria-disabled] { opacity: .5; }
+  .lang-menu { position: relative; }
+  .lang-menu summary { list-style: none; cursor: pointer; padding: 8px 0; }
+  .lang-menu summary::-webkit-details-marker { display: none; }
+  .lang-pop { position: absolute; right: 0; top: calc(100% + 8px); width: 220px; padding: 16px; background: var(--white); color: var(--ink); border: 1px solid var(--line); z-index: 60; }
+  .dark .lang-pop { background: var(--ink); color: var(--white); border-color: #33322f; }
   .dark .subscribe { background: var(--white); color: var(--ink); border-color: var(--white); }
   .dark .subscribe:hover { background: var(--laterite); color: var(--white); border-color: var(--laterite); }
   .icon-btn { background: none; border: 0; font: 500 15px/1 var(--sans); padding: 10px 4px; cursor: pointer; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
