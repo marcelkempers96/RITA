@@ -10,6 +10,13 @@ const sort = { insights: 'number', opeds: 'date', publications: 'year', briefs: 
 const PEOPLE_FIELDS = { insights: ['authors'], events: ['speakers'], projects: ['team'], programmes: ['lead'] };
 const gitSha = (buf) => createHash('sha1').update(`blob ${buf.length}\0`).update(buf).digest('hex');
 
+// Date and people shown under each title in the admin list (phone layout).
+const DATE_FIELDS = ['date', 'datetime', 'deadline', 'publishedAt', 'year', 'startYear'];
+const AUTHOR_FIELDS = ['authors', 'speakers', 'team'];
+const names = {};
+for (const n of readdirSync(new URL('people/', root)).filter((n) => n.endsWith('.json'))) {
+  const d = JSON.parse(readFileSync(new URL(`people/${n}`, root), 'utf8')); names[n.slice(0, -5)] = d.name || d.title;
+}
 const collections = {};
 const peopleUsedBy = {};
 for (const col of readdirSync(root)) {
@@ -18,7 +25,12 @@ for (const col of readdirSync(root)) {
     const buf = readFileSync(new URL(`${col}/${name}`, root));
     const d = JSON.parse(buf.toString('utf8'));
     const slug = name.slice(0, -5);
-    collections[col][slug] = { title: d.title || d.name || slug, status: d.status || 'published', sortValue: d[sort[col]] ?? null, sha: gitSha(buf) };
+    const date = DATE_FIELDS.map((f) => d[f]).find((v) => v !== undefined && v !== null && v !== '');
+    const people = AUTHOR_FIELDS.map((f) => d[f]).find((v) => Array.isArray(v) && v.length) || [];
+    collections[col][slug] = {
+      title: d.title || d.name || slug, status: d.status || 'published', sortValue: d[sort[col]] ?? null, sha: gitSha(buf),
+      date: date === undefined ? null : String(date), authors: [...people.map((a) => names[a] || a), ...(d.byline ? [d.byline] : [])].join(', ') || null,
+    };
     for (const f of PEOPLE_FIELDS[col] || []) for (const id of [].concat(d[f] || [])) (peopleUsedBy[id] ||= []).push(`${col}/${slug}`);
   }
 }
