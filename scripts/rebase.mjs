@@ -7,7 +7,7 @@ import { join, extname } from 'node:path';
 
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
 if (!base) process.exit(0);
-const origin = new URL(process.env.SITE_URL || 'https://rita.africa').origin;
+const origin = new URL(process.env.SITE_URL || 'https://ritafrica.org').origin;
 const dist = new URL('../dist/', import.meta.url).pathname;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const b = esc(base.slice(1));
@@ -15,7 +15,7 @@ const b = esc(base.slice(1));
 const notBased = `(?!${b}(?:[/"'?#]|$))`;
 const attr = new RegExp(`(\\s(?:href|src|action|srcset|poster|data-src)=["'])/${notBased}(?!/)`, 'g');
 const abs = new RegExp(`${esc(origin)}/${notBased}`, 'g');
-const legacy = /https:\/\/rita\.africa(?=[/"'\s<]|$)/g; // hard-coded production domain in static files
+const legacy = /https:\/\/ritafrica\.org(?=[/"'\s<]|$)/g; // hard-coded production domain in static files
 
 let files = 0;
 (function walk(dir) {

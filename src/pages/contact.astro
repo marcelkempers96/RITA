@@ -9,7 +9,7 @@ const types = [
   ['general', 'General'], ['media', 'Media'], ['policy', 'Policy & advisory'],
   ['partnerships', 'Partnerships & funding'], ['fellowship', 'Fellowship'], ['website', 'Website'],
 ];
-const endpoint = import.meta.env.PUBLIC_FORMS_ENDPOINT;
+const endpoint = import.meta.env.PUBLIC_API_URL ? `${String(import.meta.env.PUBLIC_API_URL).replace(/\/$/, '')}/v1/forms` : undefined;
 const action = endpoint ? `${endpoint}/contact` : '#';
 const social = [['LinkedIn', SITE.social.linkedin], ['X', SITE.social.x], ['YouTube', SITE.social.youtube]] as const;
 ---

@@ -1,6 +1,8 @@
 ---
-// The old Decap CMS route now points to the Studio (content lives in Supabase).
-import { BASE } from '../lib/base';
+// The team's review page lives on the RITA backend (Cloudflare Worker, see /api).
+const api = (import.meta.env.PUBLIC_API_URL as string | undefined)?.replace(/\/$/, '');
+const target = api ? `${api}/admin` : '/';
 ---
-<meta http-equiv="refresh" content={`0; url=${BASE}/studio/`} />
-<a href={`${BASE}/studio/`}>RITA Studio</a>
+<meta http-equiv="refresh" content={`0; url=${target}`} />
+<meta name="robots" content="noindex" />
+<a href={target}>RITA admin</a>

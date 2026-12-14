@@ -1,4 +1,4 @@
-// Base path support, so the site works at a domain root (rita.africa) or under a subpath
+// Base path support, so the site works at a domain root (ritafrica.org) or under a subpath
 // (GitHub Pages: /RITA). BASE is '' at the root, '/RITA' under a subpath.
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 /** '/research' → '/RITA/research' */

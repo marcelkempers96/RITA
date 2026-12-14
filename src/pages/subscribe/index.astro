@@ -1,8 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-// Double opt-in: form → check your inbox (resend after 60s) → confirmed (/subscribe/confirm, the provider's redirect).
-const endpoint = import.meta.env.PUBLIC_FORMS_ENDPOINT;
-const action = endpoint ? `${endpoint}/newsletter` : 'mailto:info@rita.africa?subject=Subscribe%20to%20RITA%20newsletters';
+// Sign-up form → thank-you state. Entries are stored by the RITA backend (see /api).
+const endpoint = import.meta.env.PUBLIC_API_URL ? `${String(import.meta.env.PUBLIC_API_URL).replace(/\/$/, '')}/v1/forms` : undefined;
+const action = endpoint ? `${endpoint}/newsletter` : 'mailto:info@ritafrica.org?subject=Subscribe%20to%20RITA%20newsletters';
 ---
 <Base title="Subscribe" description="Policy Insights every week, RITA news monthly." noNewsletter>
   <span hidden data-pagefind-filter="type">Page</span>
@@ -38,9 +38,8 @@ const action = endpoint ? `${endpoint}/newsletter` : 'mailto:info@rita.africa?su
       </div>
 
       <div class="panel center" data-state="inbox" hidden tabindex="-1" role="status">
-        <h1 class="h1">Check your inbox</h1>
-        <p class="lead mt-16">We’ve sent a confirmation link to <strong data-sent-email></strong>. Didn’t get it? <button type="button" class="btn-link" data-resend disabled>Resend (in <span data-countdown>60</span>s)</button></p>
-        <p class="mt-8 small mute" data-resent hidden>Sent again. Check your spam folder too.</p>
+        <h1 class="h1">You’re subscribed</h1>
+        <p class="lead mt-16">Thank you. We’ll email <strong data-sent-email></strong> when new Policy Insights and RITA news are published. You can unsubscribe at any time.</p>
         <a class="btn btn-secondary mt-32" href="/">Back to site</a>
       </div>
     </div>
@@ -48,42 +47,15 @@ const action = endpoint ? `${endpoint}/newsletter` : 'mailto:info@rita.africa?su
 </Base>
 
 <script>
-  import { sendForm } from '../../lib/api/forms';
-
   const form = document.querySelector<HTMLFormElement>('[data-subscribe-form]')!;
   const formPanel = document.querySelector<HTMLElement>('[data-state="form"]')!;
-  const inbox = document.querySelector<HTMLElement>('[data-state="inbox"]')!;
-  const resend = inbox.querySelector<HTMLButtonElement>('[data-resend]')!;
-  const resent = inbox.querySelector<HTMLElement>('[data-resent]')!;
-  let last: FormData | null = null;
-  let timer: number | undefined;
-
-  function startCountdown() {
-    let n = 60;
-    resend.disabled = true;
-    resend.innerHTML = 'Resend (in <span data-countdown>60</span>s)';
-    window.clearInterval(timer);
-    timer = window.setInterval(() => {
-      n -= 1;
-      const c = resend.querySelector('[data-countdown]');
-      if (c) c.textContent = String(n);
-      if (n <= 0) { window.clearInterval(timer); resend.disabled = false; resend.textContent = 'Resend'; }
-    }, 1000);
-  }
-
+  const done = document.querySelector<HTMLElement>('[data-state="inbox"]')!;
   form.addEventListener('rita:form-success', (e) => {
-    last = (e as CustomEvent<{ data: FormData }>).detail.data;
-    inbox.querySelector('[data-sent-email]')!.textContent = String(last.get('email') ?? '');
+    const data = (e as CustomEvent<{ data: FormData }>).detail.data;
+    done.querySelector('[data-sent-email]')!.textContent = String(data.get('email') ?? '');
     formPanel.hidden = true;
-    inbox.hidden = false;
-    inbox.focus();
-    startCountdown();
-  });
-  resend.addEventListener('click', async () => {
-    if (!last) return;
-    resend.disabled = true;
-    try { await sendForm('newsletter', last); resent.hidden = false; } catch { resent.hidden = false; resent.textContent = 'Something went wrong. Try again shortly.'; }
-    startCountdown();
+    done.hidden = false;
+    done.focus();
   });
 </script>
 

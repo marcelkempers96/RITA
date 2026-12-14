@@ -1,7 +1,7 @@
 ---
 // Ink band above the footer (WEBSITE-CONTENT "Newsletter band"). Double opt-in via the email provider.
 // Without JS and without a back-end, the form falls back to GET /subscribe?email=… (the full form, prefilled).
-const endpoint = import.meta.env.PUBLIC_FORMS_ENDPOINT;
+const endpoint = import.meta.env.PUBLIC_API_URL ? `${String(import.meta.env.PUBLIC_API_URL).replace(/\/$/, '')}/v1/forms` : undefined;
 const action = endpoint ? `${endpoint}/newsletter` : '/subscribe';
 const method = endpoint ? 'post' : 'get';
 ---
@@ -11,7 +11,7 @@ const method = endpoint ? 'post' : 'get';
       <h2 id="nl-band-title" class="h2">Policy Insights, every week.</h2>
       <p class="sub">Short reads on Africa’s green industrialisation. Unsubscribe any time.</p>
     </div>
-    <form class="nl" action={action} method={method} novalidate data-form="newsletter" data-success-title="Check your inbox" data-success-text="We’ve sent a confirmation link. Click it to start your subscription.">
+    <form class="nl" action={action} method={method} novalidate data-form="newsletter" data-success-title="You’re subscribed" data-success-text="Thank you. We’ll email you when new Policy Insights and RITA news are published.">
       <div data-error-summary hidden></div>
       <div class="field">
         <label for="nl-band-email" class="sr-only">Email address</label>

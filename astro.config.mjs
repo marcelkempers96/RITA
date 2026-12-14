@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // SITE_URL is the canonical origin (set it in the host's env once the domain is live).
-const site = process.env.SITE_URL || 'https://rita.africa';
+const site = process.env.SITE_URL || 'https://ritafrica.org';
 // BASE_PATH serves the site from a subpath, e.g. /RITA on GitHub Pages. Leave unset at a domain root.
 const base = process.env.BASE_PATH || '/';
 

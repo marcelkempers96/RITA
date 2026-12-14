@@ -173,12 +173,12 @@ function enhance(form: HTMLFormElement) {
       await sendForm(name, data);
       if (key) try { localStorage.removeItem(key); } catch { /* ignore */ }
       succeed(form, data);
-    } catch {
+    } catch (err) {
       const banner = document.createElement('div');
       banner.className = 'form-error-banner';
       banner.setAttribute('role', 'alert');
       banner.tabIndex = -1;
-      banner.innerHTML = 'Something went wrong. Your message was not sent. Try again or email <a href="mailto:info@rita.africa">info@rita.africa</a>.';
+      banner.textContent = `Your form was not sent: ${err instanceof Error ? err.message : 'something went wrong'}. What you typed is still here, so you can try again.`;
       form.prepend(banner);
       banner.focus();
     } finally {

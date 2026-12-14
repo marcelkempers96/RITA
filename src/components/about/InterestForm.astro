@@ -5,7 +5,7 @@ import CountrySelect from './CountrySelect.astro';
 import ProgrammeSelect from './ProgrammeSelect.astro';
 interface Props { name: 'interest' | 'fellowship'; prefix: string; submitLabel?: string }
 const { name, prefix: p, submitLabel = 'Register interest' } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_FORMS_ENDPOINT;
+const endpoint = import.meta.env.PUBLIC_API_URL ? `${String(import.meta.env.PUBLIC_API_URL).replace(/\/$/, '')}/v1/forms` : undefined;
 const action = endpoint ? `${endpoint}/${name}` : '#';
 ---
 <form class="form" action={action} method="post" enctype="multipart/form-data" novalidate data-form={name}

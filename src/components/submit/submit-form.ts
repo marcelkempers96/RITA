@@ -184,6 +184,7 @@ function init(form: HTMLFormElement) {
       title: v('title'),
       standfirst: v('standfirst'),
       author: v('author'),
+      email: v('email'),
       coAuthors: [...coAuthors],
       tags: v('tags').split(',').map((t) => t.trim()).filter(Boolean),
       body: body.value,
@@ -217,7 +218,9 @@ function init(form: HTMLFormElement) {
     out.__at = Date.now();
     try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(out)); } catch { /* ignore */ }
   }
+  let submitting = false; // no autosave while (or after) sending, so no stray draft copy is left behind
   async function save(manual = false) {
+    if (submitting) return;
     persistLocal();
     try {
       const s = await saveDraft(collect());
@@ -300,6 +303,8 @@ function init(form: HTMLFormElement) {
     const label = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Sending…';
+    submitting = true;
+    window.clearTimeout(saveTimer);
     form.setAttribute('aria-busy', 'true');
     try {
       const files = new FormData();
@@ -308,16 +313,17 @@ function init(form: HTMLFormElement) {
       const s = await submitForReview(collect(), files);
       try { localStorage.removeItem(AUTOSAVE_KEY); localStorage.removeItem(ID_KEY); } catch { /* ignore */ }
       location.href = `${BASE}/submit/dashboard?submitted=${encodeURIComponent(s.id)}`;
-    } catch {
+    } catch (err) {
       const banner = document.createElement('div');
       banner.className = 'form-error-banner';
       banner.setAttribute('role', 'alert');
       banner.tabIndex = -1;
-      banner.innerHTML = 'Something went wrong. Your submission was not sent. Your draft is saved; try again or email <a href="mailto:editor@rita.africa">editor@rita.africa</a>.';
+      banner.textContent = `Your submission was not sent: ${err instanceof Error ? err.message : 'connection failed'}. Your draft is saved in this browser, so you can try again.`;
       form.prepend(banner);
       banner.focus();
       btn.disabled = false;
       btn.textContent = label;
+      submitting = false;
       form.removeAttribute('aria-busy');
     }
   });

@@ -1,0 +1,26 @@
+# RITA backend: forms, submissions and the admin review page.
+# Deploy: CLOUDFLARE_API_TOKEN=… npx wrangler deploy   (token never goes in this file)
+name = "rita-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rita"
+database_id = "a5f96e83-c57c-4a49-8105-aba36ce44249"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "rita-uploads"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[vars]
+# Sites allowed to post forms (comma-separated origins).
+ALLOWED_ORIGINS = "https://ritafrica.org,https://www.ritafrica.org,https://rita-woad.vercel.app,https://marcelkempers96.github.io,http://localhost:4321"
+# Abstracts can be edited by their authors until this moment (UTC).
+ABSTRACT_DEADLINE = "2027-03-31T21:59:00Z"

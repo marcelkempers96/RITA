@@ -40,7 +40,7 @@ export function icsFile(e: Ev, uid: string, pageUrl: string) {
   const esc = (x: string) => x.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RITA//Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'BEGIN:VEVENT', `UID:${uid}@rita.africa`, `DTSTAMP:${ics(new Date())}`, `DTSTART:${ics(s)}`, `DTEND:${ics(end)}`,
+    'BEGIN:VEVENT', `UID:${uid}@ritafrica.org`, `DTSTAMP:${ics(new Date())}`, `DTSTART:${ics(s)}`, `DTEND:${ics(end)}`,
     `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(`${e.about}\n\n${pageUrl}`)}`, `LOCATION:${esc(e.venue ?? 'Online (link emailed after registration)')}`,
     `URL:${pageUrl}`, 'END:VEVENT', 'END:VCALENDAR', '',
   ].join('\r\n');

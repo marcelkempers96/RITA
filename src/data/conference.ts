@@ -14,13 +14,13 @@ export const CONF = {
   end: '2027-09-10',
   deadline: '2027-03-31',
   deadlineText: '31 March 2027, 23:59 SAST (UTC+2)',
-  email: 'conference@rita.africa',
+  email: 'conference@ritafrica.org',
   hashtag: '#RITA2027',
 };
 
 export interface KeyDate { date: string; label: string; detail: string; milestone?: boolean }
 export const KEY_DATES: KeyDate[] = [
-  { date: '2026-12-01', label: 'Call for abstracts opens', detail: 'Submissions open in the RITA Studio.' },
+  { date: '2026-12-01', label: 'Call for abstracts opens', detail: 'Submissions open on this website.' },
   { date: '2027-02-15', label: 'Panel proposals close', detail: 'Organised panels of three or four papers.' },
   { date: '2027-03-31', label: 'Abstracts close', detail: 'Individual papers, posters and roundtable proposals. 23:59 SAST.', milestone: true },
   { date: '2027-05-15', label: 'Decisions sent', detail: 'Accept, accept as poster, or decline, with reviewer comments.' },
@@ -107,6 +107,6 @@ export const FAQ: [string, string][] = [
   ['Can I present online?', 'In-person presentation is preferred. A limited number of online slots exist for presenters who cannot travel, for example because of visa delays. Say so when you submit.'],
   ['Will you help with visas?', 'Yes. Accepted presenters receive an invitation letter on request. Apply early: South African visas can take several weeks.'],
   ['Who reviews the abstracts?', 'The RITA scientific committee. Each abstract gets at least two independent reviews.'],
-  ['Can I change my abstract after submitting?', 'Yes, until the deadline. Open it in the RITA Studio, edit and resubmit.'],
+  ['Can I change my abstract after submitting?', 'Yes, until the deadline. Open the private link you got after submitting (it is also remembered in the browser you used), edit and save.'],
   ['What happens to accepted papers?', 'They are presented in a themed session with a discussant. Strong full papers are invited to the RITA Working Paper Series and the planned special issue.'],
 ];

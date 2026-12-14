@@ -1,4 +1,4 @@
-// Site-wide constants. Domain and inboxes are [TBC] until the domain is registered (ASSETS-CHECKLIST §8).
+// Site-wide constants. Domain: ritafrica.org (registered Dec 2026 in Cloudflare).
 export const SITE = {
   name: 'RITA',
   fullName: 'Research Institute for Transitions in Africa',
@@ -6,7 +6,7 @@ export const SITE = {
   motto: 'Research. Policy. Transformation.',
   description:
     'Africa-led research on how the continent can industrialise through the green transition: minerals, energy, firms and the policies that connect them.',
-  domain: 'rita.africa',
+  domain: 'ritafrica.org',
   bases: ['Johannesburg', 'Delft'],
   registrationNo: '[TBC]',
   year: 2026,
@@ -18,17 +18,17 @@ export const SITE = {
 };
 
 export const INBOX = {
-  general: 'info@rita.africa',
-  media: 'press@rita.africa',
-  policy: 'policy@rita.africa',
-  partnerships: 'partners@rita.africa',
-  fellowship: 'fellows@rita.africa',
-  events: 'events@rita.africa',
-  editor: 'editor@rita.africa',
-  jobs: 'jobs@rita.africa',
-  privacy: 'privacy@rita.africa',
-  access: 'access@rita.africa',
-  website: 'web@rita.africa',
+  general: 'info@ritafrica.org',
+  media: 'press@ritafrica.org',
+  policy: 'policy@ritafrica.org',
+  partnerships: 'partners@ritafrica.org',
+  fellowship: 'fellows@ritafrica.org',
+  events: 'events@ritafrica.org',
+  editor: 'editor@ritafrica.org',
+  jobs: 'jobs@ritafrica.org',
+  privacy: 'privacy@ritafrica.org',
+  access: 'access@ritafrica.org',
+  website: 'web@ritafrica.org',
 } as const;
 
 export const NAV = [

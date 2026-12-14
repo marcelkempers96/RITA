@@ -1,14 +1,15 @@
 ---
-// RITA Conference 2027: abstract submission (Supabase, account required).
+// RITA Conference 2027: abstract submission. Posts to the RITA backend (see /api); no account needed.
+// Authors get a private edit link (id + key), remembered in this browser, to edit until the deadline and see the decision.
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import { CONF, TRACKS, FORMATS, ABSTRACT_RULES } from '../../data/conference';
 const codes = ['IND', 'MIN', 'EN', 'INN'];
 const steps = [
-  ['Create an account', 'Free. Confirm your email and you are in.'],
+  ['Fill in the form below', 'No account needed. Have your abstract and author details ready.'],
   ['Write your abstract', '300–500 words, a track and a format. About 20 minutes.'],
-  ['Edit until 31 March', 'Your abstract stays editable until the call closes.'],
-  ['Hear back by 15 May', 'A decision with reviewer comments, here and by email.'],
+  ['Edit until 31 March', 'You get a private link to change your abstract until the call closes.'],
+  ['Hear back by 15 May', 'The decision and reviewer comments appear on your private link.'],
 ];
 ---
 <Base title={`Submit an abstract · ${CONF.name}`} description={`Submit an abstract to ${CONF.name}. Deadline ${CONF.deadlineText}.`} noNewsletter>
@@ -94,34 +95,26 @@ const steps = [
 
     <section class="wrap" data-state="loading"><p class="mute">Loading…</p></section>
 
-    <section class="wrap" data-state="gate" hidden>
-      <div class="gate">
-        <h2 class="h2">Create an account to submit</h2>
-        <p class="lead mt-16">A free RITA account keeps your abstract safe, lets you edit it until 31 March, and is where you receive the decision.</p>
-        <div class="row mt-32">
-          <a class="btn" href="/studio/?mode=signup&next=/conference/submit">Create an account</a>
-          <a class="btn btn-secondary" href="/studio/?next=/conference/submit">I have an account: sign in</a>
-        </div>
-      </div>
-    </section>
-
     <section class="wrap" data-state="closed" hidden>
       <div class="gate"><h2 class="h2">The call is closed</h2><p class="lead mt-16">Abstracts closed on 31 March 2027. Decisions are sent by 15 May 2027.</p></div>
     </section>
 
     <section class="wrap" data-state="offline" hidden>
-      <div class="box-sand"><strong>Submissions open soon.</strong> The submission system is being connected. Questions: <a href={`mailto:${CONF.email}`}>{CONF.email}</a>.</div>
+      <div class="box-sand"><strong>Submissions open soon.</strong> The submission system is being connected. Check back shortly.</div>
     </section>
 
     <section class="wrap" data-state="mine" hidden>
       <div class="mine">
         <h2 class="h3">Your abstracts</h2>
+        <p class="small mute mt-8">Saved in this browser. On another device, open your private link.</p>
         <table class="table mt-16"><thead><tr><th>Title</th><th>Track</th><th>Status</th><th></th></tr></thead><tbody data-mine-rows></tbody></table>
       </div>
     </section>
 
     <section class="wrap" data-state="done" hidden tabindex="-1">
-      <div class="form-success"><h2>Abstract received.</h2><p>Thank you. You can edit it here until 31 March 2027. Decisions are sent by 15 May 2027.</p></div>
+      <div class="form-success"><h2>Abstract received.</h2><p>Thank you. Your reference is <strong class="mono" data-done-id></strong>. Save your private link: it lets you edit your abstract until 31 March 2027 and shows the decision by 15 May 2027.</p>
+        <p class="mt-16"><input class="input mono" readonly data-done-link aria-label="Your private link" /></p>
+        <p class="mt-16"><button type="button" class="btn btn-secondary" data-copy-link>Copy link</button></p></div>
     </section>
 
     <form class="wrap form sub-form" data-state="form" hidden novalidate data-abstract-form>
@@ -248,17 +241,22 @@ const steps = [
 </Base>
 
 <script>
-  import { SUPABASE_ENABLED, supabase } from '../../lib/supabase';
-  import { BASE } from '../../lib/base';
+  import { API_URL } from '../../lib/api/forms';
   import { wordCount } from '../../scripts/forms';
 
-  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
   const show = (...states: string[]) => document.querySelectorAll<HTMLElement>('[data-state]').forEach((el) => (el.hidden = !states.includes(el.dataset.state!)));
   const form = $<HTMLFormElement>('[data-abstract-form]');
-  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-  const STATUS: Record<string, string> = { submitted: 'Submitted', under_review: 'Under review', accepted: 'Accepted', accepted_poster: 'Accepted as poster', declined: 'Declined', withdrawn: 'Withdrawn' };
+  const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const STATUS: Record<string, string> = { submitted: 'Submitted', under_review: 'Under review', accepted: 'Accepted', accepted_poster: 'Accepted as poster', declined: 'Declined', withdrawn: 'Withdrawn', spam: 'Withdrawn' };
   const open = Date.now() < new Date('2027-03-31T23:59:00+02:00').getTime();
+  const STORE = 'rita-abstracts';
+  type Saved = { id: string; key: string; title: string };
+  const saved = (): Saved[] => { try { return JSON.parse(localStorage.getItem(STORE) || '[]'); } catch { return []; } };
+  const remember = (x: Saved) => { try { localStorage.setItem(STORE, JSON.stringify([x, ...saved().filter((s) => s.id !== x.id)])); } catch { /* storage off */ } };
+  const linkFor = (x: { id: string; key: string }) => `${location.origin}${location.pathname}#abstract=${encodeURIComponent(x.id)}.${encodeURIComponent(x.key)}`;
   let mine: any[] = [];
+  let editing: Saved | null = null;
 
   // Live word count and conditional fields
   const abs = form.elements.namedItem('abstract') as HTMLTextAreaElement;
@@ -277,39 +275,44 @@ const steps = [
   const travel = form.querySelector<HTMLInputElement>('[data-travel]')!;
   travel.addEventListener('change', () => (form.querySelector<HTMLElement>('.travel-only')!.hidden = !travel.checked));
 
-  function fill(a: any) {
+  function fill(a: any, s: Saved) {
+    editing = s;
+    const d = a.data ?? {};
     const set = (n: string, v: unknown) => { const el = form.elements.namedItem(n) as HTMLInputElement | null; if (!el) return; if (el.type === 'checkbox') el.checked = Boolean(v); else el.value = String(v ?? ''); };
-    set('id', a.id); set('track', a.track); set('format', a.format); set('title', a.title); set('abstract', a.abstract);
-    set('keywords', (a.keywords ?? []).join(', ')); set('jel', a.jel); set('language', a.language);
-    set('authors', (a.authors ?? []).map((p: any) => [p.name, p.affiliation, p.country].filter(Boolean).join('; ')).join('\n'));
-    set('presenting_author', a.presenting_author); set('email', a.email); set('country', a.country); set('career_stage', a.career_stage);
-    set('rationale', a.rationale); set('contributions', a.contributions); set('online_request', a.online_request);
-    set('travel_support', a.travel_support); set('travel_motivation', a.travel_motivation);
-    set('original', a.declarations?.original); set('consent', a.declarations?.consent); set('privacy', a.declarations?.privacy);
+    for (const k of ['track', 'format', 'title', 'abstract', 'keywords', 'jel', 'language', 'authors', 'presenting_author', 'email', 'country', 'career_stage', 'rationale', 'contributions', 'travel_motivation']) set(k, d[k]);
+    for (const k of ['online_request', 'travel_support', 'original', 'consent', 'privacy']) set(k, d[k]);
     syncFormat(); count(); travel.dispatchEvent(new Event('change'));
-    form.hidden = false; form.scrollIntoView({ behavior: 'smooth' });
+    show('form', 'mine');
+    form.scrollIntoView({ behavior: 'smooth' });
     $('[data-submit]').textContent = 'Save changes';
   }
 
+  async function fetchOwn(s: Saved) {
+    const res = await fetch(`${API_URL}/v1/entries/${encodeURIComponent(s.id)}?key=${encodeURIComponent(s.key)}`);
+    return res.ok ? res.json() : null;
+  }
+
   function renderMine() {
-    if (!mine.length) return;
-    $('[data-state="mine"]').hidden = false;
-    $('[data-mine-rows]').innerHTML = mine.map((a) => `<tr><td><strong>${esc(a.title)}</strong></td><td>${esc(a.track)}</td>
-      <td><span class="status">${STATUS[a.status] ?? a.status}</span>${a.decision_note ? `<br><span class="small mute">${esc(a.decision_note)}</span>` : ''}</td>
-      <td>${open && a.status === 'submitted' ? `<button type="button" class="btn-link" data-edit="${a.id}">Edit</button>` : ''}</td></tr>`).join('');
-    document.querySelectorAll<HTMLButtonElement>('[data-edit]').forEach((b) => b.addEventListener('click', () => fill(mine.find((a) => a.id === b.dataset.edit))));
+    const box = $('[data-state="mine"]');
+    if (!mine.length) { box.hidden = true; return; }
+    box.hidden = false;
+    $('[data-mine-rows]').innerHTML = mine.map(({ a, s }) => `<tr><td><strong>${esc(a.title)}</strong><br><span class="small mute mono">${esc(a.id)}</span></td><td>${esc(a.data?.track)}</td>
+      <td><span class="status">${STATUS[a.status] ?? esc(a.status)}</span>${a.decision_note ? `<br><span class="small mute">${esc(a.decision_note)}</span>` : ''}</td>
+      <td>${open && a.status === 'submitted' ? `<button type="button" class="btn-link" data-edit="${esc(s.id)}">Edit</button>` : ''}</td></tr>`).join('');
+    document.querySelectorAll<HTMLButtonElement>('[data-edit]').forEach((b) => b.addEventListener('click', () => { const m = mine.find((x) => x.s.id === b.dataset.edit); if (m) fill(m.a, m.s); }));
   }
 
   async function init() {
-    if (!SUPABASE_ENABLED) { show('offline'); return; }
-    const sb = supabase();
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) { show('gate'); return; }
-    const { data } = await sb.from('my_abstracts').select('*').order('created_at', { ascending: false });
-    mine = data ?? [];
+    if (!API_URL) { show('offline'); return; }
+    // A private link (#abstract=ID.KEY) adds that abstract to this browser.
+    const h = new URLSearchParams(location.hash.slice(1)).get('abstract');
+    if (h && h.includes('.')) { const [id, key] = h.split('.'); remember({ id, key, title: '' }); history.replaceState(null, '', location.pathname + '#form'); }
+    const list = saved();
+    const rows = await Promise.all(list.map(async (s) => ({ s, a: await fetchOwn(s).catch(() => null) })));
+    mine = rows.filter((r) => r.a);
     show(...(open ? ['form', 'mine'] : ['closed', 'mine']));
     renderMine();
-    if (!(form.elements.namedItem('email') as HTMLInputElement).value) (form.elements.namedItem('email') as HTMLInputElement).value = session.user.email ?? '';
+    if (h && mine[0] && open && mine[0].a.status === 'submitted') fill(mine[0].a, mine[0].s);
   }
 
   form.addEventListener('submit', async (e) => {
@@ -319,34 +322,39 @@ const steps = [
     if (!ok) return;
     if (n < 300 || n > 500) { abs.setAttribute('aria-invalid', 'true'); abs.focus(); alert(`Your abstract has ${n} words. It needs 300–500.`); return; }
     const f = new FormData(form);
-    const str = (k: string) => String(f.get(k) ?? '').trim();
-    const row = {
-      track: str('track'), format: str('format'), title: str('title'), abstract: str('abstract'),
-      keywords: str('keywords').split(',').map((k) => k.trim()).filter(Boolean).slice(0, 5), jel: str('jel') || null, language: str('language'),
-      authors: str('authors').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const [name, affiliation, country] = l.split(';').map((x) => x.trim()); return { name, affiliation, country }; }),
-      presenting_author: str('presenting_author'), email: str('email'), country: str('country'), career_stage: str('career_stage'),
-      rationale: str('rationale') || null, contributions: str('contributions') || null,
-      online_request: f.has('online_request'), travel_support: f.has('travel_support'), travel_motivation: str('travel_motivation') || null,
-      declarations: { original: f.has('original'), consent: f.has('consent'), privacy: f.has('privacy') },
-    };
+    f.delete('id');
+    for (const k of ['online_request', 'travel_support', 'original', 'consent', 'privacy']) f.set(k, f.has(k) ? 'yes' : 'no');
     const btn = $<HTMLButtonElement>('[data-submit]'); const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…';
-    const sb = supabase(); const id = str('id');
-    const { error } = id ? await sb.from('abstracts').update(row).eq('id', id) : await sb.from('abstracts').insert(row);
-    btn.disabled = false; btn.textContent = label;
-    if (error) {
-      form.querySelector('.form-error-banner')?.remove();
+    form.querySelector('.form-error-banner')?.remove();
+    try {
+      const url = editing ? `${API_URL}/v1/entries/${encodeURIComponent(editing.id)}?key=${encodeURIComponent(editing.key)}` : `${API_URL}/v1/forms/abstract`;
+      const res = await fetch(url, { method: editing ? 'PUT' : 'POST', body: f });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+      const entry: Saved = editing ? { ...editing, title: String(f.get('title')) } : { id: body.id, key: body.key, title: String(f.get('title')) };
+      remember(entry);
+      editing = null;
+      form.reset(); count();
+      await init();
+      $('[data-done-id]').textContent = entry.id;
+      ($('[data-done-link]') as HTMLInputElement).value = linkFor(entry);
+      show('done', 'mine', ...(open ? ['form'] : []));
+      $('[data-state="done"]').focus();
+      $('[data-state="done"]').scrollIntoView({ behavior: 'smooth' });
+    } catch (err) {
       const b = document.createElement('div'); b.className = 'form-error-banner'; b.setAttribute('role', 'alert');
-      b.textContent = `Your abstract was not sent: ${error.message}. Your text is still here. Try again or email conference@rita.africa.`;
-      form.prepend(b); b.scrollIntoView({ behavior: 'smooth' }); return;
+      b.textContent = `Your abstract was not sent: ${err instanceof Error ? err.message : 'connection failed'}. Your text is still here. Please try again.`;
+      form.prepend(b); b.scrollIntoView({ behavior: 'smooth' });
+    } finally {
+      btn.disabled = false; btn.textContent = label === 'Save changes' && !editing ? 'Submit abstract' : label;
     }
-    form.reset(); (form.elements.namedItem('id') as HTMLInputElement).value = ''; count();
-    await init();
-    show('done', 'mine', ...(open ? ['form'] : []));
-    $('[data-state="done"]').focus();
-    btn.textContent = 'Submit abstract';
   });
 
-  void BASE;
+  $('[data-copy-link]').addEventListener('click', (e) => {
+    const input = $<HTMLInputElement>('[data-done-link]');
+    navigator.clipboard?.writeText(input.value).then(() => ((e.target as HTMLElement).textContent = 'Copied'), () => input.select());
+  });
+
   init();
 </script>
 

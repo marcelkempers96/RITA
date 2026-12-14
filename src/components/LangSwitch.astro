@@ -7,7 +7,7 @@ const LANGS = [
   ['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['nl', 'NL', 'Nederlands'], ['es', 'ES', 'Español'],
   ['sw', 'SW', 'Kiswahili'], ['ha', 'HA', 'Hausa'], ['yo', 'YO', 'Yorùbá'], ['am', 'AM', 'አማርኛ (Amharic)'],
 ] as const;
-const site = (Astro.site?.toString() ?? 'https://rita.africa/').replace(/\/$/, '');
+const site = (Astro.site?.toString() ?? 'https://ritafrica.org/').replace(/\/$/, '');
 const fallback = (l: string) => `https://translate.google.com/translate?sl=en&tl=${l}&u=${encodeURIComponent(site + Astro.url.pathname)}`;
 ---
 <span class:list={['lang', `lang-${variant}`]} aria-label="Language" data-lang-switch>

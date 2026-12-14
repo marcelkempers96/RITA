@@ -18,7 +18,7 @@ const isCall = j.jobType.startsWith('Call');
 const isConference = applyHref.startsWith('/conference');
 const applyLabel = applyHref === '/submit' ? 'Start a submission' : isConference ? 'Submit an abstract' : 'Apply';
 const guide = isConference ? '/conference/call-for-abstracts' : '/submit#guidelines';
-const contact = isConference ? 'conference@rita.africa' : INBOX.editor;
+const contact = isConference ? 'conference@ritafrica.org' : INBOX.editor;
 const ld = isCall ? undefined : {
   '@context': 'https://schema.org', '@type': 'JobPosting', title: j.title, description: j.summary,
   hiringOrganization: { '@type': 'ResearchOrganization', name: 'Research Institute for Transitions in Africa' },

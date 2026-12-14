@@ -23,8 +23,8 @@ const past = isPast(e);
 // The form closes once the event starts; the back-end closes it at capacity (set registrationOpen=false in the CMS).
 const open = e.registrationOpen && !past;
 // No-JS fallback: post to the forms back-end, or hand the entry to the user's mail app.
-const endpoint = import.meta.env.PUBLIC_FORMS_ENDPOINT;
-const action = endpoint ? `${endpoint}/event` : 'mailto:events@rita.africa';
+const endpoint = import.meta.env.PUBLIC_API_URL ? `${String(import.meta.env.PUBLIC_API_URL).replace(/\/$/, '')}/v1/forms` : undefined;
+const action = endpoint ? `${endpoint}/event` : 'mailto:events@ritafrica.org';
 const gcal = googleCalendarUrl(e, `${e.about}\n\n${pageUrl}`);
 const where = e.format === 'online' ? 'Online, link emailed after registration' : e.format === 'hybrid' ? `${e.venue ?? 'Venue TBC'} and online` : e.venue;
 const affiliation: Record<string, string> = { 'gideon-ndubuisi': 'TU Delft', 'elvis-korku-avenyo': 'University of Johannesburg' };
