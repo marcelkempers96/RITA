@@ -26,7 +26,8 @@ CREATE TABLE IF NOT EXISTS admins (
   pw_salt TEXT,
   invite_hash TEXT,
   invite_expires TEXT,
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  person TEXT                     -- their people page on the site (src/content/people/<person>.json)
 );
 
 CREATE TABLE IF NOT EXISTS sessions (

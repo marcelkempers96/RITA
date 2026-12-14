@@ -159,13 +159,14 @@ async function render() {
   const total = counts.reduce((a, c) => a + c.total, 0), open = counts.reduce((a, c) => a + (c.open || 0), 0);
   const tab = ([k, l]) => { const c = k ? by[k] : { total, open }; return `<button type="button" data-form="${k}" ${state.form === k ? 'aria-current="page"' : ''}>${l}<span class="count ${c?.open ? 'hot' : ''}">${c?.open ? c.open + ' new' : c?.total || 0}</span></button>`; };
   const statuses = STATUSES[state.form] || [...new Set(Object.values(STATUSES).flat())];
-  app.innerHTML = `<nav class="tabs">${FORMS.map(tab).join('')} <button type="button" data-form="_stats" ${state.form === '_stats' ? 'aria-current="page"' : ''}>Visitors &amp; SEO</button><button type="button" data-form="_content" ${state.form === '_content' ? 'aria-current="page"' : ''}>Edit website</button><button type="button" data-form="_admins" ${state.form === '_admins' ? 'aria-current="page"' : ''}>Admins</button></nav>
+  app.innerHTML = `<nav class="tabs">${FORMS.map(tab).join('')} <button type="button" data-form="_stats" ${state.form === '_stats' ? 'aria-current="page"' : ''}>Visitors &amp; SEO</button><button type="button" data-form="_content" ${state.form === '_content' ? 'aria-current="page"' : ''}>Edit website</button><button type="button" data-form="_admins" ${state.form === '_admins' ? 'aria-current="page"' : ''}>Admins</button><button type="button" data-form="_profile" ${state.form === '_profile' ? 'aria-current="page"' : ''}>My profile</button></nav>
     <div id="body"></div>`;
   app.querySelectorAll('[data-form]').forEach((b) => b.addEventListener('click', () => { state = { form: b.dataset.form, status: '', q: '' }; render(); }));
   const body = document.getElementById('body');
   if (state.form === '_admins') return renderAdmins(body);
   if (state.form === '_content') return renderContent(body);
   if (state.form === '_stats') return renderStats(body);
+  if (state.form === '_profile') return renderProfile(body);
   body.innerHTML = `<div class="tools">
       <input type="search" id="q" placeholder="Search name, email, title, ID…" value="${esc(state.q)}">
       <select id="st"><option value="">All statuses (except spam)</option>${statuses.map((s) => `<option value="${s}" ${state.status === s ? 'selected' : ''}>${human(s)}</option>`).join('')}</select>
@@ -238,6 +239,90 @@ async function renderAdmins(body) {
   function renderAdminsKeep() { /* list refreshes next time the tab opens; the link stays on screen */ }
 }
 
+
+// ---- My profile --------------------------------------------------------------------------------------------
+const PROFILE_FIELDS = [
+  { k: 'name', label: 'Name as shown on the website', type: 'text', req: true, help: 'Include your title if you use one, e.g. Dr' },
+  { k: 'portrait', label: 'Photo', type: 'image', help: 'A clear head-and-shoulders photo works best (portrait format).' },
+  { k: 'role', label: 'Position', type: 'text', req: true, help: 'e.g. Associate Professor, University of Johannesburg' },
+  { k: 'base', label: 'Based in (city)', type: 'text', req: true },
+  { k: 'focus', label: 'Research focus in one line', type: 'text', req: true },
+  { k: 'bio', label: 'Research profile', type: 'long', rows: 9, req: true, help: 'About you and your research, in the third person. Leave a blank line between paragraphs.' },
+  { k: 'focusTags', label: 'Research topics (keywords)', type: 'list' },
+  { k: 'links', label: 'Research profiles and links', type: 'obj', sub: [
+    { k: 'orcid', label: 'ORCID iD', type: 'text', help: 'e.g. 0000-0002-1825-0097' },
+    { k: 'scholar', label: 'Google Scholar profile (link)', type: 'text' },
+    { k: 'researchgate', label: 'ResearchGate profile (link)', type: 'text' },
+    { k: 'site', label: 'Personal or research website', type: 'text' },
+    { k: 'linkedin', label: 'LinkedIn (link)', type: 'text' },
+    { k: 'email', label: 'Public email (optional)', type: 'text' }] },
+  { k: 'highlights', label: 'Highlights: your main papers (shown at the top of your page)', type: 'links' },
+  { k: 'awards', label: 'Awards and honours', type: 'list' },
+  { k: 'expertise', label: 'Topics you can comment on for media', type: 'list' },
+];
+
+async function renderProfile(body) {
+  const me = await api('me');
+  body.innerHTML = `<div class="grid2">
+    <form class="panel" id="acct"><h3>Account</h3>
+      <label for="a_name">Your name (shown in the admin)</label><input id="a_name" value="${esc(me.name || '')}">
+      <label>Sign-in email</label><input value="${esc(me.email)}" disabled>
+      <p style="margin-top:16px"><button type="submit">Save name</button> <span id="a_msg" class="muted"></span></p></form>
+    <form class="panel" id="pw"><h3>Change password</h3>
+      <label for="pw_c">Current password</label><input id="pw_c" type="password" autocomplete="current-password" required>
+      <label for="pw_n">New password (at least 10 characters)</label><input id="pw_n" type="password" minlength="10" autocomplete="new-password" required>
+      <p style="margin-top:16px"><button type="submit">Change password</button> <span id="pw_msg" class="muted"></span></p></form>
+  </div><div id="pp" class="panel" style="margin-top:16px"><p class="muted">Loading your page…</p></div>`;
+  acct.addEventListener('submit', async (e) => { e.preventDefault(); try { await api('account', { method: 'POST', body: { name: a_name.value } }); a_msg.textContent = 'Saved'; whoName.textContent = a_name.value; } catch (err) { a_msg.textContent = err.message; } });
+  pw.addEventListener('submit', async (e) => { e.preventDefault(); try { await api('account', { method: 'POST', body: { currentPassword: pw_c.value, newPassword: pw_n.value } }); pw_msg.textContent = 'Password changed'; pw.reset(); } catch (err) { pw_msg.textContent = err.message; } });
+  const pp = document.getElementById('pp');
+  if (!me.person) return renderLinkPerson(pp, me);
+  let data, sha;
+  try { ({ data, sha } = await api('content/people/' + me.person)); }
+  catch (err) { pp.innerHTML = `<div class="err">${esc(err.message)}</div>`; return; }
+  const url = `/fellows/${me.person}/`;
+  pp.innerHTML = `<div class="row" style="justify-content:space-between"><h3 style="margin:0">My page on the website</h3><a href="${url}" target="_blank" rel="noopener">View my page ↗</a></div>
+    <p class="muted">Changes go live on <strong>ritafrica.org${url}</strong> about 2 minutes after you save. Your publications, Policy Insights and projects are listed on your page automatically.</p>
+    ${PROFILE_FIELDS.map((f) => fieldHtml(f, data[f.k], 'f_' + f.k)).join('')}
+    <div class="sticky row"><button type="button" id="psave">Save my page</button><span id="pmsg" class="muted"></span></div>`;
+  bindFormHelpers(pp, PROFILE_FIELDS, 'people');
+  pp.querySelector('#psave').addEventListener('click', async () => {
+    const out = { ...data };
+    for (const f of PROFILE_FIELDS) {
+      let v = readField(f, 'f_' + f.k, pp);
+      if (f.k === 'links' && v.orcid) v.orcid = v.orcid.replace(/^https?:\/\/(www\.)?orcid\.org\//, '');
+      if (v === '' || v === undefined) delete out[f.k]; else out[f.k] = v;
+    }
+    const msg = pp.querySelector('#pmsg'); msg.textContent = 'Saving…';
+    try { const r = await api('content/people/' + me.person, { method: 'PUT', body: { data: out, sha } }); sha = r.sha; data = out; msg.innerHTML = '<strong>Saved.</strong> Live on the website in about 2 minutes.'; }
+    catch (err) { msg.textContent = err.message; }
+  });
+}
+
+async function renderLinkPerson(pp, me) {
+  let list = [];
+  try { list = (await api('content/people')).items; } catch {}
+  pp.innerHTML = `<h3>My page on the website</h3>
+    <p>Is one of these pages yours? Link it to your account so you can keep it up to date.</p>
+    <select id="lp" style="max-width:420px"><option value="">Choose your page…</option>${list.map((i) => `<option value="${esc(i.slug)}">${esc(i.title)}</option>`).join('')}</select>
+    <p style="margin-top:12px"><button type="button" id="lpgo">This is me</button> <span id="lpmsg" class="muted"></span></p>
+    <hr><p>Not on the website yet?</p><p><button type="button" class="btn-2" id="mk">Create my page</button></p>`;
+  pp.querySelector('#lpgo').addEventListener('click', async () => {
+    if (!lp.value) return;
+    try { await api('account', { method: 'POST', body: { person: lp.value } }); renderProfile(document.getElementById('body')); } catch (err) { lpmsg.textContent = err.message; }
+  });
+  pp.querySelector('#mk').addEventListener('click', async () => {
+    const name = prompt('Your name as it should appear on the website', me.name || '');
+    if (!name) return;
+    const slug = slugify(name.replace(/^(dr|prof)\.?\s+/i, ''));
+    const surname = name.trim().split(/\s+/).pop();
+    try {
+      await api('content/people', { method: 'POST', body: { slug, data: { name, group: 'associate', role: 'Associate', base: '—', focus: 'Research focus to be added', bio: 'Research profile to be added.', authorKey: surname, consentToList: true, status: 'draft' } } });
+      await api('account', { method: 'POST', body: { person: slug } });
+      renderProfile(document.getElementById('body'));
+    } catch (err) { alert(err.message); }
+  });
+}
 
 // ---- Visitors & SEO dashboard -------------------------------------------------------------------------------
 let statDays = 30;
@@ -354,7 +439,7 @@ function fieldHtml(f, v, id) {
   const lab = `<label for="${id}">${esc(f.label)}${f.req ? ' *' : ''}</label>`;
   switch (f.type) {
     case 'text': return lab + `<input id="${id}" value="${esc(v ?? '')}">` + help;
-    case 'long': return lab + `<textarea id="${id}" rows="3">${esc(v ?? '')}</textarea>` + help;
+    case 'long': return lab + `<textarea id="${id}" rows="${f.rows || 3}">${esc(v ?? '')}</textarea>` + help;
     case 'md': return lab + `<textarea id="${id}" class="md">${esc(v ?? '')}</textarea><p class="help">${esc(MD_HELP)}</p>` + help;
     case 'num': return lab + `<input id="${id}" type="number" step="any" value="${v ?? ''}">` + help;
     case 'bool': return `<label class="inline" style="margin-top:16px"><input id="${id}" type="checkbox" ${v ? 'checked' : ''}> ${esc(f.label)}</label>` + help;
@@ -371,6 +456,7 @@ function fieldHtml(f, v, id) {
       <input type="file" id="${id}-file" accept="image/jpeg,image/png,image/webp"><input id="${id}" value="${esc(v ?? '')}" placeholder="/uploads/… (set by uploading)">
       <p class="help" id="${id}-msg">Upload a photo (JPG, PNG or WebP). Large photos are resized automatically.${v ? ' Clear the box to remove the image.' : ''}</p></div></div>` + help;
     case 'recs': return `<p style="font-weight:500;margin:14px 0 6px">${esc(f.label)}</p><div id="${id}">${(v || []).map((r) => recHtml(r)).join('')}</div><p><button type="button" class="btn-2" data-addrec="${id}">+ Add recommendation</button></p>` + help;
+    case 'links': return `<p style="font-weight:500;margin:14px 0 6px">${esc(f.label)}</p><div id="${id}">${(v || []).map((r) => linkHtml(r)).join('')}</div><p><button type="button" class="btn-2" data-addlink="${id}">+ Add</button></p>` + help;
     case 'obj': return `<fieldset id="${id}"><legend>${esc(f.label)}</legend>${f.sub.map((sf) => fieldHtml(sf, (v || {})[sf.k], `${id}__${sf.k}`)).join('')}</fieldset>` + help;
   }
   return '';
@@ -388,6 +474,10 @@ function readField(f, id, d) {
     case 'list': return f.options ? [...el.querySelectorAll('input:checked')].map((i) => i.value) : el.value.split('\n').map((x) => x.trim()).filter(Boolean);
     case 'people': return [...el.querySelectorAll('input:checked')].map((i) => i.value);
     case 'recs': return [...el.querySelectorAll('.rec')].map((r) => ({ text: r.querySelector('[data-rt]').value.trim(), why: r.querySelector('[data-rw]').value.trim() })).filter((r) => r.text || r.why);
+    case 'links': return [...el.querySelectorAll('[data-link]')].map((r) => {
+      const o = { title: r.querySelector('[data-lt]').value.trim() }, u = r.querySelector('[data-lu]').value.trim(), n = r.querySelector('[data-ln]').value.trim();
+      if (u) o.url = /^10\.\d{4,}\//.test(u) ? 'https://doi.org/' + u : u; if (n) o.note = n; return o;
+    }).filter((r) => r.title);
     case 'obj': {
       const o = {};
       for (const sf of f.sub) { const x = readField(sf, `${id}__${sf.k}`, d); if (x !== '' && x !== undefined) o[sf.k] = x; }
@@ -406,6 +496,30 @@ async function resizeImage(file, keepFormat) {
   return { blob, type: 'image/jpeg' };
 }
 const toBase64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+
+// Shared by the content editor and My profile: repeatable rows and image uploads.
+function bindFormHelpers(d, fields, folder) {
+  d.addEventListener('click', (e) => {
+    if (e.target.dataset.addrec) { d.querySelector('#' + e.target.dataset.addrec).insertAdjacentHTML('beforeend', recHtml()); d.dataset.dirty = '1'; }
+    if (e.target.dataset.addlink) { d.querySelector('#' + e.target.dataset.addlink).insertAdjacentHTML('beforeend', linkHtml()); d.dataset.dirty = '1'; }
+    if (e.target.hasAttribute('data-delrec')) { e.target.closest('.rec').remove(); d.dataset.dirty = '1'; }
+  });
+  for (const f of fields.filter((f) => f.type === 'image')) {
+    const id = 'f_' + f.k, input = d.querySelector('#' + id), pv = d.querySelector(`#${id}-pv`), msg = d.querySelector(`#${id}-msg`);
+    input.addEventListener('input', () => { input.value ? pv.src = input.value : pv.removeAttribute('src'); });
+    d.querySelector(`#${id}-file`).addEventListener('change', async (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      msg.textContent = 'Uploading…';
+      try {
+        const { blob, type } = await resizeImage(file, f.keepFormat);
+        const r = await api('content/upload', { method: 'POST', body: { name: file.name, type, data: await toBase64(blob), folder } });
+        input.value = r.path; pv.src = URL.createObjectURL(blob); d.dataset.dirty = '1';
+        msg.textContent = 'Uploaded. Click “Save” to use it on the page.';
+      } catch (err) { msg.textContent = err.message; }
+    });
+  }
+}
+const linkHtml = (r = { title: '', url: '', note: '' }) => `<div class="rec" data-link><label>Title</label><input data-lt value="${esc(r.title)}"><label>Link (DOI or web address)</label><input data-lu value="${esc(r.url || '')}" placeholder="https://doi.org/…"><label>Short note (optional)</label><input data-ln value="${esc(r.note || '')}" placeholder="e.g. Journal, year, or why it matters"><p><button type="button" class="btn-2" data-delrec>Remove</button></p></div>`;
 
 async function openEditor(col, slug) {
   const spec = SCHEMA[col];
@@ -438,24 +552,7 @@ async function openEditor(col, slug) {
     t?.addEventListener('input', () => { if (!s_.dataset.touched) s_.value = slugify(t.value); });
     s_.addEventListener('input', () => { s_.dataset.touched = '1'; });
   }
-  d.addEventListener('click', (e) => {
-    if (e.target.dataset.addrec) { d.querySelector('#' + e.target.dataset.addrec).insertAdjacentHTML('beforeend', recHtml()); d.dataset.dirty = '1'; }
-    if (e.target.hasAttribute('data-delrec')) { e.target.closest('.rec').remove(); d.dataset.dirty = '1'; }
-  });
-  for (const f of spec.fields.flatMap((f) => f.type === 'obj' ? [] : [f]).filter((f) => f.type === 'image')) {
-    const id = 'f_' + f.k, input = d.querySelector('#' + id), pv = d.querySelector(`#${id}-pv`), msg = d.querySelector(`#${id}-msg`);
-    input.addEventListener('input', () => { input.value ? pv.src = input.value : pv.removeAttribute('src'); });
-    d.querySelector(`#${id}-file`).addEventListener('change', async (e) => {
-      const file = e.target.files[0]; if (!file) return;
-      msg.textContent = 'Uploading…';
-      try {
-        const { blob, type } = await resizeImage(file, f.keepFormat);
-        const r = await api('content/upload', { method: 'POST', body: { name: file.name, type, data: await toBase64(blob), folder: col } });
-        input.value = r.path; pv.src = URL.createObjectURL(blob); d.dataset.dirty = '1';
-        msg.textContent = 'Uploaded. Click “Save” to use it on the page.';
-      } catch (err) { msg.textContent = err.message; }
-    });
-  }
+  bindFormHelpers(d, spec.fields, col);
   d.querySelector('#save').addEventListener('click', async () => {
     const smsg = d.querySelector('#smsg'), btn = d.querySelector('#save');
     let out;

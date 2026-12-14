@@ -14,6 +14,45 @@ const steps = [
   ['Interview', 'A short conversation with the RITA team.'],
   ['Start', 'Join your cohort, agree your outputs, get to work.'],
 ];
+// What we look for (selection criteria), what it takes (commitments) and what fellows get (benefits).
+const criteria = [
+  ['A question that matters', 'Your research tackles a real problem in Africa’s economic transformation, and you can say who would act differently because of it.'],
+  ['Rigour', 'Sound evidence and methods. Claims that would survive a hostile referee and a sceptical minister.'],
+  ['Originality', 'A fresh angle, new data or a method others have not used, not a repeat of what is already known.'],
+  ['Policy drive', 'You want your work to be used. You are ready to write for policymakers, not only for journals.'],
+  ['Collegiality and integrity', 'You share ideas, give honest feedback, credit others and keep high ethical standards.'],
+];
+const commitments = [
+  ['Produce', 'Over two years: at least one research paper, two Policy Insights and one policy brief, most often co-authored with RITA researchers.'],
+  ['Take part', 'Join your programme’s monthly meet-up online and the annual RITA conference, and present your work at least once a year.'],
+  ['Give back', 'Review one or two colleagues’ drafts a year and, as you progress, mentor the next cohort.'],
+];
+const benefits = [
+  { title: 'Opportunities', code: 'IND', items: [
+    'Co-author papers and Policy Insights with RITA researchers',
+    'Join commissioned research for international organisations, governments and development banks',
+    'Present your work at the annual RITA conference and at partner events',
+    'First call on new projects, consultancies and calls that come through the network',
+  ] },
+  { title: 'Networking', code: 'MIN', items: [
+    'The annual RITA conference, with researchers and policymakers from across Africa and beyond',
+    'Monthly programme meet-ups: share work in progress with your research group',
+    'Seminars and round tables with policymakers, funders and partner institutions',
+    'Introductions to RITA’s partners and to researchers working on the same questions',
+  ] },
+  { title: 'Support', code: 'EN', items: [
+    'A research stipend for the two years of the fellowship',
+    'A senior mentor from the RITA team',
+    'Editing, peer feedback and help turning papers into policy writing',
+    'Methods and data sessions, and help with funding applications',
+  ] },
+  { title: 'Visibility', code: 'INN', items: [
+    'Your own profile page on the RITA website, with your publications and highlights',
+    'Publication of your Policy Insights, briefs and blogs on ritafrica.org',
+    'Support with op-eds and media, and a place on our list of experts for comment',
+    'The RITA name behind your work when you speak to policymakers',
+  ] },
+];
 const faq = [
   ['Who can apply?', 'African researchers with a PhD in economics or a related field, awarded in the last ten years. Final-year PhD candidates can apply too.'],
   ['Can I apply from outside Africa?', 'Yes. Diaspora researchers are welcome. Your work must be about Africa.'],
@@ -21,22 +60,24 @@ const faq = [
   ['Do I have to leave my job?', 'No. The fellowship runs alongside your current position.'],
   ['What languages can I work in?', 'English and French. We publish in English and can help with editing.'],
   ['What do fellows produce?', 'At least one research paper, two Policy Insights and a policy brief over two years. Most fellows co-author with RITA researchers.'],
+  ['What happens after two years?', 'You stay part of RITA. Fellows become alumni fellows for life: you keep your profile page, stay in the network and can join projects, meet-ups and the conference.'],
+  ['What are the monthly meet-ups?', 'One hour online each month with the other researchers in your programme: work in progress, new data, policy news and feedback on drafts.'],
   ['Who owns my work?', 'You do. RITA publishes openly wherever rights allow, with you as author.'],
   ['How are fellows chosen?', 'On the quality and policy relevance of the proposal, fit with our four programmes, and track record for career stage. We aim for a cohort balanced across regions and genders.'],
   ['Is there an application fee?', 'No.'],
 ];
 ---
-<Base title="RITA Fellowship" description="Two years with RITA for early- and mid-career African researchers working on industrial transformation.">
+<Base title="RITA Fellowship" description="Two years with RITA, and a network for life, for early- and mid-career African researchers working on industrial transformation. What it takes and what fellows get.">
   <span hidden data-pagefind-filter="type">Page</span>
   <section class="hero">
     <div class="hero-text">
       <div class="hero-inner">
         <Crumbs items={[['Fellows', '/fellows'], ['Fellowship']]} />
         <h1 class="display mt-24">RITA Fellowship</h1>
-        <p class="lead mt-24">Two years with RITA for early- and mid-career African researchers working on industrial transformation.</p>
+        <p class="lead mt-24">Two years with RITA, and a network for life, for early- and mid-career African researchers working on industrial transformation.</p>
         <div class="row mt-32">
           <a class="btn" href="#register">Register interest</a>
-          <a class="btn btn-secondary" href="#faq">Read the FAQ</a>
+          <a class="btn btn-secondary" href="#benefits">What fellows get</a>
         </div>
       </div>
     </div>
@@ -54,8 +95,8 @@ const faq = [
         </li>
         <li class="wbox">
           <p class="label"><span class="sq c-IND" aria-hidden="true"></span>What</p>
-          <h3 class="h3 mt-16">Stipend, mentoring, publication support</h3>
-          <p class="mt-16 mute">Two years. A research stipend, a mentor, editing and a platform for your work.</p>
+          <h3 class="h3 mt-16">Opportunities, a network and support</h3>
+          <p class="mt-16 mute">Two years of research, networking and publishing with RITA, then alumni fellowship for life. <a href="#benefits">See what fellows get →</a></p>
         </li>
         <li class="wbox">
           <p class="label"><span class="sq c-IND" aria-hidden="true"></span>When</p>
@@ -63,6 +104,55 @@ const faq = [
           <p class="mt-16 mute">Open now, closes 31 March 2027. <a href="/conference/call-for-abstracts">Read the call →</a></p>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section ruled">
+    <div class="wrap statement">
+      <p class="label mute">Being a RITA Fellow</p>
+      <p class="big mt-16">RITA Fellows are researchers who want their work to change how Africa industrialises. We choose people, not only projects: researchers with a question that matters, the rigour to answer it and the drive to see it used.</p>
+    </div>
+  </section>
+
+  <section class="section ruled" id="criteria">
+    <div class="wrap">
+      <h2 class="h2 mb-32">What we look for</h2>
+      <ol class="nolist criteria">
+        {criteria.map(([t, b], i) => (
+          <li><span class="mono mute">0{i + 1}</span><div><h3 class="h3">{t}</h3><p class="mute mt-8">{b}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ruled bg-paper" id="what-it-takes">
+    <div class="wrap">
+      <h2 class="h2">What it takes</h2>
+      <p class="lead mt-16 mb-32">A PhD in economics or a related field from the last ten years (or in your final PhD year), research on Africa, and these commitments:</p>
+      <ul class="grid g3 nolist">
+        {commitments.map(([t, b]) => (
+          <li class="wbox white"><p class="label"><span class="sq c-IND" aria-hidden="true"></span>{t}</p><p class="mt-16">{b}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ruled" id="benefits">
+    <div class="wrap">
+      <h2 class="h2">What fellows get</h2>
+      <p class="lead mt-16 mb-32">Opportunities, a network, support and visibility, and more.</p>
+      <ul class="grid g4 nolist benefits">
+        {benefits.map((b) => (
+          <li class={`benefit c-${b.code}`}>
+            <h3 class="h3">{b.title}</h3>
+            <ul class="nolist mt-16">{b.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+      <div class="forlife mt-32">
+        <h3 class="h3">A fellow for life</h3>
+        <p class="mt-8">The fellowship lasts two years. Being part of RITA does not end. Alumni fellows keep their profile, stay in the network and remain first in line for projects, meet-ups and the conference.</p>
+      </div>
     </div>
   </section>
 
@@ -123,6 +213,16 @@ const faq = [
   .hero-inner :global(.crumbs) { padding-top: 0; }
   .hero :global(.hero-photo) { min-height: 320px; height: 100%; }
   .wbox { background: var(--paper); padding: 28px; }
+  .statement .big { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.4; max-width: 900px; font-weight: 500; }
+  .criteria { display: grid; gap: 0; max-width: 960px; }
+  .criteria li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .wbox.white { background: var(--white, #fff); }
+  .benefit { border-top: 6px solid var(--c); padding-top: 20px; }
+  .benefit ul { display: grid; gap: 12px; }
+  .benefit ul li { padding-left: 18px; position: relative; line-height: 1.5; }
+  .benefit ul li::before { content: ''; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; background: var(--c); }
+  .forlife { background: var(--ink); color: var(--white, #fff); padding: 28px 32px; max-width: 960px; }
+  .forlife p { color: inherit; opacity: .85; }
   .steps li { border-top: 4px solid var(--malachite); padding-top: 24px; display: flex; flex-direction: column; gap: 10px; }
   .step-title { display: block; }
   .form-wrap { max-width: 880px; }

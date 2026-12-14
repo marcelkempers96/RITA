@@ -54,8 +54,10 @@ const people = defineCollection({
       linkedin: z.string().optional(),
       scholar: z.string().optional(),
       orcid: z.string().optional(),
+      researchgate: z.string().optional(),
       site: z.string().optional(),
     }).default({}),
+    highlights: z.array(z.object({ title: z.string(), url: z.string().optional(), note: z.string().optional() })).default([]), // main papers, chosen by the person
     awards: z.array(z.string()).default([]),
     expertise: z.array(z.string()).default([]),
     authorKey: z.string(), // surname used in author strings

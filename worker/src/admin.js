@@ -39,7 +39,8 @@ export async function handleAdmin(req, env, url) {
   if (!me) return json({ error: 'Signed out' }, 401, secHeaders);
 
   if (route === 'logout' && req.method === 'POST') return logout(req, env);
-  if (route === 'me') return json({ email: me.email, name: me.name }, 200, secHeaders);
+  if (route === 'me') return json({ email: me.email, name: me.name, person: me.person || null }, 200, secHeaders);
+  if (route === 'account' && req.method === 'POST') return updateAccount(req, env, me);
   if (route === 'counts') return counts(env);
   if (route === 'stats') return stats(env, url);
   if (route.startsWith('content/')) {
@@ -70,7 +71,7 @@ function cookieOf(req) {
 async function currentAdmin(req, env) {
   const token = cookieOf(req);
   if (!token) return null;
-  const s = await env.DB.prepare("SELECT s.email, a.name FROM sessions s JOIN admins a ON a.email = s.email WHERE s.token_hash = ? AND s.expires > datetime('now')")
+  const s = await env.DB.prepare("SELECT s.email, a.name, a.person FROM sessions s JOIN admins a ON a.email = s.email WHERE s.token_hash = ? AND s.expires > datetime('now')")
     .bind(await sha256(token)).first();
   return s || null;
 }
@@ -126,7 +127,7 @@ async function setup(req, env) {
 }
 
 async function listAdmins(env) {
-  const { results } = await env.DB.prepare("SELECT email, name, created_at, pw_hash IS NOT NULL AS active, invite_expires FROM admins ORDER BY created_at").all();
+  const { results } = await env.DB.prepare("SELECT email, name, person, created_at, pw_hash IS NOT NULL AS active, invite_expires FROM admins ORDER BY created_at").all();
   return json(results, 200, secHeaders);
 }
 
@@ -223,4 +224,29 @@ async function exportCsv(env, url) {
   const csv = '﻿' + [cols.join(','), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\r\n');
   const name = `rita-${url.searchParams.get('form') || 'all'}-${new Date().toISOString().slice(0, 10)}.csv`;
   return new Response(csv, { headers: { ...secHeaders, 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="${name}"` } });
+}
+
+// My account: display name, password, and which person page on the website is theirs.
+async function updateAccount(req, env, me) {
+  const { name, person, currentPassword, newPassword } = await req.json();
+  if (typeof name === 'string') {
+    if (!name.trim()) return json({ error: 'Enter your name.' }, 400, secHeaders);
+    await env.DB.prepare('UPDATE admins SET name = ? WHERE email = ?').bind(name.trim().slice(0, 120), me.email).run();
+  }
+  if (person !== undefined) {
+    if (person !== null && !/^[a-z0-9][a-z0-9-]{0,120}$/.test(person)) return json({ error: 'Unknown person.' }, 400, secHeaders);
+    if (person) {
+      const taken = await env.DB.prepare('SELECT email FROM admins WHERE person = ? AND email != ?').bind(person, me.email).first();
+      if (taken) return json({ error: 'That page is already linked to another admin.' }, 409, secHeaders);
+    }
+    await env.DB.prepare('UPDATE admins SET person = ? WHERE email = ?').bind(person, me.email).run();
+  }
+  if (newPassword !== undefined) {
+    const a = await env.DB.prepare('SELECT pw_hash, pw_salt FROM admins WHERE email = ?').bind(me.email).first();
+    if (!safeEqual((await hashPassword(String(currentPassword || ''), a.pw_salt)).hash, a.pw_hash)) return json({ error: 'Your current password is not right.' }, 400, secHeaders);
+    if (String(newPassword).length < 10) return json({ error: 'Use at least 10 characters.' }, 400, secHeaders);
+    const { hash, salt } = await hashPassword(String(newPassword));
+    await env.DB.prepare('UPDATE admins SET pw_hash = ?, pw_salt = ? WHERE email = ?').bind(hash, salt, me.email).run();
+  }
+  return json({ ok: true }, 200, secHeaders);
 }

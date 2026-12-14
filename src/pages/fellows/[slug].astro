@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import { load, url, TYPE_LABEL, PROGRAMMES, monthYear, type Code, type Person } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const people = await getCollection('people', (p) => p.data.consentToList);
+  const people = await getCollection('people', (p) => p.data.consentToList && p.data.status !== 'draft');
   return people.map((person) => ({ params: { slug: person.id }, props: { person } }));
 }
 const { person } = Astro.props as { person: Person };
@@ -31,7 +31,8 @@ const links = [
   ['Email', p.links.email && `mailto:${p.links.email}`],
   ['LinkedIn', p.links.linkedin],
   ['Google Scholar', p.links.scholar],
-  ['ORCID', p.links.orcid],
+  ['ORCID', p.links.orcid && (/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i.test(p.links.orcid) ? `https://orcid.org/${p.links.orcid}` : p.links.orcid)],
+  ['ResearchGate', p.links.researchgate],
   ['Personal site', p.links.site],
 ] as const;
 const missing = links.filter(([, href]) => !href).map(([l]) => l);
@@ -58,7 +59,7 @@ const ld = {
     <div class="intro">
       <p class="label mute">{p.group === 'staff' ? p.role : groupLabel[p.group] ?? p.role}{p.base && <><span class="sep">·</span>{p.base}</>}</p>
       <h1 class="h1 mt-16">{p.name}</h1>
-      <p class="body bio mt-24">{p.bio}</p>
+      <div class="bio mt-24">{p.bio.split(/\n\s*\n/).map((para) => <p class="body">{para.trim()}</p>)}</div>
       <ul class="nolist chips mt-24" aria-label="Focus">
         {p.focusTags.map((t) => <li class="chip static">{t}</li>)}
       </ul>
@@ -69,6 +70,22 @@ const ld = {
       </ul>
     </div>
   </section>
+
+  {p.highlights.length > 0 && (
+    <section class="section ruled">
+      <div class="wrap">
+        <h2 class="h3 mb-24">Highlights</h2>
+        <ol class="nolist highlights">
+          {p.highlights.map((h) => (
+            <li>
+              {h.url ? <a class="hl-title ext" href={h.url} target="_blank" rel="noopener">{h.title}</a> : <span class="hl-title">{h.title}</span>}
+              {h.note && <p class="mute small mt-8">{h.note}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
 
   <section class="ruled">
     <div class="wrap">
@@ -142,6 +159,11 @@ const ld = {
 <style>
   .profile { display: grid; grid-template-columns: 1fr 2fr; border-top: 1px solid var(--line); margin-top: 24px; }
   .portrait { border-right: 8px solid var(--c); }
+  .bio p + p { margin-top: 16px; }
+  .highlights { display: grid; gap: 20px; max-width: 860px; }
+  .highlights li { border-left: 4px solid var(--malachite); padding-left: 16px; }
+  .hl-title { font-size: 19px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+  .highlights a { text-decoration: none; } .highlights a:hover { text-decoration: underline; }
   .profile.no-portrait { grid-template-columns: 1fr; }
   .profile.no-portrait .intro { width: 100%; max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
   .profile.no-portrait .intro > * { max-width: 760px; }

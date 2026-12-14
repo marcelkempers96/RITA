@@ -1,7 +1,8 @@
 // Fields the admin editor shows for each content collection. Mirrors src/content.config.ts:
 // keep the two in step when a field is added there. Fields not listed here are kept untouched on save.
 // Types: text, long (short paragraph), md (Markdown body), num, bool, enum, list (one item per line),
-// people (pick from people on the site), image (upload), recs (recommendation + why), obj (sub-fields).
+// people (pick from people on the site), image (upload), recs (recommendation + why), links (title + link + note),
+// obj (sub-fields).
 
 const CODES = ['IND', 'MIN', 'EN', 'INN'];
 const PROGRAMME_HELP = 'IND = Green industrialisation, MIN = Transition minerals, EN = Energy and industry, INN = Innovation, firms and work';
@@ -118,7 +119,8 @@ export const COLLECTIONS = {
       { k: 'awards', label: 'Awards', type: 'list' },
       { k: 'links', label: 'Links', type: 'obj', sub: [
         { k: 'email', label: 'Email', type: 'text' }, { k: 'linkedin', label: 'LinkedIn', type: 'text' },
-        { k: 'scholar', label: 'Google Scholar', type: 'text' }, { k: 'orcid', label: 'ORCID', type: 'text' }, { k: 'site', label: 'Website', type: 'text' }] },
+        { k: 'scholar', label: 'Google Scholar', type: 'text' }, { k: 'orcid', label: 'ORCID', type: 'text' }, { k: 'researchgate', label: 'ResearchGate', type: 'text' }, { k: 'site', label: 'Website', type: 'text' }] },
+      { k: 'highlights', label: 'Highlights (main papers)', type: 'links' },
       { k: 'authorKey', label: 'Surname as used in author lists', type: 'text', req: true },
       { k: 'consentToList', label: 'Agreed to be listed on the site', type: 'bool', req: true },
       ...seo,
@@ -240,6 +242,7 @@ export function validate(col, data, peopleIds) {
       }
     }
     if (f.type === 'recs' && (!Array.isArray(v) || v.some((r) => typeof r?.text !== 'string' || typeof r?.why !== 'string'))) errors.push(`${f.label}: each needs a recommendation and a why.`);
+    if (f.type === 'links' && (!Array.isArray(v) || v.some((r) => typeof r?.title !== 'string' || !r.title.trim() || (r.url !== undefined && typeof r.url !== 'string') || (r.note !== undefined && typeof r.note !== 'string')))) errors.push(`${f.label}: each needs a title.`);
     if (f.type === 'obj' && (typeof v !== 'object' || Array.isArray(v))) errors.push(`${f.label} is not valid.`);
   }
   if (col === 'programmes' && data.lead && peopleIds && !peopleIds.includes(data.lead)) errors.push('Lead: unknown person ID.');
