@@ -1,5 +1,5 @@
 ---
-// Site-wide announcement bar for the RITA 2027 call. Hidden after the deadline (at build time and in the browser).
+// Site-wide announcement bar for the RITA 2028 call. Hidden after the deadline (at build time and in the browser).
 import { CONF } from '../../data/conference';
 const open = new Date() < new Date(`${CONF.deadline}T23:59:00+02:00`);
 ---
@@ -7,13 +7,13 @@ const open = new Date() < new Date(`${CONF.deadline}T23:59:00+02:00`);
   <div class="announce" data-announce data-pagefind-ignore>
     <a href="/conference" class="wrap">
       <span class="label tag-sun">{CONF.short}</span>
-      <span>Call for abstracts open<span class="theme">: <strong>{CONF.theme}</strong></span>. Deadline 31 March 2027.</span>
+      <span>Call for abstracts open<span class="theme">: <strong>{CONF.theme}</strong></span>. Deadline 30 September 2027.</span>
       <span class="go" aria-hidden="true">→</span>
     </a>
   </div>
 )}
 <script>
-  if (Date.now() > new Date('2027-03-31T23:59:00+02:00').getTime()) document.querySelector<HTMLElement>('[data-announce]')?.remove();
+  if (Date.now() > new Date('2027-09-30T23:59:00+02:00').getTime()) document.querySelector<HTMLElement>('[data-announce]')?.remove();
 </script>
 <style>
   .announce { background: var(--ink); color: var(--white); font-size: 14px; }

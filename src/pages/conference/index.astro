@@ -1,5 +1,5 @@
 ---
-// RITA Conference 2027: overview. The full call is at /conference/call-for-abstracts.
+// RITA Conference 2028: overview. The full call is at /conference/call-for-abstracts.
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import Timeline from '../../components/conference/Timeline.astro';
@@ -25,7 +25,7 @@ const jsonLd = {
         <dl class="facts mt-48">
           <div class="fact"><dt>When</dt><dd>{CONF.dates}</dd></div>
           <div class="fact"><dt>Where</dt><dd>{CONF.city}</dd></div>
-          <div class="fact"><dt>Abstracts close</dt><dd>31 March 2027</dd></div>
+          <div class="fact"><dt>Abstracts close</dt><dd>30 September 2027</dd></div>
         </dl>
         <div class="row mt-48">
           <a class="btn" href="/conference/submit">Submit an abstract</a>
@@ -76,7 +76,7 @@ const jsonLd = {
       </div>
       <aside class="deadline box-ink">
         <p class="label sun">Deadline</p>
-        <p class="big mt-16">31 March 2027</p>
+        <p class="big mt-16">30 September 2027</p>
         <p class="on-dark mt-8">23:59 South Africa time (UTC+2). Late abstracts are not reviewed.</p>
         <p class="on-dark mt-24" data-countdown hidden><span data-days></span> days left</p>
         <a class="btn btn-light mt-24" href="/conference/submit">Submit an abstract</a>
@@ -123,7 +123,7 @@ const jsonLd = {
     <div class="wrap between">
       <div>
         <h2 class="h2">Your evidence belongs in this room.</h2>
-        <p class="on-dark mt-8">Submit a 300–500 word abstract by 31 March 2027. It takes about 20 minutes.</p>
+        <p class="on-dark mt-8">Submit a 300–500 word abstract by 30 September 2027. It takes about 20 minutes.</p>
       </div>
       <div class="row">
         <a class="btn btn-light" href="/conference/submit">Submit an abstract</a>
@@ -136,7 +136,7 @@ const jsonLd = {
     <div class="wrap with-aside">
       <div>
         <h2 class="h2">Registration and fees</h2>
-        <p class="body mt-16 mute-2">Submitting is free. Registration opens with the decisions on 15 May 2027, and fees are announced then. At least one author of each accepted abstract registers by 30 June 2027.</p>
+        <p class="body mt-16 mute-2">Submitting is free. Registration opens with the decisions on 31 March 2028, and fees are announced then. At least one author of each accepted abstract registers by 30 June 2028.</p>
         <table class="table mt-32">
           <thead><tr><th>Category</th><th>Fee</th><th>Note</th></tr></thead>
           <tbody>{FEES.map(([c, f, n]) => <tr><td>{c}</td><td>{f}</td><td class="mute">{n}</td></tr>)}</tbody>
@@ -145,7 +145,7 @@ const jsonLd = {
       <aside class="box-sand">
         <p class="label">Travel support</p>
         <p class="mt-16">RITA is raising funds for a limited number of travel grants for Africa-based PhD candidates and early-career researchers (within seven years of their PhD). Tick the box when you submit and add a two-line motivation.</p>
-        <p class="small mute mt-16">Decisions by 31 May 2027.</p>
+        <p class="small mute mt-16">Decisions by 30 April 2028.</p>
       </aside>
     </div>
   </section>
@@ -174,7 +174,7 @@ const jsonLd = {
         </div>
         <div class="box">
           <p class="label mute">Scientific committee</p>
-          <p class="mt-16">Announced in January 2027.</p>
+          <p class="mt-16">Announced in January 2028.</p>
         </div>
         <div class="box">
           <p class="label mute">Organising team</p>
@@ -204,7 +204,7 @@ const jsonLd = {
 </Base>
 
 <script>
-  const deadline = new Date('2027-03-31T23:59:00+02:00').getTime();
+  const deadline = new Date('2027-09-30T23:59:00+02:00').getTime();
   const days = Math.ceil((deadline - Date.now()) / 86400000);
   const box = document.querySelector<HTMLElement>('[data-countdown]');
   if (box && days > 0) { box.hidden = false; box.querySelector('[data-days]')!.textContent = String(days); }

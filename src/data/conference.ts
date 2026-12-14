@@ -1,36 +1,37 @@
-// RITA Conference 2027: every date, track and rule lives here, so the pages stay in sync.
+// RITA Conference 2028: every date, track and rule lives here, so the pages stay in sync.
 // Dates are ISO (YYYY-MM-DD). Change them here and every page, the timeline and the banner update.
 
 export const CONF = {
-  short: 'RITA 2027',
-  name: 'RITA Conference 2027',
+  short: 'RITA 2028',
+  name: 'RITA Conference 2028',
   theme: 'Industrialising through the transition',
   strap: 'Evidence for Africa’s next economy',
   edition: 'First RITA Conference on Africa’s green industrial transformation',
   city: 'Johannesburg, South Africa',
   mode: 'In person, with online participation',
-  dates: '9–10 September 2027',
-  start: '2027-09-09',
-  end: '2027-09-10',
-  deadline: '2027-03-31',
-  deadlineText: '31 March 2027, 23:59 SAST (UTC+2)',
+  dates: '7–8 September 2028',
+  start: '2028-09-07',
+  end: '2028-09-08',
+  deadline: '2027-09-30',
+  deadlineText: '30 September 2027, 23:59 SAST (UTC+2)',
   email: 'conference@ritafrica.org',
-  hashtag: '#RITA2027',
+  hashtag: '#RITA2028',
 };
 
 export interface KeyDate { date: string; label: string; detail: string; milestone?: boolean }
 export const KEY_DATES: KeyDate[] = [
   { date: '2026-12-01', label: 'Call for abstracts opens', detail: 'Submissions open on this website.' },
-  { date: '2027-02-15', label: 'Panel proposals close', detail: 'Organised panels of three or four papers.' },
-  { date: '2027-03-31', label: 'Abstracts close', detail: 'Individual papers, posters and roundtable proposals. 23:59 SAST.', milestone: true },
-  { date: '2027-05-15', label: 'Decisions sent', detail: 'Accept, accept as poster, or decline, with reviewer comments.' },
-  { date: '2027-05-31', label: 'Travel support decisions', detail: 'For Africa-based early-career researchers who applied with their abstract.' },
-  { date: '2027-06-30', label: 'Presenter registration closes', detail: 'At least one author of each accepted abstract registers by this date.' },
-  { date: '2027-07-31', label: 'Full papers due', detail: 'Required for the Best Paper Award and the post-conference publication track.' },
-  { date: '2027-08-16', label: 'Programme published', detail: 'Sessions, discussants and keynotes.' },
-  { date: '2027-09-08', label: 'Early-career workshop', detail: 'Pre-conference day for PhD candidates and early-career researchers.' },
-  { date: '2027-09-09', label: 'Conference', detail: 'Two days in Johannesburg, 9–10 September.', milestone: true },
-  { date: '2027-11-30', label: 'Publication track deadline', detail: 'Revised papers for the RITA Working Paper Series and the planned special issue.' },
+  { date: '2027-09-15', label: 'Panel proposals close', detail: 'Organised panels of three or four papers.' },
+  { date: '2027-09-30', label: 'Abstracts close', detail: 'Individual papers, posters and roundtable proposals. 23:59 SAST.', milestone: true },
+  { date: '2027-10-01', label: 'Review', detail: 'Six months of review: every abstract is read by at least two members of the scientific committee.' },
+  { date: '2028-03-31', label: 'Decisions sent', detail: 'Accept, accept as poster, or decline, with reviewer comments.' },
+  { date: '2028-04-30', label: 'Travel support decisions', detail: 'For Africa-based early-career researchers who applied with their abstract.' },
+  { date: '2028-06-30', label: 'Presenter registration closes', detail: 'At least one author of each accepted abstract registers by this date.' },
+  { date: '2028-07-31', label: 'Full papers due', detail: 'Required for the Best Paper Award and the post-conference publication track.' },
+  { date: '2028-08-14', label: 'Programme published', detail: 'Sessions, discussants and keynotes.' },
+  { date: '2028-09-06', label: 'Early-career workshop', detail: 'Pre-conference day for PhD candidates and early-career researchers.' },
+  { date: '2028-09-07', label: 'Conference', detail: 'Two days in Johannesburg, 7–8 September.', milestone: true },
+  { date: '2028-11-30', label: 'Publication track deadline', detail: 'Revised papers for the RITA Working Paper Series and the planned special issue.' },
 ];
 
 export interface Track { n: string; code: 'IND' | 'MIN' | 'EN' | 'INN'; title: string; summary: string; questions: string[] }
@@ -67,7 +68,7 @@ export const TRACKS: Track[] = [
 export interface Format { title: string; length: string; detail: string }
 export const FORMATS: Format[] = [
   { title: 'Paper', length: '15 min + discussant', detail: 'Individual research paper. Grouped by the committee into sessions of four, each with a discussant.' },
-  { title: 'Organised panel', length: '90 min', detail: 'Three or four papers on one question, with a chair and discussant you propose. Closes 15 February.' },
+  { title: 'Organised panel', length: '90 min', detail: 'Three or four papers on one question, with a chair and discussant you propose. Closes 15 September.' },
   { title: 'Policy roundtable', length: '60 min', detail: 'Researchers and decision-makers on one policy problem. Three to five speakers, at least one from government, a DFI or business.' },
   { title: 'Poster and lightning talk', length: '5 min + poster', detail: 'Early results, work in progress or data. Posters stay up for both days.' },
 ];
@@ -101,8 +102,8 @@ export const FEES: [string, string, string][] = [
 
 export const FAQ: [string, string][] = [
   ['Who can submit?', 'Anyone working on Africa’s industrial and green transition: researchers at any career stage, policy analysts, and practitioners with evidence to share. We especially welcome Africa-based and early-career researchers.'],
-  ['Does it cost anything to submit?', 'No. Submitting an abstract is free. Registration fees apply only to accepted presenters and attendees, and are announced with the decisions on 15 May 2027.'],
-  ['Do I need a full paper to submit?', 'No. Submit an abstract by 31 March. A full paper is needed by 31 July only for the Best Paper Award and the publication track.'],
+  ['Does it cost anything to submit?', 'No. Submitting an abstract is free. Registration fees apply only to accepted presenters and attendees, and are announced with the decisions on 31 March 2028.'],
+  ['Do I need a full paper to submit?', 'No. Submit an abstract by 30 September. A full paper is needed by 31 July only for the Best Paper Award and the publication track.'],
   ['Can I submit more than one abstract?', 'You can present one paper. You can co-author others, as long as a different author presents each.'],
   ['Can I present online?', 'In-person presentation is preferred. A limited number of online slots exist for presenters who cannot travel, for example because of visa delays. Say so when you submit.'],
   ['Will you help with visas?', 'Yes. Accepted presenters receive an invitation letter on request. Apply early: South African visas can take several weeks.'],

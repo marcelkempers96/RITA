@@ -36,7 +36,7 @@ fallthrough = true
 # Sites allowed to post forms (comma-separated origins).
 ALLOWED_ORIGINS = "https://ritafrica.org,https://www.ritafrica.org,https://rita.marcelkempers-workspace.workers.dev,https://marcelkempers96.github.io,http://localhost:4321"
 # Abstracts can be edited by their authors until this moment (UTC).
-ABSTRACT_DEADLINE = "2027-03-31T21:59:00Z"
+ABSTRACT_DEADLINE = "2027-09-30T21:59:00Z"
 # Website editing in /admin commits content to this repo and branch (secret GITHUB_TOKEN set in Cloudflare).
 GITHUB_REPO = "marcelkempers96/RITA"
 GITHUB_BRANCH = "claude/sweet-cray-9ebjun"

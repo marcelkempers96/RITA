@@ -7,7 +7,7 @@ const { compact = false } = Astro.props;
 const d = (iso: string) => new Date(`${iso}T12:00:00Z`);
 const day = (iso: string) => d(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const year = (iso: string) => d(iso).getUTCFullYear();
-const items = compact ? KEY_DATES.filter((k) => k.milestone || ['2026-12-01', '2027-05-15', '2027-07-31'].includes(k.date)) : KEY_DATES;
+const items = compact ? KEY_DATES.filter((k) => k.milestone || ['2026-12-01', '2028-03-31', '2028-07-31'].includes(k.date)) : KEY_DATES;
 ---
 <ol class:list={['kd', 'nolist', { compact }]} data-timeline>
   {items.map((k) => (

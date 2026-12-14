@@ -1,5 +1,5 @@
 ---
-// RITA Conference 2027: abstract submission. Posts to the RITA backend (see /api); no account needed.
+// RITA Conference 2028: abstract submission. Posts to the RITA backend (see /api); no account needed.
 // Authors get a private edit link (id + key), remembered in this browser, to edit until the deadline and see the decision.
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
@@ -8,14 +8,14 @@ const codes = ['IND', 'MIN', 'EN', 'INN'];
 const steps = [
   ['Fill in the form below', 'No account needed. Have your abstract and author details ready.'],
   ['Write your abstract', '300–500 words, a track and a format. About 20 minutes.'],
-  ['Edit until 31 March', 'You get a private link to change your abstract until the call closes.'],
-  ['Hear back by 15 May', 'The decision and reviewer comments appear on your private link.'],
+  ['Edit until 30 September', 'You get a private link to change your abstract until the call closes.'],
+  ['Hear back by 31 March 2028', 'The decision and reviewer comments appear on your private link.'],
 ];
 ---
 <Base title={`Submit an abstract · ${CONF.name}`} description={`Submit an abstract to ${CONF.name}. Deadline ${CONF.deadlineText}.`} noNewsletter>
   <div data-pagefind-ignore>
     <section class="wrap">
-      <Crumbs items={[['Conference 2027', '/conference'], ['Submit an abstract']]} />
+      <Crumbs items={[['Conference 2028', '/conference'], ['Submit an abstract']]} />
       <div class="page-head">
         <p class="row tags">
           <span class="tag open">Open</span>
@@ -37,8 +37,8 @@ const steps = [
         <dl class="facts">
           <div class="fact"><dt>Type</dt><dd>Call for abstracts</dd></div>
           <div class="fact"><dt>Where</dt><dd>Johannesburg and online</dd></div>
-          <div class="fact"><dt>Deadline</dt><dd>31 March 2027</dd></div>
-          <div class="fact"><dt>Decisions</dt><dd>15 May 2027</dd></div>
+          <div class="fact"><dt>Deadline</dt><dd>30 September 2027</dd></div>
+          <div class="fact"><dt>Decisions</dt><dd>31 March 2028</dd></div>
           <div class="fact"><dt>Tracks</dt><dd>Nine, across all programmes</dd></div>
         </dl>
       </div>
@@ -96,7 +96,7 @@ const steps = [
     <section class="wrap" data-state="loading"><p class="mute">Loading…</p></section>
 
     <section class="wrap" data-state="closed" hidden>
-      <div class="gate"><h2 class="h2">The call is closed</h2><p class="lead mt-16">Abstracts closed on 31 March 2027. Decisions are sent by 15 May 2027.</p></div>
+      <div class="gate"><h2 class="h2">The call is closed</h2><p class="lead mt-16">Abstracts closed on 30 September 2027. Decisions are sent by 31 March 2028.</p></div>
     </section>
 
     <section class="wrap" data-state="offline" hidden>
@@ -112,7 +112,7 @@ const steps = [
     </section>
 
     <section class="wrap" data-state="done" hidden tabindex="-1">
-      <div class="form-success"><h2>Abstract received.</h2><p>Thank you. Your reference is <strong class="mono" data-done-id></strong>. Save your private link: it lets you edit your abstract until 31 March 2027 and shows the decision by 15 May 2027.</p>
+      <div class="form-success"><h2>Abstract received.</h2><p>Thank you. Your reference is <strong class="mono" data-done-id></strong>. Save your private link: it lets you edit your abstract until 30 September 2027 and shows the decision by 31 March 2028.</p>
         <p class="mt-16"><input class="input mono" readonly data-done-link aria-label="Your private link" /></p>
         <p class="mt-16"><button type="button" class="btn btn-secondary" data-copy-link>Copy link</button></p></div>
     </section>
@@ -136,7 +136,7 @@ const steps = [
           <select id="a-format" class="select" name="format" required data-label="format">
             <option value="paper">Paper</option>
             <option value="poster">Poster and lightning talk</option>
-            <option value="panel">Organised panel (closes 15 February)</option>
+            <option value="panel">Organised panel (closes 15 September)</option>
             <option value="roundtable">Policy roundtable</option>
           </select>
         </div>
@@ -249,7 +249,7 @@ const steps = [
   const form = $<HTMLFormElement>('[data-abstract-form]');
   const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
   const STATUS: Record<string, string> = { submitted: 'Submitted', under_review: 'Under review', accepted: 'Accepted', accepted_poster: 'Accepted as poster', declined: 'Declined', withdrawn: 'Withdrawn', spam: 'Withdrawn' };
-  const open = Date.now() < new Date('2027-03-31T23:59:00+02:00').getTime();
+  const open = Date.now() < new Date('2027-09-30T23:59:00+02:00').getTime();
   const STORE = 'rita-abstracts';
   type Saved = { id: string; key: string; title: string };
   const saved = (): Saved[] => { try { return JSON.parse(localStorage.getItem(STORE) || '[]'); } catch { return []; } };
