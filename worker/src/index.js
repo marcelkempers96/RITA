@@ -5,6 +5,7 @@
 //   /admin …                          password-protected review page for the RITA team (see admin.js)
 // Storage: D1 (entries, admins, sessions) and R2 (uploaded files). No accounts for the public.
 import { handleAdmin } from './admin.js';
+import { recordHit, pruneStats } from './analytics.js';
 import { json, nowIso, sha256, randomToken, newId, ipHash, cors, safeEqual } from './util.js';
 
 const FORMS = {
@@ -23,6 +24,7 @@ const FILE_TYPES = /\.(pdf|docx?|odt|rtf|jpe?g|png|webp)$/i;
 const PER_HOUR = 20; // entries per visitor per hour
 
 export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(pruneStats(env)); },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.hostname.startsWith('www.')) {
@@ -56,6 +58,7 @@ async function handleApi(req, env, url) {
     if (req.method === 'PUT') return editOwn(req, env, parts[2], url);
   }
   if (parts[1] === 'health') return json({ ok: true });
+  if (parts[1] === 'hit' && req.method === 'POST') return recordHit(req, env);
   return json({ error: 'Not found' }, 404);
 }
 

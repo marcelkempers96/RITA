@@ -40,3 +40,10 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS login_attempts_ip ON login_attempts(ip_hash, at);
+
+-- Cookie-free visitor statistics. No IP addresses or cookies are stored: a visitor is counted once per day
+-- through a salted hash that changes every day and cannot be linked across days.
+CREATE TABLE IF NOT EXISTS page_views (day TEXT NOT NULL, path TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, path));
+CREATE TABLE IF NOT EXISTS daily_visitors (day TEXT NOT NULL, vhash TEXT NOT NULL, PRIMARY KEY (day, vhash));
+CREATE TABLE IF NOT EXISTS sources (day TEXT NOT NULL, source TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, source));
+CREATE TABLE IF NOT EXISTS countries (day TEXT NOT NULL, country TEXT NOT NULL, visitors INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, country));

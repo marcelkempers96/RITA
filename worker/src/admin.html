@@ -50,6 +50,33 @@
   .muted { color:var(--mute); font-size:14px; }
   .files a { display:block; }
   hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+  .drawer.wide { width:min(920px, 100%); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .chips button { background:var(--white); color:var(--ink); border:1px solid var(--line); padding:6px 12px; font-size:14px; }
+  .chips button[aria-current] { background:var(--ink); color:var(--white); border-color:var(--ink); }
+  .banner { padding:10px 14px; margin-bottom:16px; border-left:4px solid var(--malachite); background:#dcebe5; }
+  .banner.wait { border-color:var(--sun); background:#f7ecd2; } .banner.bad { border-color:var(--laterite); background:#f6dfd6; }
+  .help { color:var(--mute); font-size:13px; margin:4px 0 0; }
+  .checks { display:flex; flex-wrap:wrap; gap:6px 18px; } .checks label { font-weight:400; margin:0; display:flex; gap:6px; align-items:center; }
+  .checks input, label.inline input { width:auto; }
+  label.inline { display:flex; gap:8px; align-items:center; font-weight:500; }
+  fieldset { border:1px solid var(--line); padding:4px 16px 16px; margin:14px 0 0; } legend { font-weight:600; padding:0 6px; }
+  .img-field { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; } .img-field img { width:180px; height:110px; object-fit:cover; background:var(--sand); border:1px solid var(--line); }
+  .img-field .col { flex:1; min-width:240px; } .img-field input[type=file] { border:0; padding:8px 0; background:transparent; }
+  .rec { border:1px solid var(--line); padding:4px 12px 12px; margin-top:10px; }
+  details.box { border:1px solid var(--line); padding:8px 16px; margin-top:20px; background:var(--paper); } details.box summary { cursor:pointer; font-weight:600; }
+  textarea.md { min-height:360px; font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:14px; }
+  .sticky { position:sticky; bottom:-28px; background:var(--white); padding:14px 0; border-top:1px solid var(--line); margin-top:20px; }
+  .tag { font:500 11px/1 "IBM Plex Mono", monospace; text-transform:uppercase; letter-spacing:.06em; padding:3px 6px; background:var(--sand); margin-left:8px; white-space:nowrap; }
+  .tag.draft { background:#eee; color:var(--mute); } .tag.pub { background:var(--sun); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:16px; }
+  .kpi { background:var(--white); border:1px solid var(--line); padding:16px; } .kpi b { display:block; font-size:30px; line-height:1.1; margin-top:6px; }
+  .kpi .delta { font:500 12px/1 "IBM Plex Mono", monospace; } .up { color:var(--malachite); } .down { color:var(--laterite); }
+  .panel { background:var(--white); border:1px solid var(--line); padding:16px 20px; margin-bottom:16px; } .panel h3 { margin:0 0 12px; font-size:18px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; } .grid2 .panel { margin:0; }
+  .chart svg { width:100%; height:auto; display:block; } .legend { display:flex; gap:16px; font-size:14px; margin-bottom:6px; } .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:6px; }
+  table.mini { border:0; } table.mini td, table.mini th { padding:6px 8px; font-size:14px; } table.mini tbody tr { cursor:default; }
+  .vbar { height:6px; background:var(--malachite); opacity:.35; margin-top:4px; }
   @media (max-width:700px) { dl.kv { grid-template-columns:1fr; } .hide-sm { display:none; } main { padding:16px; } }
 </style>
 </head>
@@ -127,16 +154,18 @@ async function start() {
 }
 
 async function render() {
-  const [counts, rows] = await Promise.all([api('counts'), state.form === '_admins' ? null : api('entries?' + new URLSearchParams(Object.entries(state).filter(([, v]) => v)))]);
+  const [counts, rows] = await Promise.all([api('counts'), state.form.startsWith('_') ? null : api('entries?' + new URLSearchParams(Object.entries(state).filter(([, v]) => v)))]);
   const by = Object.fromEntries(counts.map((c) => [c.form, c]));
   const total = counts.reduce((a, c) => a + c.total, 0), open = counts.reduce((a, c) => a + (c.open || 0), 0);
   const tab = ([k, l]) => { const c = k ? by[k] : { total, open }; return `<button type="button" data-form="${k}" ${state.form === k ? 'aria-current="page"' : ''}>${l}<span class="count ${c?.open ? 'hot' : ''}">${c?.open ? c.open + ' new' : c?.total || 0}</span></button>`; };
   const statuses = STATUSES[state.form] || [...new Set(Object.values(STATUSES).flat())];
-  app.innerHTML = `<nav class="tabs">${FORMS.map(tab).join('')}<button type="button" data-form="_admins" ${state.form === '_admins' ? 'aria-current="page"' : ''}>Admins</button></nav>
+  app.innerHTML = `<nav class="tabs">${FORMS.map(tab).join('')} <button type="button" data-form="_stats" ${state.form === '_stats' ? 'aria-current="page"' : ''}>Visitors &amp; SEO</button><button type="button" data-form="_content" ${state.form === '_content' ? 'aria-current="page"' : ''}>Edit website</button><button type="button" data-form="_admins" ${state.form === '_admins' ? 'aria-current="page"' : ''}>Admins</button></nav>
     <div id="body"></div>`;
   app.querySelectorAll('[data-form]').forEach((b) => b.addEventListener('click', () => { state = { form: b.dataset.form, status: '', q: '' }; render(); }));
   const body = document.getElementById('body');
   if (state.form === '_admins') return renderAdmins(body);
+  if (state.form === '_content') return renderContent(body);
+  if (state.form === '_stats') return renderStats(body);
   body.innerHTML = `<div class="tools">
       <input type="search" id="q" placeholder="Search name, email, title, ID…" value="${esc(state.q)}">
       <select id="st"><option value="">All statuses (except spam)</option>${statuses.map((s) => `<option value="${s}" ${state.status === s ? 'selected' : ''}>${human(s)}</option>`).join('')}</select>
@@ -175,7 +204,7 @@ async function openEntry(id) {
     ${['abstract', 'submission'].includes(e.form) ? `<label for="dpub">Note to the author (they see this with their status)</label><textarea id="dpub">${esc(e.public_note || '')}</textarea>` : ''}
     <p class="row" style="margin-top:16px"><button type="button" id="save">Save</button><span id="saved" class="muted"></span><span style="flex:1"></span><button type="button" class="danger" id="del">Delete</button></p>`;
   document.body.appendChild(d);
-  d.querySelector('#close').addEventListener('click', () => d.remove());
+  d.querySelector('#close').addEventListener('click', closeDrawer);
   d.querySelector('#save').addEventListener('click', async () => {
     const body = { status: dst.value, note: dnote.value };
     if (document.getElementById('dpub')) body.public_note = dpub.value;
@@ -209,8 +238,264 @@ async function renderAdmins(body) {
   function renderAdminsKeep() { /* list refreshes next time the tab opens; the link stays on screen */ }
 }
 
+
+// ---- Visitors & SEO dashboard -------------------------------------------------------------------------------
+let statDays = 30;
+const fmt = (n) => Number(n || 0).toLocaleString('en-GB');
+const countryName = (c) => { try { return c === '??' ? 'Unknown' : new Intl.DisplayNames(['en'], { type: 'region' }).of(c); } catch { return c; } };
+
+function lineChart(series, keys) {
+  const W = 800, H = 230, L = 44, R = 12, T = 12, B = 28;
+  const max = Math.max(4, ...series.flatMap((d) => keys.map((k) => d[k.k])));
+  const step = Math.pow(10, Math.floor(Math.log10(max))); const top = Math.ceil(max / step) * step;
+  const x = (i) => L + (series.length < 2 ? 0 : (i * (W - L - R)) / (series.length - 1));
+  const y = (v) => T + (H - T - B) * (1 - v / top);
+  const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => `<line x1="${L}" x2="${W - R}" y1="${y(top * f)}" y2="${y(top * f)}" stroke="#DEDBD3"/><text x="${L - 6}" y="${y(top * f) + 4}" text-anchor="end" font-size="11" fill="#5f5d57">${fmt(Math.round(top * f))}</text>`).join('');
+  const every = Math.max(1, Math.ceil(series.length / 8));
+  const xl = series.map((d, i) => i % every ? '' : `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#5f5d57">${new Date(d.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</text>`).join('');
+  const lines = keys.map((k) => `<polyline fill="none" stroke="${k.c}" stroke-width="2.5" stroke-linejoin="round" points="${series.map((d, i) => `${x(i)},${y(d[k.k])}`).join(' ')}"/>`
+    + series.map((d, i) => `<circle cx="${x(i)}" cy="${y(d[k.k])}" r="${series.length > 60 ? 0 : 3}" fill="${k.c}"><title>${d.label || d.day}: ${fmt(d[k.k])} ${k.label.toLowerCase()}</title></circle>`).join('')).join('');
+  const hit = series.map((d, i) => `<rect x="${x(i) - (W - L - R) / series.length / 2}" y="${T}" width="${(W - L - R) / series.length}" height="${H - T - B}" fill="transparent"><title>${d.label || d.day}\n${keys.map((k) => `${k.label}: ${fmt(d[k.k])}`).join('\n')}</title></rect>`).join('');
+  return `<div class="chart"><div class="legend">${keys.map((k) => `<span><i style="background:${k.c}"></i>${k.label}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${keys.map((k) => k.label).join(' and ')} over time">${grid}${xl}${lines}${hit}</svg></div>`;
+}
+function weekly(series) {
+  const out = [];
+  for (let i = 0; i < series.length; i += 7) {
+    const chunk = series.slice(i, i + 7);
+    out.push(chunk.reduce((a, d) => ({ ...a, views: a.views + d.views, visitors: a.visitors + d.visitors, subscribers: a.subscribers + d.subscribers, forms: a.forms + d.forms }),
+      { day: chunk[0].day, label: 'Week of ' + chunk[0].day, views: 0, visitors: 0, subscribers: 0, forms: 0 }));
+  }
+  return out;
+}
+const delta = (now, before) => { if (!before) return now ? '<span class="delta up">new</span>' : ''; const p = Math.round(((now - before) / before) * 100); return `<span class="delta ${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '▲' : '▼'} ${Math.abs(p)}% vs previous ${statDays} days</span>`; };
+
+async function renderStats(body) {
+  body.innerHTML = '<p class="muted">Loading…</p>';
+  let d;
+  try { d = await api('stats?days=' + statDays); } catch (err) { body.innerHTML = `<div class="err">${esc(err.message)}</div>`; return; }
+  const series = statDays > 90 ? weekly(d.series) : d.series;
+  const search = d.sources.filter((x) => x.source.startsWith('Search:')).reduce((a, x) => a + x.views, 0);
+  const maxPage = Math.max(1, ...d.pages.map((p) => p.views));
+  body.innerHTML = `<div class="tools"><select id="days" style="max-width:220px">${[[7, 'Last 7 days'], [30, 'Last 30 days'], [90, 'Last 90 days'], [365, 'Last 12 months']].map(([v, l]) => `<option value="${v}" ${v === statDays ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <span class="muted">Counted without cookies. Bots are left out. Today’s numbers update live.</span></div>
+    <div class="kpis">
+      <div class="kpi"><span class="label">Visitors</span><b>${fmt(d.totals.visitors)}</b>${delta(d.totals.visitors, d.previous.visitors)}</div>
+      <div class="kpi"><span class="label">Page views</span><b>${fmt(d.totals.views)}</b>${delta(d.totals.views, d.previous.views)}</div>
+      <div class="kpi"><span class="label">New subscribers</span><b>${fmt(d.totals.subscribers)}</b>${delta(d.totals.subscribers, d.previous.subscribers)}</div>
+      <div class="kpi"><span class="label">Newsletter members (all time)</span><b>${fmt(d.totals.subscribersAll)}</b></div>
+      <div class="kpi"><span class="label">Visits from search engines</span><b>${fmt(search)}</b></div>
+    </div>
+    <div class="panel"><h3>Visitors and page views${statDays > 90 ? ' (per week)' : ''}</h3>${lineChart(series, [{ k: 'views', label: 'Page views', c: '#1D6B55' }, { k: 'visitors', label: 'Visitors', c: '#C2502A' }])}</div>
+    <div class="panel"><h3>Sign-ups${statDays > 90 ? ' (per week)' : ''}</h3>${lineChart(series, [{ k: 'subscribers', label: 'Newsletter sign-ups', c: '#E2A93B' }, { k: 'forms', label: 'Other forms (contact, events, abstracts…)', c: '#111110' }])}</div>
+    <div class="panel"><h3>Most viewed pages</h3>${d.pages.length ? `<table class="mini"><thead><tr><th>Page</th><th style="text-align:right">Views</th></tr></thead><tbody>${d.pages.map((p) => `<tr><td>${p.title ? esc(p.title) + '<br>' : ''}<a class="muted mono" style="font-size:12px" href="${esc(p.path)}" target="_blank" rel="noopener">${esc(p.path)}</a><div class="vbar" style="width:${(p.views / maxPage) * 100}%"></div></td><td style="text-align:right">${fmt(p.views)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No views yet in this period.</p>'}</div>
+    <div class="grid2">
+      <div class="panel"><h3>Where visitors come from</h3>${d.sources.length ? `<table class="mini"><tbody>${d.sources.map((x) => `<tr><td>${esc(x.source)}</td><td style="text-align:right">${fmt(x.views)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No data yet.</p>'}
+        <p class="help">“Search: Google” etc. are visits from search results. Which search words people used is only visible in Google Search Console.</p></div>
+      <div class="panel"><h3>Countries</h3>${d.countries.length ? `<table class="mini"><tbody>${d.countries.map((x) => `<tr><td>${esc(countryName(x.country))}</td><td style="text-align:right">${fmt(x.visitors)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No data yet.</p>'}</div>
+      <div class="panel"><h3>Form sign-ups by type</h3>${d.forms.length ? `<table class="mini"><tbody>${d.forms.map((x) => `<tr><td>${esc(x.form)}</td><td style="text-align:right">${fmt(x.n)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">None in this period.</p>'}</div>
+    </div>
+    <div class="panel" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>Newsletter members</h3><a class="btn btn-2" href="/admin/api/export.csv?form=newsletter">Download spreadsheet (CSV)</a></div>
+      ${d.subscribers.length ? `<table class="mini"><thead><tr><th>Email</th><th>Name</th><th class="hide-sm">Lists</th><th>Signed up</th><th>Status</th></tr></thead><tbody>${d.subscribers.map((x) => `<tr><td><a href="mailto:${esc(x.email)}">${esc(x.email)}</a></td><td>${esc(x.name || '—')}</td><td class="hide-sm muted">${esc(x.lists || '—')}</td><td class="mono" style="font-size:12px">${when(x.at)}</td><td><span class="st ${esc(x.status)}">${esc(human(x.status))}</span></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No members yet.</p>'}</div>`;
+  days.addEventListener('change', () => { statDays = Number(days.value); renderStats(body); });
+}
+
+// ---- Edit website ------------------------------------------------------------------------------------------
+let SCHEMA = null, PEOPLE = [], cstate = { col: 'insights', q: '' }, statusTimer = null;
+const MD_HELP = 'Formatting: leave a blank line between paragraphs. ## Heading · - bullet point · **bold** · *italic* · [link text](https://…)';
+
+async function renderContent(body) {
+  try { SCHEMA ||= await api('content/schema'); }
+  catch (err) { body.innerHTML = `<div class="err">${esc(err.message)}</div>`; return; }
+  const cols = Object.entries(SCHEMA);
+  body.innerHTML = `<div id="pub"></div>
+    <div class="chips">${cols.map(([k, c]) => `<button type="button" data-col="${k}" ${cstate.col === k ? 'aria-current="true"' : ''}>${esc(c.label)}</button>`).join('')}</div>
+    <div id="clist"><p class="muted">Loading…</p></div>`;
+  body.querySelectorAll('[data-col]').forEach((b) => b.addEventListener('click', () => { cstate = { col: b.dataset.col, q: '' }; renderContent(body); }));
+  refreshStatus();
+  const spec = SCHEMA[cstate.col];
+  let res;
+  try { res = await api('content/' + cstate.col); } catch (err) { clist.innerHTML = `<div class="err">${esc(err.message)}</div>`; return; }
+  PEOPLE = res.people;
+  const asc = ['name', 'order'].includes(spec.sort);
+  const items = res.items.sort((a, b) => {
+    const x = a.sortValue ?? '', y = b.sortValue ?? '';
+    return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1) || a.title.localeCompare(b.title);
+  });
+  const draw = () => {
+    const q = cstate.q.toLowerCase();
+    const shown = items.filter((i) => !q || i.title.toLowerCase().includes(q) || i.slug.includes(q));
+    document.getElementById('crows').innerHTML = shown.length ? `<table><thead><tr><th>Title</th><th class="hide-sm">Web address</th></tr></thead><tbody>
+      ${shown.map((i) => `<tr data-slug="${esc(i.slug)}"><td>${esc(i.title)}${i.status === 'draft' ? '<span class="tag draft">Draft</span>' : ''}${i.changed ? '<span class="tag pub">Saved, publishing</span>' : ''}</td>
+        <td class="hide-sm muted mono" style="font-size:13px">${esc(spec.url.replace('{slug}', i.slug))}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nothing found.</div>';
+    document.querySelectorAll('#crows tr[data-slug]').forEach((tr) => tr.addEventListener('click', () => openEditor(cstate.col, tr.dataset.slug)));
+  };
+  clist.innerHTML = `<div class="tools"><input type="search" id="cq" placeholder="Search ${esc(spec.label.toLowerCase())}…" value="${esc(cstate.q)}">
+    ${spec.noCreate ? '' : `<button type="button" id="cnew">+ Add new</button>`}<span class="muted">${items.length} items</span></div><div id="crows"></div>`;
+  cq.addEventListener('input', () => { cstate.q = cq.value.trim(); draw(); });
+  document.getElementById('cnew')?.addEventListener('click', () => openEditor(cstate.col, null));
+  draw();
+}
+
+async function refreshStatus() {
+  clearTimeout(statusTimer);
+  const el = document.getElementById('pub'); if (!el) return;
+  try {
+    const s = await api('content/status');
+    if (s.state === 'live') el.innerHTML = '<div class="banner">The website is up to date with all saved changes.</div>';
+    else if (s.state === 'publishing') { el.innerHTML = '<div class="banner wait">Publishing the latest saved change… This usually takes 1 to 2 minutes. This message updates by itself.</div>'; statusTimer = setTimeout(refreshStatus, 15000); }
+    else el.innerHTML = `<div class="banner bad">The latest change has not gone live after 12 minutes. The website probably could not use it, so the previous version is still online. Tell Marcel (last change: “${esc(s.message || '')}”).</div>`;
+  } catch { el.innerHTML = ''; }
+}
+
+const slugify = (t) => t.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+
+function fieldHtml(f, v, id) {
+  const help = f.help ? `<p class="help">${esc(f.help)}</p>` : '';
+  const lab = `<label for="${id}">${esc(f.label)}${f.req ? ' *' : ''}</label>`;
+  switch (f.type) {
+    case 'text': return lab + `<input id="${id}" value="${esc(v ?? '')}">` + help;
+    case 'long': return lab + `<textarea id="${id}" rows="3">${esc(v ?? '')}</textarea>` + help;
+    case 'md': return lab + `<textarea id="${id}" class="md">${esc(v ?? '')}</textarea><p class="help">${esc(MD_HELP)}</p>` + help;
+    case 'num': return lab + `<input id="${id}" type="number" step="any" value="${v ?? ''}">` + help;
+    case 'bool': return `<label class="inline" style="margin-top:16px"><input id="${id}" type="checkbox" ${v ? 'checked' : ''}> ${esc(f.label)}</label>` + help;
+    case 'enum': return lab + `<select id="${id}">${(f.req ? [] : f.options.includes('') ? [] : ['']).concat(f.options).map((o) => `<option value="${esc(o)}" ${(v ?? '') === o ? 'selected' : ''}>${esc(o || '—')}</option>`).join('')}</select>` + help;
+    case 'list':
+      if (f.options) return `<p style="font-weight:500;margin:14px 0 6px">${esc(f.label)}</p><div class="checks" id="${id}">${f.options.map((o) => `<label><input type="checkbox" value="${esc(o)}" ${(v || []).includes(o) ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>` + help;
+      return lab + `<textarea id="${id}" rows="${Math.min(10, Math.max(3, (v || []).length + 1))}">${esc((v || []).join('\n'))}</textarea><p class="help">One per line.</p>` + help;
+    case 'people': {
+      const known = new Set(PEOPLE.map((p) => p.id));
+      const extra = (v || []).filter((x) => !known.has(x)).map((x) => ({ id: x, name: x + ' (unknown)' }));
+      return `<p style="font-weight:500;margin:14px 0 6px">${esc(f.label)}</p><div class="checks" id="${id}">${PEOPLE.concat(extra).map((p) => `<label><input type="checkbox" value="${esc(p.id)}" ${(v || []).includes(p.id) ? 'checked' : ''}> ${esc(p.name)}</label>`).join('')}</div>` + help;
+    }
+    case 'image': return lab + `<div class="img-field"><img id="${id}-pv" alt="" ${v ? `src="${esc(v)}"` : ''}><div class="col">
+      <input type="file" id="${id}-file" accept="image/jpeg,image/png,image/webp"><input id="${id}" value="${esc(v ?? '')}" placeholder="/uploads/… (set by uploading)">
+      <p class="help" id="${id}-msg">Upload a photo (JPG, PNG or WebP). Large photos are resized automatically.${v ? ' Clear the box to remove the image.' : ''}</p></div></div>` + help;
+    case 'recs': return `<p style="font-weight:500;margin:14px 0 6px">${esc(f.label)}</p><div id="${id}">${(v || []).map((r) => recHtml(r)).join('')}</div><p><button type="button" class="btn-2" data-addrec="${id}">+ Add recommendation</button></p>` + help;
+    case 'obj': return `<fieldset id="${id}"><legend>${esc(f.label)}</legend>${f.sub.map((sf) => fieldHtml(sf, (v || {})[sf.k], `${id}__${sf.k}`)).join('')}</fieldset>` + help;
+  }
+  return '';
+}
+const recHtml = (r = { text: '', why: '' }) => `<div class="rec"><label>Recommendation</label><textarea rows="2" data-rt>${esc(r.text)}</textarea><label>Why</label><textarea rows="2" data-rw>${esc(r.why)}</textarea><p><button type="button" class="btn-2" data-delrec>Remove</button></p></div>`;
+
+function readField(f, id, d) {
+  const el = d.querySelector('#' + id);
+  switch (f.type) {
+    case 'text': case 'long': case 'image': return el.value.trim();
+    case 'md': return el.value.replace(/\s+$/, '');
+    case 'num': return el.value === '' ? (f.nullable ? null : undefined) : Number(el.value);
+    case 'bool': return el.checked;
+    case 'enum': return el.value;
+    case 'list': return f.options ? [...el.querySelectorAll('input:checked')].map((i) => i.value) : el.value.split('\n').map((x) => x.trim()).filter(Boolean);
+    case 'people': return [...el.querySelectorAll('input:checked')].map((i) => i.value);
+    case 'recs': return [...el.querySelectorAll('.rec')].map((r) => ({ text: r.querySelector('[data-rt]').value.trim(), why: r.querySelector('[data-rw]').value.trim() })).filter((r) => r.text || r.why);
+    case 'obj': {
+      const o = {};
+      for (const sf of f.sub) { const x = readField(sf, `${id}__${sf.k}`, d); if (x !== '' && x !== undefined) o[sf.k] = x; }
+      return o;
+    }
+  }
+}
+
+async function resizeImage(file, keepFormat) {
+  if (keepFormat || (file.type === 'image/png' && file.size < 1.5e6) || file.size < 400e3) return { blob: file, type: file.type };
+  const img = await createImageBitmap(file);
+  const scale = Math.min(1, 2000 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.85));
+  return { blob, type: 'image/jpeg' };
+}
+const toBase64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+
+async function openEditor(col, slug) {
+  const spec = SCHEMA[col];
+  let data = {}, sha = null;
+  if (slug) {
+    try { ({ data, sha } = await api(`content/${col}/${slug}`)); } catch (err) { alert(err.message); return; }
+  } else data = { status: 'published' };
+  document.querySelector('.drawer')?.remove();
+  const d = document.createElement('aside');
+  d.className = 'drawer wide'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Edit');
+  const main = spec.fields.filter((f) => f.group !== 'seo'), seo = spec.fields.filter((f) => f.group === 'seo');
+  const known = new Set(spec.fields.map((f) => f.k));
+  const url = slug ? spec.url.replace('{slug}', slug) : '';
+  d.innerHTML = `<div class="row" style="justify-content:space-between"><span class="label">${esc(spec.label)}${slug ? ' · ' + esc(slug) : ' · new'}</span>
+      <span class="row">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">View on website ↗</a>` : ''}<button type="button" class="btn-2" id="close">Close</button></span></div>
+    <h2>${slug ? esc(data.title || data.name || slug) : 'Add new'}</h2>
+    ${slug ? '' : `<label for="f_slug">Web address *</label><input id="f_slug" placeholder="filled in from the title"><p class="help">Lowercase letters, numbers and dashes. Cannot be changed later.</p>`}
+    ${main.map((f) => fieldHtml(f, data[f.k], 'f_' + f.k)).join('')}
+    ${seo.length ? `<details class="box"><summary>Search engines and sharing (SEO)</summary>${seo.map((f) => fieldHtml(f, data[f.k], 'f_' + f.k)).join('')}</details>` : ''}
+    <details class="box"><summary>Advanced: all data as JSON</summary><p class="help">For Marcel. Changes here replace the form above when you save. ${Object.keys(data).filter((k) => !known.has(k)).length ? 'Includes fields the form does not show; they are kept as they are.' : ''}</p>
+      <textarea id="f_raw" class="md" style="min-height:240px">${esc(JSON.stringify(data, null, 2))}</textarea></details>
+    <div class="sticky row"><button type="button" id="save">${slug ? 'Save and publish' : 'Add and publish'}</button><span id="smsg" class="muted"></span><span style="flex:1"></span>
+      ${slug && !spec.noDelete ? '<button type="button" class="danger" id="del">Delete</button>' : ''}</div>`;
+  document.body.appendChild(d);
+  const rawStart = d.querySelector('#f_raw').value;
+  d.addEventListener('input', () => { d.dataset.dirty = '1'; });
+  d.querySelector('#close').addEventListener('click', closeDrawer);
+  if (!slug) {
+    const t = d.querySelector('#f_title') || d.querySelector('#f_name'), s_ = d.querySelector('#f_slug');
+    t?.addEventListener('input', () => { if (!s_.dataset.touched) s_.value = slugify(t.value); });
+    s_.addEventListener('input', () => { s_.dataset.touched = '1'; });
+  }
+  d.addEventListener('click', (e) => {
+    if (e.target.dataset.addrec) { d.querySelector('#' + e.target.dataset.addrec).insertAdjacentHTML('beforeend', recHtml()); d.dataset.dirty = '1'; }
+    if (e.target.hasAttribute('data-delrec')) { e.target.closest('.rec').remove(); d.dataset.dirty = '1'; }
+  });
+  for (const f of spec.fields.flatMap((f) => f.type === 'obj' ? [] : [f]).filter((f) => f.type === 'image')) {
+    const id = 'f_' + f.k, input = d.querySelector('#' + id), pv = d.querySelector(`#${id}-pv`), msg = d.querySelector(`#${id}-msg`);
+    input.addEventListener('input', () => { input.value ? pv.src = input.value : pv.removeAttribute('src'); });
+    d.querySelector(`#${id}-file`).addEventListener('change', async (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      msg.textContent = 'Uploading…';
+      try {
+        const { blob, type } = await resizeImage(file, f.keepFormat);
+        const r = await api('content/upload', { method: 'POST', body: { name: file.name, type, data: await toBase64(blob), folder: col } });
+        input.value = r.path; pv.src = URL.createObjectURL(blob); d.dataset.dirty = '1';
+        msg.textContent = 'Uploaded. Click “Save” to use it on the page.';
+      } catch (err) { msg.textContent = err.message; }
+    });
+  }
+  d.querySelector('#save').addEventListener('click', async () => {
+    const smsg = d.querySelector('#smsg'), btn = d.querySelector('#save');
+    let out;
+    const raw = d.querySelector('#f_raw').value;
+    if (raw !== rawStart) {
+      try { out = JSON.parse(raw); } catch { smsg.textContent = 'The JSON under “Advanced” is not valid.'; return; }
+    } else {
+      out = { ...data };
+      for (const f of spec.fields) {
+        const v = readField(f, 'f_' + f.k, d);
+        if (v === '' || v === undefined || (f.type === 'obj' && !Object.keys(v).length && !(f.k in data))) delete out[f.k]; else out[f.k] = v;
+      }
+    }
+    btn.disabled = true; smsg.textContent = 'Saving…';
+    try {
+      if (slug) { const r = await api(`content/${col}/${slug}`, { method: 'PUT', body: { data: out, sha } }); sha = r.sha; data = out; }
+      else { const ns = d.querySelector('#f_slug').value.trim(); const r = await api('content/' + col, { method: 'POST', body: { data: out, slug: ns } }); slug = ns; sha = r.sha; data = out; }
+      delete d.dataset.dirty;
+      smsg.innerHTML = '<strong>Saved.</strong> It will be live on the website in about 2 minutes.';
+      if (!d.querySelector('#f_slug')) d.querySelector('#f_raw').value = JSON.stringify(out, null, 2);
+      renderContent(document.getElementById('body'));
+      if (d.querySelector('#f_slug')) { d.remove(); openEditor(col, slug); }
+    } catch (err) { smsg.textContent = err.message; }
+    finally { btn.disabled = false; }
+  });
+  d.querySelector('#del')?.addEventListener('click', async () => {
+    if (!confirm('Delete this item from the website? (Tip: setting Visibility to Draft hides it but keeps it.)')) return;
+    const r = await fetch(`/admin/api/content/${col}/${slug}?sha=${encodeURIComponent(sha)}`, { method: 'DELETE', credentials: 'same-origin' });
+    if (!r.ok) { alert((await r.json().catch(() => ({}))).error || 'Could not delete.'); return; }
+    delete d.dataset.dirty; d.remove(); renderContent(document.getElementById('body'));
+  });
+}
+
 document.getElementById('logout').addEventListener('click', async () => { await api('logout', { method: 'POST', body: {} }).catch(() => {}); showLogin(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelector('.drawer')?.remove(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+function closeDrawer() {
+  const d = document.querySelector('.drawer');
+  if (d && d.dataset.dirty && !confirm('Close without saving your changes?')) return;
+  d?.remove();
+}
 const setupToken = new URLSearchParams(location.hash.slice(1)).get('setup');
 if (setupToken) showSetup(setupToken); else start();
 </script>

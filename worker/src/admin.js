@@ -1,6 +1,8 @@
 // Admin review page for the RITA team. Email + password login (PBKDF2), HttpOnly session cookie scoped to /admin.
 // New admins are invited by an existing admin; the invite link lets them choose their own password.
 import page from './admin.html';
+import { handleContent } from './content.js';
+import { stats } from './analytics.js';
 import { json, nowIso, sha256, randomToken, hashPassword, safeEqual, ipHash } from './util.js';
 
 const COOKIE = 'rita_admin';
@@ -17,7 +19,7 @@ export async function handleAdmin(req, env, url) {
   const path = url.pathname.replace(/\/+$/, '') || '/admin';
   if (path === '/admin' && req.method === 'GET') {
     return new Response(page, { headers: { 'content-type': 'text/html; charset=utf-8', ...secHeaders,
-      'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'" } });
+      'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-ancestors 'none'" } });
   }
   if (!path.startsWith('/admin/api/')) return json({ error: 'Not found' }, 404, secHeaders);
   const route = path.slice('/admin/api/'.length);
@@ -39,6 +41,11 @@ export async function handleAdmin(req, env, url) {
   if (route === 'logout' && req.method === 'POST') return logout(req, env);
   if (route === 'me') return json({ email: me.email, name: me.name }, 200, secHeaders);
   if (route === 'counts') return counts(env);
+  if (route === 'stats') return stats(env, url);
+  if (route.startsWith('content/')) {
+    try { return await handleContent(req, env, route, me); }
+    catch (err) { console.error(err); return json({ error: err.message || 'Server error' }, err.status || 500, secHeaders); }
+  }
   if (route === 'entries' && req.method === 'GET') return listEntries(env, url);
   if (route === 'export.csv') return exportCsv(env, url);
   if (route === 'admins' && req.method === 'GET') return listAdmins(env);

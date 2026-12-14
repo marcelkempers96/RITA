@@ -31,6 +31,7 @@ const org = {
   url: Astro.site?.toString(), logo: new URL('/brand/rita-logo-black.svg', Astro.site).toString(), slogan: SITE.motto,
 };
 const ld = [org, ...(jsonLd ? ([] as Record<string, unknown>[]).concat(jsonLd) : [])];
+const statsUrl = (import.meta.env.PUBLIC_API_URL as string | undefined)?.replace(/\/$/, '') ? `${(import.meta.env.PUBLIC_API_URL as string).replace(/\/$/, '')}/v1/hit` : '';
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -76,6 +77,12 @@ const ld = [org, ...(jsonLd ? ([] as Record<string, unknown>[]).concat(jsonLd) :
     <Overlays />
     <CookieBanner />
     <a href="#main" class="to-top" data-to-top hidden aria-label="Back to top">↑</a>
+    {!noindex && statsUrl && (
+      <script is:inline define:vars={{ statsUrl }}>
+        // Cookie-free page count for the RITA team dashboard: sends only the page path and the referring site.
+        if (!/^(localhost|127\.)/.test(location.hostname)) try { navigator.sendBeacon(statsUrl, JSON.stringify({ p: location.pathname, r: document.referrer })); } catch (e) {}
+      </script>
+    )}
     <script>
       import '../scripts/site';
       import '../scripts/forms';
