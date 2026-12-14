@@ -18,7 +18,7 @@ const insight = d.insights[0];
 const oped = d.opeds[0];
 const latest = [
   { date: insight.data.date ?? `${insight.data.year}-10`, href: url.insight(insight.id), external: false, title: insight.data.title,
-    code: insight.data.programme, label: ['Policy Insight', `No. ${insight.data.number}`], meta: `${fullName('Ndubuisi')} · ${insight.data.year}`, shot: 'Policymakers' },
+    code: insight.data.programme, label: ['Policy Insight', `No. ${insight.data.number}`], meta: `Dr ${fullName('Ndubuisi')} · ${insight.data.year}`, shot: 'Policymakers' },
   { date: String(pub.data.year), href: url.publication(pub.id), external: false, title: pub.data.title,
     code: pub.data.programmes[0], label: [TYPE_LABEL[pub.data.type], pub.data.publisher.replace(/\s[\d(].*$/, '')], meta: `${authorLine(pub.data.authors)} · ${pub.data.year}`, shot: 'Topical image' },
   { date: oped.data.date, href: oped.data.outletUrl ?? (oped.data.body ? `/insights/op-eds/${oped.id}` : '/insights/op-eds'), external: Boolean(oped.data.outletUrl), title: oped.data.title,
@@ -104,7 +104,7 @@ const track = d.partners.filter((p) => p.data.trackRecord);
     <div class="wrap">
       <figure class="q">
         <blockquote class="quote">“Green projects will not transform African economies. Value chains will.”</blockquote>
-        <figcaption class="label mt-24"><a href={url.insight(d.insights.find((i) => i.data.number === 29)!.id)}>Policy Insights No. 29</a> <span class="sep">·</span> Gideon Ndubuisi</figcaption>
+        <figcaption class="label mt-24"><a href={url.insight(d.insights.find((i) => i.data.number === 29)!.id)}>Policy Insights No. 29</a> <span class="sep">·</span> Dr Gideon Ndubuisi</figcaption>
       </figure>
     </div>
   </section>

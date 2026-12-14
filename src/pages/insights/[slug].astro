@@ -35,7 +35,7 @@ const canonical = new URL(url.insight(insight.id), Astro.site).toString();
 ---
 <Base progress title={`No. ${i.number}: ${i.title}`} description={`Policy Insights No. ${i.number} by ${author?.data.name ?? 'RITA'}: ${i.title}.`} ogType="article"
   jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: i.title, url: canonical,
-    author: { '@type': 'Person', name: author?.data.name ?? 'Gideon Ndubuisi', url: author ? new URL(url.person(author.id), Astro.site).toString() : undefined },
+    author: { '@type': 'Person', name: author?.data.name ?? 'Dr Gideon Ndubuisi', url: author ? new URL(url.person(author.id), Astro.site).toString() : undefined },
     publisher: { '@type': 'ResearchOrganization', name: 'Research Institute for Transitions in Africa' },
     isPartOf: { '@type': 'CreativeWorkSeries', name: 'RITA Policy Insights' }, ...(i.date ? { datePublished: i.date } : {}), ...(readTime ? { wordCount: words } : {}) }}>
   <span hidden data-pagefind-filter="type">Insight</span>
@@ -50,7 +50,7 @@ const canonical = new URL(url.insight(insight.id), Astro.site).toString();
         </p>
         <h1 class="h1 mt-16 title">{i.title}</h1>
         <p class="lead mt-16">
-          {i.byline ? i.byline : author ? <a href={url.person(author.id)}>{author.data.name}</a> : 'Gideon Ndubuisi'} · {i.date ? new Date(i.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : i.year}{readTime ? ` · ${readTime} min read` : ''}
+          {i.byline ? i.byline : author ? <a href={url.person(author.id)}>{author.data.name}</a> : 'Dr Gideon Ndubuisi'} · {i.date ? new Date(i.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : i.year}{readTime ? ` · ${readTime} min read` : ''}
         </p>
       </div>
     </header>
@@ -89,7 +89,7 @@ const canonical = new URL(url.insight(insight.id), Astro.site).toString();
         )}
         <div class="box-paper">
           <h2 class="label">Author</h2>
-          <p class="mt-8"><strong>Gideon Ndubuisi</strong>, Contributor, Green industrialisation &amp; transition minerals</p>
+          <p class="mt-8"><strong>Dr Gideon Ndubuisi</strong>, Contributor, Green industrialisation &amp; transition minerals</p>
           {author && <p class="mt-8"><a href={url.person(author.id)}>Profile →</a></p>}
         </div>
         <div class="box-paper"><ShareBar title={i.title} /></div>
@@ -108,7 +108,7 @@ const canonical = new URL(url.insight(insight.id), Astro.site).toString();
         <h2 class="h2 mb-32">Related</h2>
         <ul class="grid g3 nolist">
           {related.map((r) => (
-            <li><Card href={url.insight(r.id)} title={r.data.title} code={r.data.programme} label={['Policy Insight', `No. ${r.data.number}`]} meta={`Gideon Ndubuisi · ${r.data.year}`} /></li>
+            <li><Card href={url.insight(r.id)} title={r.data.title} code={r.data.programme} label={['Policy Insight', `No. ${r.data.number}`]} meta={`Dr Gideon Ndubuisi · ${r.data.year}`} /></li>
           ))}
         </ul>
       </div>
