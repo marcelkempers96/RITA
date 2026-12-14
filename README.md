@@ -92,7 +92,7 @@ The back-end (to build separately) should, for each form: validate again on the 
 
 ## Deploy
 
-Everything runs on Cloudflare. One Worker (`rita-api`, config in `wrangler.toml`) serves:
+Everything runs on Cloudflare. One Worker (`rita`, config in `wrangler.toml`) serves:
 
 - the website: the static build in `dist/`
 - the forms API at `/v1/*` (stored in the D1 database `rita`; uploads go to the R2 bucket `rita-uploads`)
