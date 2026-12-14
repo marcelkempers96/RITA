@@ -92,17 +92,21 @@ The back-end (to build separately) should, for each form: validate again on the 
 
 ## Deploy
 
-The same code builds for a domain root (Vercel, Netlify, ritafrica.org) or a subpath (GitHub Pages). `BASE_PATH` switches between the two.
+Everything runs on Cloudflare. One Worker (`rita-api`, config in `wrangler.toml`) serves:
 
-**Vercel (recommended for the live site):** in Vercel, *Add New → Project → Import* `marcelkempers96/RITA`. The framework is detected as Astro, and `vercel.json` already sets the build command and output directory. Add `SITE_URL` (for example `https://ritafrica.org`, or the `*.vercel.app` URL until the domain exists). Every push then deploys, and branches get preview URLs.
+- the website: the static build in `dist/`
+- the forms API at `/v1/*` (stored in the D1 database `rita`; uploads go to the R2 bucket `rita-uploads`)
+- the team's review page at `/admin`
 
-**GitHub Pages (`https://marcelkempers96.github.io/RITA/`):** `.github/workflows/deploy-pages.yml` builds with `BASE_PATH=/RITA` and deploys on every push to `main` or `claude/sweet-cray-9ebjun`. One-time setup: *Settings → Pages → Build and deployment → Source: GitHub Actions*. Contact, newsletter and event forms need a back-end that GitHub Pages can't host, so they stay in demo mode there.
+The Worker code is in `worker/src` and the database schema in `worker/schema.sql`. The live domain is `https://ritafrica.org`; `www.ritafrica.org` serves the same site, and every page's canonical URL points to the apex.
 
-**Netlify:** connect the repo. `netlify.toml` sets the build command and the publish directory.
+**Automatic deploys:** Cloudflare Workers Builds is connected to this repo. It runs `npm run build` and then `npx wrangler deploy` on every push.
 
-To build for a subpath locally: `BASE_PATH=/RITA SITE_URL=https://marcelkempers96.github.io npm run build`. After the Astro build, `scripts/rebase.mjs` adds the base path to root-relative links in the built HTML, RSS, robots.txt and manifest. It does nothing when `BASE_PATH` is unset.
+**Manual deploy:** `npm run deploy`. This needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment. Never put the token in a file.
 
-After the first production deploy, submit `https://<domain>/sitemap-index.xml` to Google Search Console and Bing Webmaster Tools.
+**Subpath builds:** `BASE_PATH=/RITA SITE_URL=https://example.github.io npm run build`. `scripts/rebase.mjs` then adds the base path to root-relative links. It does nothing when `BASE_PATH` is unset.
+
+After the first production deploy, submit `https://ritafrica.org/sitemap-index.xml` to Google Search Console and Bing Webmaster Tools.
 
 ## Accessibility and performance
 

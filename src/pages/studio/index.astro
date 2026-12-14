@@ -1,8 +1,6 @@
 ---
-// Old Studio address: forwards to the team's admin page on the RITA backend.
-const api = (import.meta.env.PUBLIC_API_URL as string | undefined)?.replace(/\/$/, '');
-const target = api ? `${api}/admin` : '/';
+// Old Studio address: forwards to the team's admin page (served by the Worker at /admin).
 ---
-<meta http-equiv="refresh" content={`0; url=${target}`} />
+<meta http-equiv="refresh" content="0; url=/admin" />
 <meta name="robots" content="noindex" />
-<a href={target}>RITA admin</a>
+<a href="/admin">RITA admin</a>

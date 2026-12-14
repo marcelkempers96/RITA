@@ -25,6 +25,10 @@ const PER_HOUR = 20; // entries per visitor per hour
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.hostname.startsWith('www.')) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.toString(), 301);
+    }
     try {
       if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return await handleAdmin(req, env, url);
       if (url.pathname.startsWith('/v1/')) {
@@ -34,7 +38,8 @@ export default {
         for (const [k, v] of Object.entries(c)) res.headers.set(k, v);
         return res;
       }
-      if (url.pathname === '/') return new Response('RITA API. Team: /admin', { headers: { 'content-type': 'text/plain' } });
+      // Everything else is the static website (dist/), served by Cloudflare's asset layer.
+      if (env.ASSETS) return env.ASSETS.fetch(req);
       return json({ error: 'Not found' }, 404);
     } catch (err) {
       console.error(err);

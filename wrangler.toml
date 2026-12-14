@@ -1,0 +1,36 @@
+# RITA on Cloudflare: one Worker serves the website (dist/), the forms API (/v1) and the admin page (/admin).
+# Deploy: npm run build && npx wrangler deploy   (Cloudflare Workers Builds runs this on every push)
+name = "rita-api"
+main = "worker/src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+routes = [
+  { pattern = "ritafrica.org", custom_domain = true },
+  { pattern = "www.ritafrica.org", custom_domain = true },
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/v1/*", "/admin", "/admin/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rita"
+database_id = "a5f96e83-c57c-4a49-8105-aba36ce44249"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "rita-uploads"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[vars]
+# Sites allowed to post forms (comma-separated origins).
+ALLOWED_ORIGINS = "https://ritafrica.org,https://www.ritafrica.org,https://rita-api.marcelkempers-workspace.workers.dev,https://marcelkempers96.github.io,http://localhost:4321"
+# Abstracts can be edited by their authors until this moment (UTC).
+ABSTRACT_DEADLINE = "2027-03-31T21:59:00Z"
