@@ -52,6 +52,7 @@ La Porta, R., & Shleifer, A. (2014). Informality and development. Journal of Eco
 Lall, S. (1992). Technological capabilities and industrialization. World Development, 20(2), 165–186. https://doi.org/10.1016/0305-750X(92)90097-F
 Mensah, L. J., & Ndubuisi, G. (2024). Technological capability and industrialization in Africa (SARChI Industrial Development Working Paper 2024-03). SARChI Industrial Development, University of Johannesburg.
 Mothobi, O., & Grzybowski, L. (2017). Infrastructure deficiencies and adoption of mobile money in Sub-Saharan Africa. Information Economics and Policy, 40, 71–79. https://doi.org/10.1016/j.infoecopol.2017.05.003
+Natural Earth. (2026). Admin 0 – Countries, 1:50m cultural vectors, version 5. https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/
 Ndubuisi, G. (2026). Ground-up green industrialization: Africa’s informal economy as a neglected learning ecosystem (RITA Policy Insights 37). Research Institute for Transitions in Africa. https://ritafrica.org/insights/no-37-ground-up-green-industrialization-africas-informal-economy/
 Ndubuisi, G., & Avenyo, E. K. (2018). Estimating the effects of robotization on exports (UNU-MERIT Working Paper 2018-046). UNU-MERIT.
 Ndubuisi, G., Otioma, C., Owusu, S., & Tetteh, G. K. (2022). ICTs quality and technical efficiency: An empirical analysis. Telecommunications Policy, 46(10), 102439. https://doi.org/10.1016/j.telpol.2022.102439

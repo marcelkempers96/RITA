@@ -66,6 +66,28 @@ src('Figure 1', 'Firms experiencing electrical outages (IC.ELC.OUTG.ZS)', '% of 
 print('F1', n_af, 'African of', len(o_last), (o_last[o_last.iso3.isin(rc.AFRICA)].value > 50).sum(), o_last.year.min(), o_last.year.max(), (o_last.value > 50).sum(), o_last.sort_values('value').tail(6)[['iso3', 'year', 'value']].values.tolist())
 
 # ======================================================================
+# 1b. Map: firms experiencing electrical outages, latest survey (same data as Figure 1)
+# ======================================================================
+import ritamap as rm
+om = o_last[o_last.iso3.isin(rc.AFRICA)][['iso3', 'country', 'year', 'value']].copy()
+MAP_BINS = [0, 50, 60, 70, 80, 90, 100]
+oyr = dict(zip(om.iso3, om.year))
+rm.africa_map(dict(zip(om.iso3, om.value)), 'figs/fig-map-firms-outages', MAP_BINS, ['#FCE3D9', '#F9C0A8', '#F39878', '#E66A4D', '#C83A2B', '#8E1616'],
+              'FIRMS WITH OUTAGES, LATEST SURVEY (% OF FIRMS)', lambda v: f'{v:.0f}%', 'NO SURVEY DATA', focus=FOCUS,
+              labels={'GHA': (-12, 2), 'NGA': (2, -3, 'right'), 'KEN': (50, 3), 'ZMB': (8, -13, 'right'), 'ZWE': (8, -20, 'right'), 'ZAF': (40, -33)},
+              names={'ZAF': 'South Africa'}, suffix={i: f' ({oyr[i]})' for i in FOCUS}, data=om)
+SHEETS['F1b map firms outages'] = om
+src('Map (Figure 1b)', 'Firms experiencing electrical outages (IC.ELC.OUTG.ZS); country polygons Natural Earth 1:50m admin-0', '% of firms',
+    f"latest survey {om.year.min()}-{om.year.max()}", f'{len(om)} African countries (Somaliland drawn with Somalia; Western Sahara no data)',
+    'World Bank, World Development Indicators (Enterprise Surveys); Natural Earth', 'https://data.worldbank.org/indicator/IC.ELC.OUTG.ZS')
+NB = ['NAM', 'BWA', 'ZWE', 'MOZ', 'LSO', 'SWZ']; SAHEL = ['MRT', 'MLI', 'BFA', 'NER', 'TCD', 'SDN', 'SEN']
+print('MAP n', len(om), 'years', om.year.value_counts().sort_index().to_dict(), 'bins', MAP_BINS, rm.bin_counts(dict(zip(om.iso3, om.value)), MAP_BINS),
+      'missing', sorted(set(rc.AFRICA) - set(om.iso3)))
+print('MAP neighbours', om[om.iso3.isin(NB + ['ZAF'])][['iso3', 'year', 'value']].round(1).values.tolist())
+print('MAP sahel', om[om.iso3.isin(SAHEL)][['iso3', 'year', 'value']].round(1).values.tolist())
+print('MAP focus', om[om.iso3.isin(FOCUS)][['iso3', 'year', 'value']].round(1).values.tolist())
+
+# ======================================================================
 # 2. First vs latest survey: change in share of firms with outages
 # ======================================================================
 g = out.sort_values('year').groupby('iso3')

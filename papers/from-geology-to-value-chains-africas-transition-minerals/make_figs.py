@@ -305,6 +305,27 @@ for ind, var, unit in [('EG.ELC.ACCS.ZS', 'Access to electricity', '% of populat
     src('Country fact strips', var, unit, 'latest available (see sheet)', 'DRC, Zambia, South Africa, Zimbabwe, Morocco, Guinea', ind)
 
 # ======================================================================
+# Map: ores and metals share of merchandise exports, latest year (same data and year rule as Fig A)
+# ======================================================================
+import ritamap as rm
+om = latest('TX.VAL.MMTL.ZS.UN', rc.AFRICA + COMP); om = om[om.iso3.isin(rc.AFRICA)][['iso3', 'country', 'year', 'value']]
+MAP_BINS = [0, 1, 5, 10, 25, 50, 100]
+rm.africa_map(dict(zip(om.iso3, om.value)), 'figs/fig-map-ores', MAP_BINS, ['#FEEBD6', '#FDCB9A', '#FCA464', '#F07C35', '#CC5214', '#8E3308'],
+              'ORES AND METALS (% OF MERCHANDISE EXPORTS)', lambda v: f'{v:.0f}%', 'NO DATA FOR 2015-2025', focus=FOCUS,
+              labels={'MAR': (-12, 36, 'right'), 'GIN': (-25, 5, 'left'), 'COD': (7, -6, 'right'), 'ZMB': (8, -13, 'right'), 'ZWE': (8, -20, 'right'), 'ZAF': (40, -33)},
+              names={'ZAF': 'South Africa', 'MAR': 'Morocco', 'COD': 'DR Congo'}, suffix={'GIN': ' (2016)'}, data=om)
+keep('M map ores share', om)
+src('Map: ores and metals share', 'Ores and metals exports; country polygons Natural Earth 1:50m admin-0', '% of merchandise exports',
+    f'latest available, {om.year.min()}-{om.year.max()}', f'{len(om)} African countries (Somaliland drawn with Somalia; Western Sahara no data)', 'TX.VAL.MMTL.ZS.UN',
+    source='World Bank, World Development Indicators (TX.VAL.MMTL.ZS.UN); Natural Earth')
+NUM['map_ores_n'] = len(om); NUM['map_ores_years'] = om.year.value_counts().sort_index().to_dict()
+NUM['map_ores_bins'] = [MAP_BINS, rm.bin_counts(dict(zip(om.iso3, om.value)), MAP_BINS)]
+NUM['map_ores_missing'] = sorted(set(rc.AFRICA) - set(om.iso3))
+NUM['map_ores_over25'] = om[om.value > 25].sort_values('value', ascending=False)[['iso3', 'value', 'year']].round(1).values.tolist()
+NUM['map_ores_below1'] = sorted(om[om.value < 1].iso3)
+NUM['map_ores_focus'] = om[om.iso3.isin(FOCUS)][['iso3', 'value', 'year']].round(1).values.tolist()
+
+# ======================================================================
 # Data package
 # ======================================================================
 readme = pd.DataFrame({'RITA White Paper No. 02: From geology to value chains (Ndubuisi & Avenyo, 2026). Data package for the charts.': [

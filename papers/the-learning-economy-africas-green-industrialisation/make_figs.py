@@ -381,6 +381,27 @@ src('Country fact strips', 'MVA % GDP; medium/high-tech share of MVA; high-tech 
     'World Bank, World Development Indicators', 'https://data.worldbank.org')
 print(facts_long.to_string())
 
+# ---------------------------------------------------------------- Map: manufacturing value added, latest year (same data and year rule as Fig. mva-2000-latest)
+print('Map: manufacturing value added')
+import ritamap as rm
+mm = rc.wb('NV.IND.MANF.ZS', rc.AFRICA, start=1995, end=2025).sort_values('year').groupby('iso3').tail(1)
+mm = mm[mm.year >= 2022][['iso3', 'country', 'year', 'value']].rename(columns={'value': 'mva_latest', 'year': 'latest_year'})
+MAP_BINS = [0, 5, 7.5, 10, 12.5, 15, 30]
+rm.africa_map(dict(zip(mm.iso3, mm.mva_latest)), 'figs/map-mva', MAP_BINS, ['#E5E2F0', '#CBC9E2', '#ADABD3', '#8F89C1', '#6A51A3', '#4A1486'],
+              'MANUFACTURING, LATEST YEAR (% OF GDP)', lambda v: f'{v:.1f}%', 'NO DATA FOR 2022-2025', focus=FOCUS,
+              labels={'MAR': (-12, 36, 'right'), 'GHA': (-12, 2), 'NGA': (2, -3, 'right'), 'ETH': (50, 13), 'KEN': (50, 3), 'ZAF': (40, -33)},
+              names={'ZAF': 'South Africa', 'MAR': 'Morocco'}, data=mm)
+SHEETS['F_map_mva'] = mm
+src('Map: manufacturing share, latest year', 'Manufacturing, value added (NV.IND.MANF.ZS); country polygons Natural Earth 1:50m admin-0', '% of GDP',
+    f'latest year {mm.latest_year.min()}-{mm.latest_year.max()}', f'{len(mm)} African countries (Somaliland drawn with Somalia; Western Sahara no data)',
+    'World Bank, World Development Indicators; Natural Earth', wburl('NV.IND.MANF.ZS'))
+num('MAP MVA countries', len(mm)); num('MAP MVA years', mm.latest_year.value_counts().sort_index().to_dict())
+num('MAP MVA bins ' + str(MAP_BINS), rm.bin_counts(dict(zip(mm.iso3, mm.mva_latest)), MAP_BINS))
+num('MAP MVA missing', sorted(set(rc.AFRICA) - set(mm.iso3)))
+num('MAP MVA above 15', mm[mm.mva_latest > 15].sort_values('mva_latest')[['iso3', 'mva_latest']].round(1).values.tolist())
+num('MAP MVA focus', mm[mm.iso3.isin(FOCUS)][['iso3', 'mva_latest', 'latest_year']].round(1).values.tolist())
+num('MAP MVA Sahel/Horn', mm[mm.iso3.isin(['MRT', 'MLI', 'BFA', 'NER', 'TCD', 'ETH', 'DJI'])][['iso3', 'mva_latest']].round(1).values.tolist())
+
 # ---------------------------------------------------------------- data package
 print('Data package')
 readme = pd.DataFrame({'README': [

@@ -108,6 +108,22 @@ note('F2 top: ' + ', '.join(f'{r.country} {r.sw_share:.1f}' for r in sw.sort_val
 register('fig-02', 'Wind and solar share of electricity generation, latest year', 'solar_share_elec + wind_share_elec', '% of generation',
          'latest year to 2024', f'{len(sw)} African countries + China, India, Brazil, Vietnam, World', 'Our World in Data energy dataset (Ember, Energy Institute)', OWID_URL, d2)
 
+# Map: wind + solar share of electricity, latest year (same data and year rule as Fig 2)
+import ritamap as rm
+swm = latest(af, 'sw_share')
+MAP_BINS = [0, 1, 5, 10, 20, 30, 40]
+rm.africa_map(dict(zip(swm.iso3, swm.sw_share)), 'figs/fig-map-wind-solar-share', MAP_BINS, ['#E3F2EC', '#BFE3D3', '#8DCCB3', '#56AE8E', '#2A876A', '#0B5A44'],
+              'WIND AND SOLAR, LATEST YEAR (% OF GENERATION)', lambda v: f'{v:.1f}%', 'NO DATA (WESTERN SAHARA)', focus=FOCUS,
+              labels={'MAR': (-12, 36, 'right'), 'EGY': (37, 32, 'left'), 'NGA': (2, -3, 'right'), 'KEN': (50, 3), 'NAM': (6, -22, 'right'), 'ZAF': (40, -33)},
+              names={'ZAF': 'South Africa', 'MAR': 'Morocco'}, data=swm)
+note(f'MAP n={len(swm)} years={swm.year.value_counts().to_dict()} older={swm[swm.year < 2024][["iso3", "year"]].values.tolist()} missing={sorted(set(rc.AFRICA) - set(swm.iso3))}')
+note(f'MAP bins {MAP_BINS} counts {rm.bin_counts(dict(zip(swm.iso3, swm.sw_share)), MAP_BINS)}')
+note('MAP focus ' + ', '.join(f'{r.iso3} {r.sw_share:.1f}' for r in swm[swm.iso3.isin(FOCUS)].itertuples()))
+note('MAP gulf/south ' + ', '.join(f'{r.iso3} {r.sw_share:.1f}' for r in swm[swm.iso3.isin(['CIV', 'GHA', 'TGO', 'BEN', 'NGA', 'CMR', 'GNQ', 'GAB', 'BWA', 'ZWE', 'ZMB', 'MWI', 'MOZ'])].itertuples()))
+register('fig-map', 'Map: wind and solar share of electricity generation, latest year', 'solar_share_elec + wind_share_elec; country polygons Natural Earth 1:50m admin-0',
+         '% of generation', 'latest year to 2024', f'{len(swm)} African countries (Somaliland drawn with Somalia; Western Sahara no data)',
+         'Our World in Data energy dataset (Ember, Energy Institute); Natural Earth', OWID_URL, swm)
+
 # Fig 3: dumbbell 2015 vs 2024 for the 20 African countries with the highest 2024 share
 a15 = af[af.year == 2015][['iso3', 'sw_share']].rename(columns={'sw_share': 'y2015'})
 a24 = af[af.year == 2024][['iso3', 'country', 'sw_share']].rename(columns={'sw_share': 'y2024'})

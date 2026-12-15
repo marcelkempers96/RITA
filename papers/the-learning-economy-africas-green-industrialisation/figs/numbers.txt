@@ -114,3 +114,10 @@ SW top3 share of country sum: 79.9
 SW country sum 2024: 64.0
 CO2 check countries: 32
 CO2 check Spearman rho: 0.26
+MAP MVA countries: 47
+MAP MVA years: {2022: 1, 2023: 2, 2024: 11, 2025: 33}
+MAP MVA bins [0, 5, 7.5, 10, 12.5, 15, 30]: [4, 13, 7, 9, 10, 4]
+MAP MVA missing: ['COG', 'ERI', 'LBR', 'LBY', 'SDN', 'SOM', 'SSD']
+MAP MVA above 15: [['CAF', 18.0], ['GAB', 19.1], ['GNQ', 22.3], ['SWZ', 28.1]]
+MAP MVA focus: [['MAR', 14.9, 2025], ['GHA', 10.1, 2025], ['ETH', 4.2, 2025], ['ZAF', 12.3, 2025], ['NGA', 8.3, 2025], ['KEN', 7.1, 2025]]
+MAP MVA Sahel/Horn: [['TCD', 6.3], ['NER', 7.0], ['DJI', 5.3], ['BFA', 6.6], ['ETH', 4.2], ['MRT', 4.6], ['MLI', 7.5]]

@@ -91,6 +91,21 @@ rc.hbar(d1, 'value', 'figs/fig-01-private-credit', highlight=HL, unit='%', xmax=
         ref=(a1.value.median(), f'African median {a1.value.median():.0f}%'))
 SHEETS['Fig2 private credit'] = d1; src('Figure 2; stat tile; fact strips', 'Domestic credit to private sector', 'FS.AST.PRVT.GD.ZS', '% of GDP', yrs(d1), f'{len(a1)} African countries + 7 Asian comparators')
 
+# ---------------------------------------------------------------- Map: private credit, latest year (same data and year rule as Fig 1)
+import ritamap as rm
+cm = d1[d1.iso3.isin(rc.AFRICA)][['iso3', 'country', 'year', 'value']].copy()
+MAP_BINS = [0, 10, 15, 20, 30, 50, 100]
+rm.africa_map(dict(zip(cm.iso3, cm.value)), 'figs/fig-map-private-credit', MAP_BINS, ['#E1ECF7', '#BFD6EC', '#93BADD', '#6197C9', '#3473AE', '#0E4C86'],
+              'PRIVATE CREDIT, LATEST YEAR (% OF GDP)', lambda v: f'{v:.0f}%', 'NO DATA FOR 2018-2025', focus=FOCUS,
+              labels={'MAR': (-12, 36, 'right'), 'GHA': (-12, 2), 'NGA': (2, -3, 'right'), 'ETH': (50, 13), 'KEN': (50, 3), 'ZAF': (40, -33)},
+              names={'ZAF': 'South Africa', 'MAR': 'Morocco'}, data=cm)
+SHEETS['Map private credit'] = cm
+src('Map (private credit)', 'Domestic credit to private sector; country polygons Natural Earth 1:50m admin-0', 'FS.AST.PRVT.GD.ZS', '% of GDP', yrs(cm),
+    f'{len(cm)} African countries (Somaliland drawn with Somalia; Western Sahara no data)')
+print(f"[map credit] n={len(cm)} years={cm.year.value_counts().sort_index().to_dict()} bins {MAP_BINS} counts {rm.bin_counts(dict(zip(cm.iso3, cm.value)), MAP_BINS)} "
+      f"missing={sorted(set(rc.AFRICA) - set(cm.iso3))} over50={cm[cm.value > 50].sort_values('value')[['iso3', 'value']].round(1).values.tolist()} "
+      f"central={cm[cm.iso3.isin(rc.REGIONS['Central Africa'].split())][['iso3', 'value']].round(1).values.tolist()} focus={cm[cm.iso3.isin(FOCUS)][['iso3', 'value', 'year']].round(1).values.tolist()}")
+
 # ---------------------------------------------------------------- Fig 2: private credit over time
 d2 = series('FS.AST.PRVT.GD.ZS', 2000, ['SSF', 'ZAF', 'NGA', 'KEN', 'MAR', 'VNM', 'BGD'])
 d2 = d2[d2.year <= 2024]

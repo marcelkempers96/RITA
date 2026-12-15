@@ -113,6 +113,20 @@ note('Internet users: highest', netl.nlargest(3, 'value')[['country', 'year', 'v
 register('Figure 2', 'f01-internet-users', 'Individuals using the Internet (IT.NET.USER.ZS)', '% of population', yrange(netl),
          f'{len(netl)} African countries', WDI, 'https://data.worldbank.org/indicator/IT.NET.USER.ZS', netl)
 
+# ---------------------------------------------------------------- 1b. map of internet users, latest (same data as Figure 2)
+import ritamap as rm
+MAP_BINS = [0, 25, 40, 55, 70, 85, 100]
+rm.africa_map(dict(zip(netl.iso3, netl.value)), 'figs/f11-internet-map', MAP_BINS, ['#E6EEF6', '#C3D6EA', '#98BADB', '#6B98C6', '#3F72A8', '#1B4C7E'],
+              'INTERNET USERS, LATEST YEAR (% OF POPULATION)', lambda v: f'{v:.0f}%', 'NO DATA (WESTERN SAHARA)', focus=FOCUS,
+              labels={'SEN': (-19, 21.5, 'right'), 'GHA': (-12, 0), 'NGA': (2, -5, 'right'), 'KEN': (50, 3), 'RWA': (23, -3.5), 'ZAF': (40, -33)},
+              names={'ZAF': 'South Africa'}, data=netl)
+note('Map internet: bins ' + str(MAP_BINS), rm.bin_counts(dict(zip(netl.iso3, netl.value)), MAP_BINS))
+note('Map internet: below 25%', netl[netl.value < 25].sort_values('value')[['iso3', 'year', 'value']].round(1).values.tolist())
+note('Map internet: North Africa', netl[netl.iso3.isin(rc.REGIONS['North Africa'].split())][['iso3', 'value']].round(1).values.tolist())
+note('Map internet: missing', sorted(set(rc.AFRICA) - set(netl.iso3)))
+register('Figure 3', 'f11-internet-map', 'Individuals using the Internet (IT.NET.USER.ZS); country polygons Natural Earth 1:50m admin-0', '% of population', yrange(netl),
+         f'{len(netl)} African countries (Somaliland drawn with Somalia; Western Sahara no data)', WDI + '; Natural Earth', 'https://data.worldbank.org/indicator/IT.NET.USER.ZS', netl)
+
 # ---------------------------------------------------------------- 2. internet users, 2010 vs latest
 n10 = net[net.year == 2010][['iso3', 'country', 'value']].rename(columns={'value': 'v2010'})
 m = n10.merge(netl[['iso3', 'value', 'year']].rename(columns={'value': 'latest', 'year': 'latest_year'}), on='iso3')
@@ -293,9 +307,13 @@ vul_l = vul
 for c in sorted(FOCUS): note(f'Vulnerable {c}', vul_l[vul_l.iso3 == c][['year', 'value']].round(1).values.tolist())
 
 # figure numbers as they appear in main.tex (Figure 1 is the TikZ framework)
-FIGNO = {'f01-internet-users': 2, 'f02-internet-change': 3, 'f06-mobile-vs-internet': 4, 'f07-account-ownership': 5,
+FIGNO = {'f01-internet-users': 2, 'f11-internet-map': 3, 'f02-internet-change': 4, 'f06-mobile-vs-internet': 5, 'f07-account-ownership': 6,
+         'f03-ssa-trend': 7, 'f04-internet-vulnerable': 8, 'f05-informal-employment': 9,
+         'f09-firms-email-website': 10, 'f10-informal-competition': 11}
+# website file numbers are kept as first published (the map, added later, is fig-11), so existing web files are not renamed
+WEBNO = {'f01-internet-users': 2, 'f02-internet-change': 3, 'f06-mobile-vs-internet': 4, 'f07-account-ownership': 5,
          'f03-ssa-trend': 6, 'f04-internet-vulnerable': 7, 'f05-informal-employment': 8,
-         'f09-firms-email-website': 9, 'f10-informal-competition': 10}
+         'f09-firms-email-website': 9, 'f10-informal-competition': 10, 'f11-internet-map': 11}
 for s in SOURCES:
     if s['file'] in FIGNO: s['figure'] = f"Figure {FIGNO[s['file']]}"
 SHEETS = {s['figure']: SHEETS_BY_FILE[s['file']] for s in SOURCES}
@@ -319,6 +337,6 @@ with pd.ExcelWriter(f'data/{SLUG}-data.xlsx') as xw:
 os.makedirs(WEB, exist_ok=True)
 for s in SOURCES:
     if not s['figure'].startswith('Figure'): continue
-    n = s['figure'].split()[-1]; base = s['file'].split('-', 1)[1]
+    n = WEBNO.get(s['file'], s['figure'].split()[-1]); base = s['file'].split('-', 1)[1]
     shutil.copy(f"figs/{s['file']}.png", os.path.join(WEB, f'fig-{int(n):02d}-{base}.png'))
 print('done')
