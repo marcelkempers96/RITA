@@ -1,4 +1,4 @@
-"""Charts and data package for RITA Study 06, 'Connected but informal'.
+"""Charts and data package for RITA Study 03, 'Connected but informal'.
 
 Run fetch_data.py first (World Bank API -> data/raw/), then: python3 make_figs.py
 Outputs: figs/<name>.pdf/.png/.csv, data/<slug>-data.xlsx, website PNGs in public/white-papers/<slug>/,
@@ -304,7 +304,7 @@ open('figs/numbers.txt', 'w').write('\n'.join(f'{a}: {b}' for a, b in NUM) + '\n
 # ---------------------------------------------------------------- data package
 os.makedirs('data', exist_ok=True)
 readme = pd.DataFrame({'README': [
-    'Data package for RITA Study No. 06: Connected but informal. Digital technology, firm capabilities and jobs in Africa (Avenyo, Ndubuisi and Kempers, 2026).',
+    'Data package for RITA Study No. 03: Connected but informal. Digital technology, firm capabilities and jobs in Africa (Avenyo, Ndubuisi and Kempers, 2026).',
     'One sheet per chart with the exact data plotted; the Sources sheet lists variable, unit, years, geography, source, URL and access date.',
     'All series were downloaded from the World Bank API (api.worldbank.org) in December 2026 by fetch_data.py and charted by make_figs.py.',
     'Latest available year differs by country; the year is given in each row. Countries without data are omitted, never imputed.',

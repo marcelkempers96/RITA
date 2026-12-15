@@ -100,7 +100,7 @@ export async function load() {
   insights.sort((a, b) => b.data.number - a.data.number);
   opeds.sort((a, b) => b.data.date.localeCompare(a.data.date));
   briefs.sort((a, b) => a.data.number - b.data.number);
-  studies.sort((a, b) => b.data.number - a.data.number);
+  studies.sort((a, b) => (a.data.kind === b.data.kind ? 0 : a.data.kind === 'white-paper' ? -1 : 1) || b.data.number - a.data.number);
   partners.sort((a, b) => a.data.order - b.data.order);
   return { programmes, people: people.filter((p) => p.data.consentToList), publications, insights, opeds, briefs, studies, projects, partners, events, jobs };
 }

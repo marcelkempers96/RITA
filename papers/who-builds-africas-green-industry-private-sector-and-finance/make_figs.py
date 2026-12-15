@@ -1,4 +1,4 @@
-"""Charts and data package for RITA White Paper No. 07,
+"""Charts and data package for RITA White Paper No. 04,
 'Who builds Africa's green industry? The private sector, finance and the industrial policy compact'.
 
 Run from this folder:  python3 make_figs.py
@@ -233,7 +233,7 @@ for i in FOCUS:
 
 # ---------------------------------------------------------------- data package
 readme = pd.DataFrame({'README': [
-    "RITA White Paper No. 07: Who builds Africa's green industry? The private sector, finance and the industrial policy compact.",
+    "RITA White Paper No. 04: Who builds Africa's green industry? The private sector, finance and the industrial policy compact.",
     'Authors: Gideon Ndubuisi and Elvis Korku Avenyo. Research Institute for Transitions in Africa (ritafrica.org), December 2026.',
     'This workbook holds the data behind every chart, stat tile and key-numbers box in the paper.',
     'All series come from the World Bank World Development Indicators (WDI), retrieved through api.worldbank.org; firm-level shares are World Bank Enterprise Surveys indicators published in WDI.',

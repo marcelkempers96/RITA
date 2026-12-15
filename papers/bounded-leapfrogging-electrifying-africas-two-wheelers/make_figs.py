@@ -1,4 +1,4 @@
-"""Charts and data package for RITA Study No. 04, Bounded leapfrogging (Kempers & Ndubuisi).
+"""Charts and data package for RITA Study No. 02, Bounded leapfrogging (Kempers & Ndubuisi).
 
 Run from this folder:  python3 make_figs.py
 Outputs: figs/<name>.pdf/.png/.csv (charts), data/bounded-leapfrogging-electrifying-africas-two-wheelers-data.xlsx,
@@ -602,7 +602,7 @@ src('Stat tiles and key-number boxes (thesis figures)', 'Sector size, waiting ho
 # Data package
 # =====================================================================================
 readme = pd.DataFrame({'About this data package': [
-    'RITA Study No. 04: Bounded leapfrogging: what it takes to electrify Africa\'s two-wheeler workhorses (Kempers & Ndubuisi, 2026).',
+    'RITA Study No. 02: Bounded leapfrogging: what it takes to electrify Africa\'s two-wheeler workhorses (Kempers & Ndubuisi, 2026).',
     'One sheet per chart (prefix F-) plus the country fact strips. Sheet Sources lists the variable, unit, years, geography, source and URL behind each.',
     'Public data: World Bank World Development Indicators (api.worldbank.org) and the Our World in Data energy dataset (github.com/owid/energy-data), accessed ' + ACCESS + '.',
     'Kenya case data: Kempers (2026), MSc thesis, Delft University of Technology, uuid:dfa4fc5c-81c4-43a2-a7a0-0c9ee494a7d1, which reports national statistics (KNBS, KRA, EPRA) and its own interview coding.',

@@ -1,4 +1,4 @@
-"""Charts and data package for RITA White Paper No. 05,
+"""Charts and data package for RITA White Paper No. 03,
 'Sun, wind and hydrogen: which green energy industries can Africa build?'
 
 Run from this folder:  python3 make_figs.py
@@ -221,7 +221,7 @@ SHEETS['fact-strips'] = ff.astype(str)
 # ------------------------------------------------------------------ data package
 with pd.ExcelWriter(f'data/{SLUG}-data.xlsx') as xw:
     pd.DataFrame({'README': [
-        "RITA White Paper No. 05: Sun, wind and hydrogen: which green energy industries can Africa build? (December 2026)",
+        "RITA White Paper No. 03: Sun, wind and hydrogen: which green energy industries can Africa build? (December 2026)",
         'Authors: Gideon Ndubuisi, Elvis Korku Avenyo and Marcel Kempers. Research Institute for Transitions in Africa (ritafrica.org).',
         'This workbook holds the data behind every chart, stat tile, fact strip and key-numbers box in the paper.',
         'Sheet "Sources" lists each figure with variable, unit, years, geography, source, URL and access date.',

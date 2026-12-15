@@ -1,4 +1,4 @@
-"""Charts and data package for RITA Study No. 03, Productive scars (Avenyo & Ndubuisi).
+"""Charts and data package for RITA Study No. 01, Productive scars (Avenyo & Ndubuisi).
 
 Run from the paper folder:  python3 make_figs.py
 Outputs: figs/<name>.pdf|png|csv for each chart, data/productive-scars-data.xlsx (data package).
@@ -376,7 +376,7 @@ pd.set_option('display.width', 250); print(facts.round(1).to_string())
 # Data package
 # ======================================================================
 readme = pd.DataFrame({'Productive scars: data package': [
-    'RITA Study No. 03, Productive scars: What South Africa\'s electricity crises did to manufacturing, and what a green transition must repair (Avenyo and Ndubuisi, 2026).',
+    'RITA Study No. 01, Productive scars: What South Africa\'s electricity crises did to manufacturing, and what a green transition must repair (Avenyo and Ndubuisi, 2026).',
     'This workbook holds the data behind every chart, stat tile, country fact strip and key-numbers box in the study.',
     'Sheets F1-F14 follow the chart file numbers in figs/ (fig-01 ... fig-14); the Sources sheet maps each to its figure number in the PDF and on the website. Sheet Sources lists, for each figure, the variable, unit, years, geography, source, URL and access date.',
     'Figures 1-11 use public data: World Bank World Development Indicators and Enterprise Surveys (api.worldbank.org) and the Our World in Data energy dataset (Ember, Energy Institute).',
