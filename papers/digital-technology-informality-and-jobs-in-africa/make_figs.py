@@ -41,14 +41,60 @@ def yrange(d):
     return f'{a}' if a == b else f'{a}–{b}'
 
 
+
+
+# ---------------------------------------------------------------- two-panel versions of the kit's ranked charts
+# Long country lists (50+) are split into two side-by-side panels so that a chart fits half a page.
+def _panels(n_rows):
+    h = max(2.2, 0.75 + n_rows * 0.152)
+    return plt.subplots(1, 2, figsize=(rc.W, h))
+
+
+def hbar2(df, value, out, highlight=(), xmax=None, unit='', fmt='{:.0f}'):
+    d = df.dropna(subset=[value]).sort_values(value, ascending=False).reset_index(drop=True)
+    d['region'] = d['iso3'].map(rc.region); n = len(d); half = (n + 1) // 2
+    fig, axes = _panels(half); hl = set(highlight); xm = xmax or d[value].max() * 1.15
+    for ax, part in zip(axes, [d.iloc[:half], d.iloc[half:]]):
+        part = part.iloc[::-1]; y = list(range(half - len(part), half))
+        cols = [rc.REGION_COLOURS[r] if (not hl or i in hl) else rc.tint(rc.REGION_COLOURS[r]) for r, i in zip(part.region, part.iso3)]
+        ax.barh(y, part[value], color=cols, height=0.72)
+        ax.set_yticks(y); ax.set_yticklabels(part.country, fontsize=7.0)
+        for t, iso in zip(ax.get_yticklabels(), part.iso3):
+            if iso in hl: t.set_fontweight('bold')
+        for yi, v in zip(y, part[value]): ax.text(v + xm * 0.012, yi, fmt.format(v) + unit, va='center', fontsize=6.6, color=rc.INK)
+        ax.set_xlim(0, xm); ax.set_ylim(-0.6, half - 0.4); ax.spines['left'].set_visible(False); ax.tick_params(axis='x', labelsize=6.6)
+    rc._legend(fig, [r for r in rc.REGION_COLOURS if r in set(d.region)], y=1.0)
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.3 / fig.get_figheight()), w_pad=1.2); rc.save(fig, d, out)
+
+
+def dumbbell2(df, a, b, out, a_name='', b_name='', a_col='#C2502A', b_col='#2F6B57', unit='', fmt='{:.0f}', highlight=(), sort_by=None, xlabel=''):
+    d = df.dropna(subset=[a, b]).sort_values(sort_by or b, ascending=False).reset_index(drop=True)
+    n = len(d); half = (n + 1) // 2; fig, axes = _panels(half); hl = set(highlight)
+    xm = d[[a, b]].max().max() * 1.13
+    for k, (ax, part) in enumerate(zip(axes, [d.iloc[:half], d.iloc[half:]])):
+        part = part.iloc[::-1]; y = list(range(half - len(part), half))
+        for yi, (_, r) in zip(y, part.iterrows()): ax.plot([r[a], r[b]], [yi, yi], color='#CFCCC5', lw=1.0, zorder=1)
+        ax.scatter(part[a], y, color=a_col, s=12, zorder=2, label=a_name.upper() if k == 0 else None)
+        ax.scatter(part[b], y, color=b_col, s=12, zorder=3, label=b_name.upper() if k == 0 else None)
+        for yi, (_, r) in zip(y, part.iterrows()):
+            ax.text(max(r[a], r[b]) + xm * 0.015, yi, fmt.format(r[b]) + unit, va='center', fontsize=6.4, color=rc.INK)
+        ax.set_yticks(y); ax.set_yticklabels(part.country, fontsize=7.0)
+        for t, iso in zip(ax.get_yticklabels(), part.iso3):
+            if iso in hl: t.set_fontweight('bold')
+        ax.set_xlim(0, xm); ax.set_ylim(-0.6, half - 0.4); ax.spines['left'].set_visible(False); ax.tick_params(axis='x', labelsize=6.6)
+        ax.set_xlabel(xlabel, color=rc.MUTE, fontsize=6.8)
+    fig.legend(loc='upper left', bbox_to_anchor=(0, 1.0), ncol=2, prop={'family': rc.MONO, 'size': 6.6}, handletextpad=0.3, borderaxespad=0)
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.3 / fig.get_figheight()), w_pad=1.2); rc.save(fig, d, out)
+
 SOURCES = []  # rows for the Sources sheet
 SHEETS = {}
+SHEETS_BY_FILE = {}
 
 
 def register(fig, name, variable, unit, years, geography, source, url, data):
     SOURCES.append(dict(figure=fig, file=name, variable=variable, unit=unit, years=years, geography=geography,
                         source=source, url=url, accessed=ACCESS))
-    SHEETS[fig] = data
+    SHEETS_BY_FILE[name] = data
 
 
 WDI = 'World Bank, World Development Indicators'
@@ -56,7 +102,7 @@ WDI = 'World Bank, World Development Indicators'
 # ---------------------------------------------------------------- 1. internet users, latest
 net = load('IT.NET.USER.ZS')
 netl = latest(net)
-rc.hbar(netl, 'value', 'figs/f01-internet-users', highlight=FOCUS, xmax=100, unit='%')
+hbar2(netl, 'value', 'figs/f01-internet-users', highlight=FOCUS, xmax=108, unit='%')
 note('Internet users: countries', len(netl)); note('Internet users: latest years', yrange(netl))
 note('Internet users: median latest', round(netl.value.median(), 1))
 note('Internet users: countries below 25%', int((netl.value < 25).sum()))
@@ -72,8 +118,8 @@ n10 = net[net.year == 2010][['iso3', 'country', 'value']].rename(columns={'value
 m = n10.merge(netl[['iso3', 'value', 'year']].rename(columns={'value': 'latest', 'year': 'latest_year'}), on='iso3')
 m = m[m.latest_year >= 2020]
 m['change'] = m.latest - m.v2010
-rc.dumbbell(m, 'v2010', 'latest', 'figs/f02-internet-change', a_name='2010', b_name='Latest year', unit='%',
-            highlight=FOCUS, xlabel='Individuals using the internet (% of population)')
+dumbbell2(m, 'v2010', 'latest', 'figs/f02-internet-change', a_name='2010', b_name='Latest year', unit='%',
+          highlight=FOCUS, xlabel='% of population')
 note('Internet change: countries', len(m)); note('Internet change: all increased', bool((m.change > 0).all()))
 note('Internet change: median 2010', round(m.v2010.median(), 1)); note('Internet change: median latest', round(m.latest.median(), 1))
 note('Internet change: largest gains', m.nlargest(4, 'change')[['country', 'v2010', 'latest', 'change']].round(1).values.tolist())
@@ -141,9 +187,9 @@ mob = latest(load('IT.CEL.SETS.P2'))
 mg = mob[['iso3', 'country', 'value', 'year']].rename(columns={'value': 'mobile', 'year': 'mobile_year'}).merge(
     netl[['iso3', 'value', 'year']].rename(columns={'value': 'internet', 'year': 'internet_year'}), on='iso3')
 mg['gap'] = mg.mobile - mg.internet
-rc.dumbbell(mg, 'internet', 'mobile', 'figs/f06-mobile-vs-internet', a_name='Internet users per 100 people',
+dumbbell2(mg, 'internet', 'mobile', 'figs/f06-mobile-vs-internet', a_name='Internet users per 100 people',
             b_name='Mobile subscriptions per 100 people', a_col='#3E5BA9', b_col='#B9B6AE', highlight=FOCUS, sort_by='mobile',
-            xlabel='Per 100 people (latest year)')
+            xlabel='Per 100 people')
 note('Mobile vs internet: countries', len(mg)); note('Mobile subs median', round(mg.mobile.median(), 1))
 note('Mobile subs >=100', int((mg.mobile >= 100).sum())); note('Mobile gap median', round(mg.gap.median(), 1))
 note('Mobile subs below internet', mg[mg.gap < 0][['country', 'mobile', 'internet']].round(1).values.tolist())
@@ -220,7 +266,7 @@ register('Figure 10', 'f09-firms-email-website', 'IC.FRM.INNOV.T6 (email); IC.FR
 # ---------------------------------------------------------------- 10. formal firms competing against informal firms
 cm = latest(load('IC.FRM.CMPU.ZS'), since=2013)
 cm['country'] = cm.country + ' (' + cm.year.astype(str) + ')'
-rc.hbar(cm, 'value', 'figs/f10-informal-competition', highlight=FOCUS, xmax=100, unit='%')
+hbar2(cm, 'value', 'figs/f10-informal-competition', highlight=FOCUS, xmax=110, unit='%')
 note('Competition: countries', len(cm)); note('Competition: years', yrange(cm)); note('Competition: median', round(cm.value.median(), 1))
 note('Competition: >=50%', int((cm.value >= 50).sum())); note('Competition: lowest', cm.nsmallest(3, 'value')[['country', 'value']].round(1).values.tolist())
 note('Competition: highest', cm.nlargest(3, 'value')[['country', 'value']].round(1).values.tolist())
@@ -233,11 +279,11 @@ register('Figure 11', 'f10-informal-competition', 'Firms competing against unreg
 
 # ---------------------------------------------------------------- 11. youth NEET
 ne = latest(load('SL.UEM.NEET.ZS'), since=2015)
-rc.hbar(ne, 'value', 'figs/f11-youth-neet', highlight=FOCUS, xmax=60, unit='%')
+ne.to_csv('figs/t-youth-neet.csv', index=False)
 note('NEET: countries', len(ne)); note('NEET: years', yrange(ne)); note('NEET: median', round(ne.value.median(), 1))
 note('NEET: >=25%', int((ne.value >= 25).sum()))
 for c in sorted(FOCUS): note(f'NEET {c}', ne[ne.iso3 == c][['year', 'value']].round(1).values.tolist())
-register('Figure 12', 'f11-youth-neet', 'Youth not in education, employment or training (SL.UEM.NEET.ZS)', '% of youth population', yrange(ne),
+register('Text and fact strips', 't-youth-neet', 'Youth not in education, employment or training (SL.UEM.NEET.ZS)', '% of youth population', yrange(ne),
          f'{len(ne)} African countries with data since 2015', WDI, 'https://data.worldbank.org/indicator/SL.UEM.NEET.ZS', ne)
 
 # ---------------------------------------------------------------- extra numbers for tiles and strips
@@ -246,6 +292,13 @@ for c in sorted(FOCUS): note(f'ICT service exports {c}', ict[ict.iso3 == c][['ye
 vul_l = vul
 for c in sorted(FOCUS): note(f'Vulnerable {c}', vul_l[vul_l.iso3 == c][['year', 'value']].round(1).values.tolist())
 
+# figure numbers as they appear in main.tex (Figure 1 is the TikZ framework)
+FIGNO = {'f01-internet-users': 2, 'f02-internet-change': 3, 'f06-mobile-vs-internet': 4, 'f07-account-ownership': 5,
+         'f08-gender-gap': 6, 'f03-ssa-trend': 7, 'f04-internet-vulnerable': 8, 'f05-informal-employment': 9,
+         'f09-firms-email-website': 10, 'f10-informal-competition': 11}
+for s in SOURCES:
+    if s['file'] in FIGNO: s['figure'] = f"Figure {FIGNO[s['file']]}"
+SHEETS = {s['figure']: SHEETS_BY_FILE[s['file']] for s in SOURCES}
 open('figs/numbers.txt', 'w').write('\n'.join(f'{a}: {b}' for a, b in NUM) + '\n')
 
 # ---------------------------------------------------------------- data package
@@ -259,12 +312,13 @@ readme = pd.DataFrame({'README': [
 with pd.ExcelWriter(f'data/{SLUG}-data.xlsx') as xw:
     readme.to_excel(xw, sheet_name='README', index=False)
     pd.DataFrame(SOURCES).to_excel(xw, sheet_name='Sources', index=False)
-    for fig, d in SHEETS.items():
-        d.to_excel(xw, sheet_name=fig.replace('Figure ', 'Fig '), index=False)
+    for fig, d in sorted(SHEETS.items(), key=lambda kv: (not kv[0].startswith('Figure'), int(kv[0].split()[-1]) if kv[0].startswith('Figure') else 0)):
+        d.to_excel(xw, sheet_name=fig.replace('Figure ', 'Fig ')[:31], index=False)
 
 # ---------------------------------------------------------------- website copies
 os.makedirs(WEB, exist_ok=True)
 for s in SOURCES:
+    if not s['figure'].startswith('Figure'): continue
     n = s['figure'].split()[-1]; base = s['file'].split('-', 1)[1]
     shutil.copy(f"figs/{s['file']}.png", os.path.join(WEB, f'fig-{int(n):02d}-{base}.png'))
 print('done')

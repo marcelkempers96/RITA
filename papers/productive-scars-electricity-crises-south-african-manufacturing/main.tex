@@ -11,6 +11,7 @@
   citation={Avenyo, E. K., \& Ndubuisi, G. (2026). Productive scars: What South Africa's electricity crises did to manufacturing, and what a green transition must repair. RITA Study No. 03. Research Institute for Transitions in Africa.}}
 
 \newcommand{\figsource}[1]{\textit{Source:} #1}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
 
 \begin{document}
 \ritacover
@@ -159,11 +160,11 @@ The framework yields four hypotheses that the evidence can address in part. H1 (
 
 South Africa's power system is dominated by coal and by a single state-owned utility. In 2023, coal accounted for about 94 per cent of domestic energy production and 82 per cent of electricity generation, and Eskom supplies about 95 per cent of the electricity used in the country, handles about 95 per cent of transmission and 60 per cent of distribution \citep[summarising IEA data and earlier studies]{ndubuisi2026jobs}. The roots of the crisis lie in decisions taken around the transition to democracy. Eskom entered the 1990s with substantial excess capacity built under apartheid, and the post-1994 expansion of household electrification and economic activity raised demand without a matching expansion of generation \citep{baker2019,ndubuisi2025dancing}. A 1998 energy white paper warned of shortfalls, but a cabinet decision that private producers should supply a share of new capacity, without a market framework that would attract them, meant that no new generating capacity was built between 1998 and 2003 \citep{ndubuisi2025dancing}. Governance failures and state capture compounded the problem by draining resources needed for maintenance and new build \citep{bowman2020}.
 
-\begin{ritastats}{4}
-\ritastat{92\%}{SA firms with outages, 2020}{Up from 45\% in the 2007 Enterprise Survey \citep{wb_wdi}.}{laterite}%
-\ritastat{$-$8\%}{generation, 2007 to 2025}{263 TWh at the 2007 peak, 243 TWh in 2025 \citep{owid_energy}.}{chartblue}%
-\ritastat{$-$30\%}{power use per person}{4,716 kWh in 2007, 3,308 kWh in 2024 \citep{wb_wdi}.}{sun}%
-\ritastat{81\%}{coal share of generation}{In 2025, down from 94\% in 2007 \citep{owid_energy}.}{ritaink}%
+\begin{ritastats}{4}%
+\ritastat{92\%}{SA firms with outages, 2020}{\raggedright Up from 45\% in the 2007 Enterprise Survey \citep{wb_wdi}.}{laterite}%
+\ritastat{−8\%}{generation, 2007 to 2025}{\raggedright 263 TWh at the 2007 peak, 243 TWh in 2025 \citep{owid_energy}.}{chartblue}%
+\ritastat{−30\%}{power use per person}{\raggedright 4,716 kWh in 2007, 3,308 kWh in 2024 \citep{wb_wdi}.}{sun}%
+\ritastat{81\%}{coal share of generation}{\raggedright In 2025, down from 94\% in 2007 \citep{owid_energy}.}{ritaink}%
 \end{ritastats}
 
 Figure~\ref{fig:mix} shows the scale of that dependence and the stagnation of supply since 2007: generation peaked in 2007 and had not regained that level by 2025, while wind and solar have only begun to change the mix (Figure~\ref{fig:donuts}).
@@ -173,10 +174,10 @@ Figure~\ref{fig:mix} shows the scale of that dependence and the stagnation of su
 \ritachart[tbp]{South Africa, generation mix}{Wind and solar grew from almost nothing to 12.7\% of generation, but coal's share fell only from 94\% to 81\%}{Shares of electricity generation by source in 2007, the year load shedding began, and in 2025.}{figs/fig-06-sa-mix-donuts}{Shares of total generation in each year. Hydro is combined with other renewables, and oil and diesel with gas.}{Our World in Data energy dataset (Ember; Energy Institute) \citep{owid_energy}.}{fig:donuts}
 
 \begin{ritanumbers}
-\item \textbf{Generation:} 263.5 TWh in 2007 and 242.8 TWh in 2025; $242.8 \div 263.5 - 1 = -7.9$ per cent. No year after 2007 exceeded the 2007 level (the closest was 262.5 TWh in 2011).
-\item \textbf{Per person:} 5,215 kWh generated per person in 2007 and 3,749 kWh in 2025; $3{,}749 \div 5{,}215 - 1 = -28$ per cent.
+\item \textbf{Generation:} 263.5 TWh in 2007 and 242.8 TWh in 2025; 242.8 ÷ 263.5 − 1 = −7.9 per cent. No year after 2007 exceeded the 2007 level (the closest was 262.5 TWh in 2011).
+\item \textbf{Per person:} 5,215 kWh generated per person in 2007 and 3,749 kWh in 2025; 3,749 ÷ 5,215 − 1 = −28 per cent.
 \item \textbf{Coal:} 247.6 of 263.5 TWh in 2007 (94.0 per cent); 197.5 of 242.8 TWh in 2025 (81.4 per cent). Coal output fell by 50.1 TWh.
-\item \textbf{Wind and solar:} 0.03 TWh in 2007; 30.8 TWh in 2025 (solar 19.5 + wind 11.3), or 12.7 per cent of generation. They replaced about three-fifths of the coal output lost: $30.8 \div 50.1 = 0.61$.
+\item \textbf{Wind and solar:} 0.03 TWh in 2007; 30.8 TWh in 2025 (solar 19.5 + wind 11.3), or 12.7 per cent of generation. They replaced about three-fifths of the coal output lost: 30.8 ÷ 50.1 = 0.61.
 \end{ritanumbers}
 
 Operational performance declined as the fleet aged. Using Eskom's energy availability factor, \citet{ting2020} show a decline from 92 per cent in 2001 to 85 per cent in 2008 and 70 per cent in 2015, while the share of energy lost to unplanned interruptions rose from 2 to 15 per cent over the same period, as summarised in \citet{ndubuisi2025dancing}. Load shedding is applied in stages, each corresponding to a further 1,000 MW of national load shed, from Stage 1 to Stage 8 \citep{ndubuisi2025dancing}. It came in three distinct waves, in 2007--08, 2014--15 and from 2018 onwards \citep{ndubuisi2025dancing}. In 2022 alone there were about 3,773 hours of load shedding, according to data compiled by Pierce and Le Roux and reported in \citet{ndubuisi2025dancing}. Prices rose at the same time: average Eskom tariffs increased by roughly 200 per cent between 2008 and 2016 as pricing moved towards cost reflectivity (\citealp{baker2019}, as reported in \citealp{ndubuisi2025dancing}). Firms thus faced the double pressure of less reliable and more expensive electricity.
@@ -185,16 +186,17 @@ The stagnation stands out in international comparison. Figure~\ref{fig:index} se
 
 \ritachart[tbp]{Generation since the first load shedding}{Since 2007, generation has grown in all eleven comparator economies; South Africa produced 6\% less in 2024}{Electricity generation indexed to 2007 = 100. South Africa in bold; Egypt and Morocco, the two other African economies in the group, in purple.}{figs/fig-07-generation-index}{Index of total electricity generation (TWh), 2007 = 100, 2000--2024. Comparators are large emerging economies in Africa, Asia and Latin America. Shaded bands mark South Africa's load-shedding waves.}{Our World in Data energy dataset (Ember; Energy Institute) \citep{owid_energy}.}{fig:index}
 
-\ritachart[p]{Electricity use per person, Africa}{South Africa had the steepest fall in electricity use per person of 36 African countries: down 30\% from 2007 to 2024}{Only six of the 36 countries used less electricity per person in 2024 than in 2007, five of them in Southern Africa and the sixth Cameroon; the median country increased its use by 56 per cent. Focus countries in full colour.}{figs/fig-08-consumption-change}{Percentage change in electric power consumption per person between 2007 and 2024. Covers the 36 African countries with data for both years; South Sudan, which has no 2007 value, is excluded.}{World Bank World Development Indicators, indicator EG.USE.ELEC.KH.PC \citep{wb_wdi}.}{fig:consumption}
+\ritachart[tbp]{Electricity use per person, Africa}{South Africa had the steepest fall in electricity use per person of 36 African countries: down 30\% from 2007 to 2024}{Only six of the 36 countries used less electricity per person in 2024 than in 2007, five of them in Southern Africa, the sixth being Cameroon; the median country increased its use by 56 per cent. Focus countries in full colour.}{figs/fig-08-consumption-change}{Percentage change in electric power consumption per person between 2007 and 2024. Covers the 36 African countries with data for both years; South Sudan, which has no 2007 value, is excluded.}{World Bank World Development Indicators, indicator EG.USE.ELEC.KH.PC \citep{wb_wdi}.}{fig:consumption}
 
 \begin{ritanumbers}
-\item \textbf{South Africa:} 4,716 kWh per person in 2007 and 3,308 kWh in 2024; $3{,}308 \div 4{,}716 - 1 = -29.9$ per cent. Only Libya (5,156 kWh) used more electricity per person in 2024 among the 36 countries.
-\item \textbf{The other declines:} Zimbabwe $-24.0$ per cent (728 to 553 kWh), Cameroon $-23.2$, Zambia $-22.3$ (661 to 514 kWh), Namibia $-22.0$ and Mozambique $-17.1$. All other 30 countries recorded increases.
-\item \textbf{Generation index:} South Africa 263.5 TWh in 2007 and 247.5 TWh in 2024; $247.5 \div 263.5 \times 100 = 94$. The smallest increase among the comparators was Mexico's (135), the largest Vietnam's (473).
+\item \textbf{South Africa:} 4,716 kWh per person in 2007 and 3,308 kWh in 2024; 3,308 ÷ 4,716 − 1 = −29.9 per cent. Only Libya (5,156 kWh) used more electricity per person in 2024 among the 36 countries.
+\item \textbf{The other declines:} Zimbabwe −24.0 per cent (728 to 553 kWh), Cameroon −23.2, Zambia −22.3 (661 to 514 kWh), Namibia −22.0 and Mozambique −17.1. All other 30 countries recorded increases.
+\item \textbf{Generation index:} South Africa 263.5 TWh in 2007 and 247.5 TWh in 2024; 247.5 ÷ 263.5 × 100 = 94. The smallest increase among the comparators was Mexico's (135), the largest Vietnam's (473).
 \end{ritanumbers}
 
 Enterprise Survey data place South Africa's experience in continental perspective (Figures~\ref{fig:outfirms} and \ref{fig:outchange}). Outages are common for firms across Africa, but South Africa moved from below the continental norm to near its top within thirteen years: between its 2007 and 2020 surveys, the share of firms reporting outages rose by 47 percentage points, a larger rise than in any other African country surveyed twice except South Sudan. By other measures South Africa's grid remains comparatively strong. In 2007 its firms reported fewer outages in a typical month than firms in all but five African countries in their latest surveys, its transmission and distribution losses are among the lowest on the continent, and among 36 African countries with data only Libya used more electricity per person in 2024 \citep{wb_es} (Figure~\ref{fig:losses}). The crisis has thus been one of generation in an economy built around abundant power, which is why its effects fell so heavily on energy-dependent manufacturing. The strips below summarise the same indicators for South Africa and five other African countries with documented load shedding.
 
+\par\noindent\begin{minipage}{\linewidth}
 {\ttfamily\scriptsize\color{ritamute}FOCUS COUNTRIES: ELECTRICITY FOR FIRMS AT A GLANCE (LATEST AVAILABLE YEAR IN EACH LABEL)}\par
 {\sffamily\small\bfseries South Africa}\par\vspace{0.5mm}
 \begin{ritafacts}
@@ -251,14 +253,15 @@ Enterprise Survey data place South Africa's experience in continental perspectiv
 \ritafact{kWh a person, 2024}{553}
 \end{ritafacts}
 {\sffamily\scriptsize\color{ritamute}Source: World Bank World Development Indicators and Enterprise Surveys \citep{wb_wdi,wb_es}. Outages per month and generator ownership come from each country's latest survey in the Enterprise Surveys indicator database (2006--2020).\par}
+\end{minipage}
 
 \ritachart[p]{Firms and outages, Africa}{Outages are the norm for African firms: in 43 of 52 countries most firms report them, and South Africa's 92\% ranks sixth}{Share of firms that experienced electrical outages in the fiscal year before the survey, latest Enterprise Survey for each country (year in brackets). Focus countries in full colour and bold; the world aggregate in grey.}{figs/fig-01-firms-outages}{Covers the 52 African countries with at least one Enterprise Survey; survey years range from 2009 to 2025. Enterprise Surveys sample formal private-sector firms, so values are not directly comparable across survey years with different samples.}{World Bank World Development Indicators, indicator IC.ELC.OUTG.ZS, from the Enterprise Surveys \citep{wb_wdi}.}{fig:outfirms}
 
 \ritachart[p]{Change between surveys, Africa}{From 2007 to 2020, South Africa recorded the second-largest rise in firms facing outages of 45 African countries}{\ritahowto{Each row is a country with at least two Enterprise Surveys. The grey dot is the first survey and the coloured dot the latest; red means more firms reported outages, green fewer. The label gives the change in percentage points.}}{figs/fig-02-outages-change}{Share of firms experiencing electrical outages (per cent of firms). First survey 2006--2014, latest survey 2020--2025, as given in brackets.}{World Bank World Development Indicators, indicator IC.ELC.OUTG.ZS \citep{wb_wdi}.}{fig:outchange}
 
 \begin{ritanumbers}
-\item \textbf{South Africa:} 44.9 per cent of firms reported outages in the 2007 survey and 92.0 per cent in the 2020 survey; $92.0 - 44.9 = 47.1$ percentage points. Only South Sudan rose more ($15.3$ to $68.4$ per cent, 2014 to 2024, $+53.0$ points).
-\item \textbf{The other focus countries:} Zambia $+20.7$ points (68.9 to 89.6, 2007--2025); Kenya $-9.6$ (84.2 to 74.6); Nigeria $-13.1$ (95.6 to 82.5); Ghana $-24.7$ (98.4 to 73.8, 2007--2023); Zimbabwe $-33.3$ (85.9 to 52.5, 2011--2025).
+\item \textbf{South Africa:} 44.9 per cent of firms reported outages in the 2007 survey and 92.0 per cent in the 2020 survey; 92.0 − 44.9 = 47.1 percentage points. Only South Sudan rose more (15.3 to 68.4 per cent, 2014 to 2024, +53.0 points).
+\item \textbf{The other focus countries:} Zambia +20.7 points (68.9 to 89.6, 2007--2025); Kenya −9.6 (84.2 to 74.6); Nigeria −13.1 (95.6 to 82.5); Ghana −24.7 (98.4 to 73.8, 2007--2023); Zimbabwe −33.3 (85.9 to 52.5, 2011--2025).
 \item \textbf{Across Africa:} 21 of 45 countries with two or more surveys recorded a rise. In the latest surveys, 43 of 52 countries have more than half of firms reporting outages; the world aggregate for 2025 is 47 per cent.
 \end{ritanumbers}
 
@@ -305,11 +308,11 @@ Figure~\ref{fig:timeline} places the evidence used in this study against this hi
 
 This section reports the evidence by domain: exposure, jobs, investment, exports, heterogeneity across firms and the cross-country link between energy poverty and efficiency. Table~\ref{tab:studies} summarises the design of the two South African studies. Both use the same identification logic, introduced by \citet{rajan1998} for financial development and widely applied since: rather than estimate the average effect of a national shock, which without a credible external instrument cannot be separated from everything else that happened to the economy in the same years, they test whether outcomes deteriorate more in sectors that are more exposed to the shock. If the electricity crisis matters, its effect should be disproportionately larger where production depends more on electricity.
 
-\begin{ritastats}{4}
-\ritastat{35$\times$}{vulnerability gap}{0.606 for coke and petroleum against 0.017 for household appliances \citep{ndubuisi2026jobs}.}{chartblue}%
-\ritastat{3.2\%}{job loss, most vulnerable sector}{Per standard deviation of crisis intensity; about 1\% in an average sector.}{laterite}%
-\ritastat{0.8\%}{investment loss, most vulnerable}{Per standard deviation; 0.23\% in an average sector \citep{ndubuisi2026jobs}.}{sun}%
-\ritastat{23,436}{firms in the tax panel}{About 127,000 firm-years, 2008--2021 \citep{ndubuisi2026jobs}.}{malachite}%
+\begin{ritastats}{4}%
+\ritastat{35×}{vulnerability gap}{\raggedright 0.606 for coke and petroleum against 0.017 for household appliances \citep{ndubuisi2026jobs}.}{chartblue}%
+\ritastat{3.2\%}{job loss, most vulnerable sector}{\raggedright Per standard deviation of crisis intensity; about 1\% in an average sector.}{laterite}%
+\ritastat{0.8\%}{investment loss, most vulnerable}{\raggedright Per standard deviation; 0.23\% in an average sector \citep{ndubuisi2026jobs}.}{sun}%
+\ritastat{23,436}{firms in the tax panel}{\raggedright About 127,000 firm-years, 2008--2021 \citep{ndubuisi2026jobs}.}{malachite}%
 \end{ritastats}
 
 \begin{table}[htbp]
@@ -355,10 +358,9 @@ These estimates sit alongside the household-survey evidence of \citet{bhorat2025
 \ritachart[tbp]{Firm-level magnitudes}{A crisis shock costs the most vulnerable sector 3.2\% of employment, 40 times the effect in the least vulnerable}{Reported effects of a one standard deviation increase in crisis intensity on firm employment and capital investment, for the least vulnerable sub-sector, a sector of average vulnerability and the most vulnerable sub-sector.}{figs/fig-13-magnitudes}{EV: energy vulnerability index. Reductions in per cent, as reported in the firm-level study.}{\citet[Section 4.1]{ndubuisi2026jobs}.}{fig:magnitudes}
 
 \begin{ritanumbers}
-\item \textbf{Vulnerability gap:} $0.606 \div 0.017 = 35.6$, the basis of the ``about 35 times'' in the key messages.
-\item \textbf{Employment:} 0.08 per cent (household appliances), 1 per cent (average sector) and 3.2 per cent (coke and petroleum); $3.2 \div 0.08 = 40$.
-\item \textbf{Investment:} 0.02, 0.23 and 0.8 per cent for the same three sectors; $0.8 \div 0.02 = 40$.
-\item \textbf{Underlying coefficients:} $-1.70$ (standard error 0.61) for log employment and $-0.40$ (0.17) for investment, per unit of the crisis $\times$ vulnerability interaction \citep{ndubuisi2026jobs}.
+\item \textbf{Vulnerability gap:} 0.606 ÷ 0.017 = 35.6, the basis of the ``about 35 times'' in the key messages.
+\item \textbf{Employment:} 0.08 per cent (household appliances), 1 per cent (average sector) and 3.2 per cent (coke and petroleum); 3.2 ÷ 0.08 = 40.
+\item \textbf{Investment:} 0.02, 0.23 and 0.8 per cent for the same three sectors; 0.8 ÷ 0.02 = 40.
 \end{ritanumbers}
 
 \subsection{Investment}
@@ -490,11 +492,11 @@ Finally, the findings bear on the green transition. RITA's research on manufactu
 
 This study has asked what South Africa's electricity crises did to the productive base of manufacturing and which parts of that damage are likely to persist. The evidence from RITA's sector- and firm-level research is consistent and, for the effects it is designed to identify, well grounded. Energy vulnerability differs widely across sub-sectors. The crises are associated with job losses, lower investment and reduced export participation, and these losses rise with vulnerability. Formal and informal jobs were both affected. Within exposed sectors, the measurable damage is concentrated among domestically owned, older and financially constrained firms.
 
-\begin{ritastats}{4}
-\ritastat{94}{generation index, 2024 (2007 = 100)}{All eleven comparator economies grew; the smallest rise was Mexico's, to 135 \citep{owid_energy}.}{chartblue}%
-\ritastat{12.3\%}{manufacturing share of GDP}{In 2025, down from 15.4\% in 2007 and 21.2\% in 1995 \citep{wb_wdi}.}{laterite}%
-\ritastat{14 of 41}{sub-sectors above mean exposure}{Vulnerability index above the 0.19 mean \citep{ndubuisi2026jobs}.}{sun}%
-\ritastat{11.9\%}{wind and solar share, 2024}{Up from 2.2\% in 2015; world 15.0\% \citep{owid_energy}.}{malachite}%
+\begin{ritastats}{4}%
+\ritastat{94}{generation index, 2024 (2007 = 100)}{\raggedright All eleven comparator economies grew; the smallest rise was Mexico's, to 135 \citep{owid_energy}.}{chartblue}%
+\ritastat{12.3\%}{manufacturing share of GDP}{\raggedright In 2025, down from 15.4\% in 2007 and 21.2\% in 1995 \citep{wb_wdi}.}{laterite}%
+\ritastat{14 of 41}{sub-sectors above mean exposure}{\raggedright Vulnerability index above the 0.19 mean \citep{ndubuisi2026jobs}.}{sun}%
+\ritastat{11.9\%}{wind and solar share, 2024}{\raggedright Up from 2.2\% in 2015; world 15.0\% \citep{owid_energy}.}{malachite}%
 \end{ritastats}
 
 The conceptual contribution is the distinction between outage costs and productive scars. Costs end when supply returns; scars are reductions in the stocks of workforce, capital, market relationships and capabilities from which firms resume. The distinction matters because it determines whether reliable power is sufficient for recovery or only necessary. The current evidence establishes the conditions for scarring, that the crises reduced the stocks rather than only the flows, but it does not yet establish how much of that reduction has persisted. That is the most important empirical question for the next phase of research, and the policy argument that follows holds under both answers: if scars are small, the targeted measures below are inexpensive insurance; if they are large, energy reform alone will leave much of the damage in place.
@@ -543,6 +545,7 @@ A third question concerns transmission across the economy. Manufacturing sub-sec
 
 Finally, the concept of productive scars is not specific to South Africa or to electricity. Recurrent infrastructure failures in water, logistics and ports affect manufacturers in many African economies, and the framework developed here, separating costs from scars and exposure from buffers, can be applied to them. Comparative work of this kind would help establish whether the damage that persists after infrastructure crises is a general feature of industrialisation under unreliable infrastructure, and therefore a general case for pairing infrastructure reform with productive reconstruction.
 
+\renewcommand*{\bibfont}{\footnotesize}
 \printbibliography[heading=bibintoc,title={References}]
 
 \end{document}

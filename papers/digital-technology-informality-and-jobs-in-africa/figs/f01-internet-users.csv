@@ -1,55 +1,55 @@
 iso3,country,year,value,region
-SSD,South Sudan,2019,6.671000004,East Africa
-BDI,Burundi,2024,8.595999718,East Africa
-UGA,Uganda,2024,8.949831061,East Africa
-TCD,Chad,2024,12.62689972,Central Africa
-CAF,CAR,2024,13.78250027,Central Africa
-ERI,Eritrea,2020,14.34939957,East Africa
-NER,Niger,2024,15.55760002,West Africa
-ZMB,Zambia,2024,17.10099983,Southern Africa
-SDN,Sudan,2017,18.60000038,East Africa
-MDG,Madagascar,2024,18.67790031,East Africa
-MWI,Malawi,2024,18.96159935,Southern Africa
-COD,DR Congo,2024,19.67350006,Central Africa
-MOZ,Mozambique,2024,20.52729988,Southern Africa
-ETH,Ethiopia,2024,21.94129944,East Africa
-SLE,Sierra Leone,2024,25.10499954,West Africa
-SOM,Somalia,2024,27.94020081,East Africa
-BFA,Burkina Faso,2024,28.25270081,West Africa
-GNB,Guinea-Bissau,2024,29.77739906,West Africa
-TZA,Tanzania,2024,31.16209984,East Africa
-RWA,Rwanda,2024,31.70330048,East Africa
-LBR,Liberia,2024,32.23360062,West Africa
-COM,Comoros,2024,32.51750183,East Africa
-GIN,Guinea,2024,33.30469894,West Africa
-BEN,Benin,2024,33.98379898,West Africa
-KEN,Kenya,2024,34.97622513,East Africa
-MLI,Mali,2024,36.80149841,West Africa
-TGO,Togo,2024,39.48320007,West Africa
-AGO,Angola,2024,40.70479965,Southern Africa
-NGA,Nigeria,2024,41.21139908,West Africa
-CIV,Côte d'Ivoire,2024,41.43219902,West Africa
-ZWE,Zimbabwe,2024,41.64279938,Southern Africa
-MRT,Mauritania,2024,45.77939987,West Africa
-CMR,Cameroon,2024,46.25880051,Central Africa
-COG,Congo,2024,47.25159836,Central Africa
-GMB,Gambia,2024,49.49430084,West Africa
-LSO,Lesotho,2024,51.79660034,Southern Africa
-BWA,Botswana,2024,57.45950036,Southern Africa
-STP,São Tomé & Príncipe,2024,59.11759949,Central Africa
-SEN,Senegal,2024,60.11780167,West Africa
-GNQ,Eq. Guinea,2024,63.29930115,Central Africa
-SWZ,Eswatini,2024,63.40309906,Southern Africa
-NAM,Namibia,2024,64.87460327,Southern Africa
-DJI,Djibouti,2024,65.29889679,East Africa
-GAB,Gabon,2024,68.72090149,Central Africa
-GHA,Ghana,2024,72.17569733,West Africa
-MUS,Mauritius,2024,73.30793533,East Africa
-EGY,Egypt,2024,74.64839935,North Africa
-CPV,Cabo Verde,2024,74.73519897,West Africa
-TUN,Tunisia,2024,76.5,North Africa
-DZA,Algeria,2024,77.4178009,North Africa
-ZAF,South Africa,2024,78.35759735,Southern Africa
-LBY,Libya,2024,81.95449829,North Africa
-SYC,Seychelles,2024,87.81800079,East Africa
 MAR,Morocco,2024,91.2,North Africa
+SYC,Seychelles,2024,87.81800079,East Africa
+LBY,Libya,2024,81.95449829,North Africa
+ZAF,South Africa,2024,78.35759735,Southern Africa
+DZA,Algeria,2024,77.4178009,North Africa
+TUN,Tunisia,2024,76.5,North Africa
+CPV,Cabo Verde,2024,74.73519897,West Africa
+EGY,Egypt,2024,74.64839935,North Africa
+MUS,Mauritius,2024,73.30793533,East Africa
+GHA,Ghana,2024,72.17569733,West Africa
+GAB,Gabon,2024,68.72090149,Central Africa
+DJI,Djibouti,2024,65.29889679,East Africa
+NAM,Namibia,2024,64.87460327,Southern Africa
+SWZ,Eswatini,2024,63.40309906,Southern Africa
+GNQ,Eq. Guinea,2024,63.29930115,Central Africa
+SEN,Senegal,2024,60.11780167,West Africa
+STP,São Tomé & Príncipe,2024,59.11759949,Central Africa
+BWA,Botswana,2024,57.45950036,Southern Africa
+LSO,Lesotho,2024,51.79660034,Southern Africa
+GMB,Gambia,2024,49.49430084,West Africa
+COG,Congo,2024,47.25159836,Central Africa
+CMR,Cameroon,2024,46.25880051,Central Africa
+MRT,Mauritania,2024,45.77939987,West Africa
+ZWE,Zimbabwe,2024,41.64279938,Southern Africa
+CIV,Côte d'Ivoire,2024,41.43219902,West Africa
+NGA,Nigeria,2024,41.21139908,West Africa
+AGO,Angola,2024,40.70479965,Southern Africa
+TGO,Togo,2024,39.48320007,West Africa
+MLI,Mali,2024,36.80149841,West Africa
+KEN,Kenya,2024,34.97622513,East Africa
+BEN,Benin,2024,33.98379898,West Africa
+GIN,Guinea,2024,33.30469894,West Africa
+COM,Comoros,2024,32.51750183,East Africa
+LBR,Liberia,2024,32.23360062,West Africa
+RWA,Rwanda,2024,31.70330048,East Africa
+TZA,Tanzania,2024,31.16209984,East Africa
+GNB,Guinea-Bissau,2024,29.77739906,West Africa
+BFA,Burkina Faso,2024,28.25270081,West Africa
+SOM,Somalia,2024,27.94020081,East Africa
+SLE,Sierra Leone,2024,25.10499954,West Africa
+ETH,Ethiopia,2024,21.94129944,East Africa
+MOZ,Mozambique,2024,20.52729988,Southern Africa
+COD,DR Congo,2024,19.67350006,Central Africa
+MWI,Malawi,2024,18.96159935,Southern Africa
+MDG,Madagascar,2024,18.67790031,East Africa
+SDN,Sudan,2017,18.60000038,East Africa
+ZMB,Zambia,2024,17.10099983,Southern Africa
+NER,Niger,2024,15.55760002,West Africa
+ERI,Eritrea,2020,14.34939957,East Africa
+CAF,CAR,2024,13.78250027,Central Africa
+TCD,Chad,2024,12.62689972,Central Africa
+UGA,Uganda,2024,8.949831061,East Africa
+BDI,Burundi,2024,8.595999718,East Africa
+SSD,South Sudan,2019,6.671000004,East Africa

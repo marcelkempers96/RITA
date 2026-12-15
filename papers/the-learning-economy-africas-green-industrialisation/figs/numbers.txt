@@ -112,3 +112,5 @@ SW total generation 2024: 961.77
 SW countries 2024 top: South Africa 29.4, Egypt 12.2, Morocco 9.5, Kenya 2.8, Democratic Republic of Congo 2.5
 SW top3 share of country sum: 79.9
 SW country sum 2024: 64.0
+CO2 check countries: 32
+CO2 check Spearman rho: 0.26

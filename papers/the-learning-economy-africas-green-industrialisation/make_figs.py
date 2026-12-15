@@ -42,7 +42,7 @@ def dumbbell2(df, a, b, out, label='country', a_name='', b_name='', a_col='#B9B6
               xlabel='', fmt='{:.1f}', sep=' \u2192 ', xmax=None, sort_by=None):
     """Dot pair per country (a grey, b coloured), sorted by b; label 'a -> b' to the right of the pair."""
     d = df.dropna(subset=[a, b]).sort_values(sort_by or b).copy(); n = len(d)
-    fig, ax = plt.subplots(figsize=(rc.W, min(rc.MAXH, max(1.8, 0.7 + n * 0.17)))); hl = set(highlight)
+    fig, ax = plt.subplots(figsize=(rc.W, min(rc.MAXH, max(1.8, 0.7 + n * 0.152)))); hl = set(highlight)
     xm = xmax or d[[a, b]].max().max() * 1.22
     for i, (_, r) in enumerate(d.iterrows()):
         ax.plot([r[a], r[b]], [i, i], color='#CFCCC5', lw=1.1, zorder=1)
@@ -92,7 +92,7 @@ print('Fig: manufacturing share over time')
 LN = {'SSF': ('Sub-Saharan Africa', '#C2502A'), 'WLD': ('World', '#111110'), 'VNM': ('Vietnam', '#3E5BA9'),
       'BGD': ('Bangladesh', '#7F97CF'), 'ZAF': ('South Africa', '#D9A441'), 'NGA': ('Nigeria', '#E08A62')}
 ls = m[m.iso3.isin(LN)].copy(); ls = ls[ls.year <= 2024]
-fig, ax = plt.subplots(figsize=(rc.W, 3.0))
+fig, ax = plt.subplots(figsize=(rc.W, 2.6))
 ends = []
 for iso, (name, col) in LN.items():
     s = ls[ls.iso3 == iso].sort_values('year')
@@ -173,7 +173,7 @@ tr = mi[['iso3', 'country', 'year', 'value']].rename(columns={'value': 'imports'
 tr = tr[tr.year_imp == tr.year_exp].rename(columns={'year_imp': 'year'}).drop(columns='year_exp')
 tr['gap_pp'] = tr.imports - tr.exports
 d = tr.sort_values('imports').copy(); n = len(d)
-fig, ax = plt.subplots(figsize=(rc.W, min(rc.MAXH, 0.7 + n * 0.17)))
+fig, ax = plt.subplots(figsize=(rc.W, min(rc.MAXH, 0.7 + n * 0.152)))
 for i, (_, r) in enumerate(d.iterrows()):
     ax.plot([r.exports, r.imports], [i, i], color='#CFCCC5', lw=1.1, zorder=1)
 ax.scatter(d.exports, range(n), color='#C2502A', s=16, zorder=3, label='MANUFACTURES IN EXPORTS (SECOND VALUE)')

@@ -58,7 +58,7 @@ def shade_waves(ax, label=True):
 out = wdi_panel('IC.ELC.OUTG.ZS', 2000, 2025)
 o_last = latest(out)
 o_last['label'] = o_last['country'] + ' (' + o_last['year'].astype(str) + ')'
-rc.hbar(o_last, 'value', 'figs/fig-01-firms-outages', label='label', highlight=set(FOCUS), xmax=108, unit='%')
+rc.hbar(o_last, 'value', 'figs/fig-01-firms-outages', label='label', highlight=set(FOCUS), xmax=108, unit='%', height_per=0.112)
 SHEETS['F1 firms outages'] = o_last[['iso3', 'country', 'year', 'value']]
 n_af = o_last.iso3.isin(rc.AFRICA).sum()
 src('Figure 1', 'Firms experiencing electrical outages (IC.ELC.OUTG.ZS)', '% of firms', f"latest survey {o_last.year.min()}-{o_last.year.max()}",
@@ -77,7 +77,7 @@ d2 = d2.sort_values('change')
 
 
 def dumbbell_change(d, out_name):
-    n = len(d); fig, ax = plt.subplots(figsize=(rc.W, rc.MAXH))
+    n = len(d); fig, ax = plt.subplots(figsize=(rc.W, 6.2))
     hl = set(FOCUS)
     for i, (_, r) in enumerate(d.iterrows()):
         up = r['change'] > 0
@@ -117,7 +117,7 @@ for num, ind, name, unit, fmt, xmax, sheet, var in [
         src('Country fact strips, Section 4 text', f'{var} ({ind})', 'number', f'latest survey {e.year.min()}-{e.year.max()}', f'{len(e)} African countries',
             'World Bank, Enterprise Surveys indicators (data portal, API source 13, last updated March 2022)', 'https://www.enterprisesurveys.org/en/data')
         print('IN2', len(e), e.value.median()); continue
-    rc.hbar(e, 'value', f'figs/{name}', label='label', highlight=set(FOCUS), xmax=xmax, unit=unit, fmt=fmt)
+    rc.hbar(e, 'value', f'figs/{name}', label='label', highlight=set(FOCUS), xmax=xmax, unit=unit, fmt=fmt, height_per=0.12)
     SHEETS[sheet] = e[['iso3', 'country', 'year', 'value']]
     src(f'Figure {num}', f'{var} ({ind})', 'number' if not unit else '% of firms', f'latest survey {e.year.min()}-{e.year.max()}',
         f'{len(e)} African countries', 'World Bank, Enterprise Surveys indicators (data portal, API source 13, last updated March 2022)',

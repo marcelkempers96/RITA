@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../shared/rita-paper}
 \usepackage{csquotes}
+\usepackage{needspace}
 \addbibresource{refs.bib}
 \ritasetup{kind=White Paper, number=01, programme=IND, date=December 2026,
   title={The learning economy},
@@ -11,6 +12,7 @@
   citation={Ndubuisi, G., \& Avenyo, E. K. (2026). The learning economy: Why Africa's green industrialisation is a capability problem before it is a resource problem. RITA White Paper No. 01. Research Institute for Transitions in Africa.}}
 
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 1fil}\makeatother
+\renewcommand{\topfraction}{0.88}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{2}\setcounter{totalnumber}{4}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \tikzset{
@@ -47,6 +49,10 @@
 %=====================================================================
 
 Green industrialisation is usually presented to African audiences as a resource opportunity. The continent is rich in the transition minerals that clean-energy technologies require \citep{ndubuisi2025wb}, it sits at the centre of several emerging value chains with a growing labour force, and a reconfiguring global economy is diversifying supply chains away from concentrated hubs \citep{pi44}. The opportunity is real, yet its translation into industrial power is not automatic. Much of the solar, wind, battery and grid technology installed on the continent is imported, even as African countries expand training in renewable energy, electrical engineering and green technologies \citep{pi34}. Most transition minerals still leave the continent unprocessed, and the value of processing and manufacturing is captured elsewhere \citep{ndubuisi2025wb}. The continent therefore produces skilled individuals and raw materials while the industries that would use and deepen both are located abroad. This changes the nature of the problem, because a shortage of skills can be addressed by training and a shortage of capital by finance, whereas a shortage of places in which skills are used, combined and renewed cannot be closed by either on its own.
+
+The productive base in question has been narrowing rather than widening. Manufacturing value added in sub-Saharan Africa fell from 17.5 per cent of GDP in 1995 to 9.9 per cent in 2024, while it rose above 20 per cent in Vietnam and Bangladesh (Figure~\ref{fig:mvatrend}; \citealp{wdi2026}).
+
+\ritachart{Manufacturing share over time}{Sub-Saharan Africa's manufacturing share fell from 17.5\% of GDP in 1995 to 9.9\% in 2024, while Vietnam and Bangladesh moved above 20\%}{Manufacturing value added as a share of GDP, 1995 to 2024. Over the same years South Africa fell from 21.2\% to 12.8\% and Nigeria from 20.0\% to 8.7\%; the world average was 19.2\% in 1997 and 14.9\% in 2024.}{figs/mva-trend}{Sub-Saharan Africa is the World Bank regional aggregate. In the data used here the world series starts in 1997 and Vietnam's in 2005. Values as published, without interpolation.}{World Bank, World Development Indicators, indicator NV.IND.MANF.ZS \citep{wdi2026}; accessed December 2026.}{fig:mvatrend}
 
 The central puzzle is thus not simply whether Africa has the resources, the finance or the talent for green industrialisation, but why the accumulation of each of these has so far produced so little industrial learning. Policy documents across the continent treat the three as separable inputs, each with its own programme: mineral strategies, climate-finance facilities and green-skills initiatives. Yet the historical record of late industrialisation suggests that inputs become industrial capability only when they are absorbed into production systems that learn \citep{amsden1992, kim1997, lee2013}. The question this paper addresses is therefore precise: what sustains the gap between Africa's green industrial ambition and its productive base, through which mechanisms is that gap reproduced, and what kind of state action, under which political conditions, can break the reproduction?
 
@@ -123,6 +129,19 @@ Learning economy & Systems: the process that renews capabilities over time & Int
 
 The distinction matters because the three can move independently. A country can raise its stock of skills without raising its capabilities, as when graduates of renewable-energy programmes find no domestic firms in which to apply what they have learned and either migrate or move into unrelated sectors \citep{pi33, pi17}. A country can also hold capabilities in a few firms without possessing a learning economy that renews them, as when a flagship plant operates as an enclave with imported engineering, few local suppliers and no links to universities \citep{pi29}. Neither situation is resolved by adding more of the missing input, because in both the missing element is the relationship that turns inputs into accumulated and renewed capability.
 
+Cross-country data are consistent with the first of these situations, although they cannot demonstrate it. Gross tertiary enrolment has risen in all 27 African countries with comparable data since the early 2000s (Figure~\ref{fig:tertiary}), and in 34 of 45 countries people with advanced education are more likely to be unemployed than people with basic education (Figure~\ref{fig:unemp}). Graduate unemployment has several causes, including longer job search and higher wage expectations, but it is the pattern one would expect where skills expand faster than the firms that would use them.
+
+\ritachart{Skills: tertiary enrolment}{Tertiary enrolment rose in all 27 African countries with comparable data, from a median of 2.8\% to 10.4\%}{\ritahowto{Grey dot: first year with data between 2000 and 2005. Blue dot: latest year with data between 2018 and 2025. Both years are shown after each country; labels read first year $\rightarrow$ latest year.}}{figs/tertiary-enrolment}{Gross tertiary enrolment ratio: students in tertiary education as a share of the five-year age group after secondary school. Only the 27 countries with a value in both windows are shown; Nigeria, Ethiopia and South Africa lack one and are left out.}{World Bank, World Development Indicators, indicator SE.TER.ENRR, from the UNESCO Institute for Statistics \citep{wdi2026}; accessed December 2026.}{fig:tertiary}
+
+\ritachart{Skills without industrial demand}{In 34 of 45 African countries, people with advanced education are more likely to be unemployed than people with basic education}{\ritahowto{Grey dot: unemployment rate among people with basic education. Red dot: among people with advanced education. Labels read basic | advanced. Latest year between 2015 and 2024 in which both rates exist, shown after each country.}}{figs/unemployment-education}{Advanced education is short-cycle tertiary or higher (ISCED 5 to 8); basic education is primary or lower secondary. The opposite pattern holds in 11 countries, including South Africa, Botswana and Eswatini.}{World Bank, World Development Indicators, indicators SL.UEM.ADVN.ZS and SL.UEM.BASC.ZS, from the International Labour Organization \citep{wdi2026}; accessed December 2026.}{fig:unemp}
+
+\begin{ritanumbers}
+\item \textbf{Enrolment:} median gross tertiary enrolment rose from 2.8\% (first year with data, 2000 to 2005) to 10.4\% (latest, 2018 to 2025) in 27 countries. Morocco 10.1\% to 48.2\%; Ghana 5.4\% to 21.3\%; Kenya 2.8\% to 10.4\%.
+\item \textbf{Enrolment and manufacturing together:} 23 of the 27 countries also have manufacturing data for 2000 and for 2022 to 2025 (Figure~\ref{fig:mva}). In 19 of the 23, enrolment rose while manufacturing's share of GDP fell.
+\item \textbf{Graduate unemployment:} the advanced-education rate exceeds the basic-education rate in 34 of 45 countries and is at least twice as high in 20. Medians: 10.6\% (advanced) and 4.7\% (basic).
+\item \textbf{Focus countries:} Nigeria 9.2\% vs 1.7\% (2024); Ethiopia 10.6\% vs 4.5\% (2021); Kenya 7.7\% vs 3.8\% (2022); Morocco 25.9\% vs 13.1\% (2022); Ghana 5.7\% vs 3.3\% (2024). South Africa is the exception at 12.8\% vs 39.3\% (2024), the highest basic-education rate in the chart.
+\end{ritanumbers}
+
 The pivotal analytical move is therefore to distinguish a constraint from a learning-economy failure. A constraint is any shortfall that limits production at a point in time; it becomes a learning-economy failure only if its consequences feed back to reproduce the shortfall. Consider two countries that each train several hundred solar technicians in the same year. In the first, the government also tenders a pipeline of rooftop and mini-grid projects with phased requirements for local installation, maintenance and component assembly. Technicians are hired by domestic firms, the firms encounter recurring problems with inverter failures and dust, they adapt mounting systems and maintenance routines, and the solutions are written into the next round of tenders and training curricula. Initial skill shortages are real but temporary, because production absorbs the skills and generates the experience that the next cohort is trained on. In the second country, the same technicians graduate into a market in which projects are negotiated one by one with foreign contractors who bring their own crews and import complete systems. The technicians find little work, firms see no reason to invest in training or adaptation, training institutions receive no feedback about what production requires, and the next cohort is trained on the same curriculum for a market that still does not exist. The initial condition, skills without a productive home, is reproduced by its own consequences.
 
 The worked example clarifies what policy must target. In the first country, a skills programme is sufficient because the learning loop already exists; in the second, a skills programme alone is wasted because the loop does not. The difference lies not in the quantity of skills but in whether demand, firm learning, knowledge institutions and policy are connected in a way that feeds problems back into capability. This is the sense in which we argue that Africa's green industrialisation is a capability problem before it is a resource problem: resources and skills are necessary, but they are converted into industrial power only inside a learning economy.
@@ -145,6 +164,7 @@ The amplifier is the \emph{governing coalition}. Countries can adopt identical i
 
 \begin{figure}[htbp]
 \centering
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[node distance=6mm]
   \node[pbox, text width=4.6cm] (ls) at (0,2.9) {\textbf{Learning state}\\{\scriptsize policy as hypothesis, feedback loops, mission alignment}};
   \node[box, text width=3.3cm] (dem) at (-4.7,0.9) {\textbf{Demand anchors}\\{\scriptsize offtake, anchor buyers, procurement}};
@@ -162,7 +182,7 @@ The amplifier is the \emph{governing coalition}. Countries can adopt identical i
   \draw[darr, color=laterite!80] (-4.7,-2.27) -- (dem.south);
   \draw[darr, color=laterite!80] (0,-2.27) -- (kl.south);
   \draw[darr, color=laterite!80] (5.6,-2.27) -- (5.6,0.3);
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{The green learning-economy framework. Four components each perform one job in the learning loop, and the governing coalition acts on all of them as a cross-cutting amplifier rather than as another component. Solid arrows show primary relationships and dashed arrows show feedback and amplification. Source: authors, synthesising \citet{pi34,pi40,pi43} with \citet{lundvalljohnson1994} and \citet{khan2018}.}\label{fig:framework}
 \end{figure}
 
@@ -214,11 +234,98 @@ Adaptive institutions & Learning state & Ministries, regulators, development fin
 \section{What the evidence shows}\label{sec:evidence}
 %=====================================================================
 
-This section organises the evidence by domain. For each domain we state what the evidence does not show before stating what it does, because the policy debate tends to overread both pessimistic and optimistic findings. Most of the evidence comes from RITA's own research programme and is econometric and observational; Table~\ref{tab:evidence} summarises the studies, their data and their limits, and Figure~\ref{fig:coverage} shows their temporal coverage.
+This section organises the evidence by domain. For each domain we state what the evidence does not show before stating what it does, because the policy debate tends to overread both pessimistic and optimistic findings. Most of the evidence comes from RITA's own research programme and is econometric and observational; Table~\ref{tab:evidence} summarises the studies, their data and their limits, and Figure~\ref{fig:coverage} shows their temporal coverage. The tiles and country strips below set out, from public data, the structural picture against which the studies should be read.
+
+\begin{ritastats}{4}%
+\ritastat{26 of 38}{below their 2000 manufacturing share}{\raggedright African countries where manufacturing's share of GDP is lower now than in 2000.}{laterite}%
+\ritastat{9.4\%}{median medium/high-tech share}{\raggedright Of manufacturing value added in 34 African countries; 39.8\% in seven Asian economies.}{malachite}%
+\ritastat{34 of 45}{graduates more often jobless}{\raggedright Countries where unemployment is higher with advanced than with basic education.}{sun}%
+\ritastat{0.28\%}{median R\&D, \% of GDP}{\raggedright 34 African countries, latest year 2010 to 2024; only Egypt reaches 1\%.}{chartblue}%
+\end{ritastats}
+
+\begin{figure}[tbp]
+{\ttfamily\scriptsize\color{ritamute}FOCUS COUNTRIES AT A GLANCE}\par\vspace{0.6mm}
+{\sffamily\large\bfseries Six focus countries: small manufacturing sectors, little high-tech output and thin research spending\par}\vspace{1mm}
+{\sffamily\small\color{ritamute}Latest available value for each measure; the small grey number is the year of the value.\par}\vspace{2mm}
+{\sffamily\small\bfseries South Africa}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Manufacturing, \% of GDP}{12.3 {\scriptsize\mdseries\color{ritamute}2025}}
+\ritafact{Med./high-tech, \% of mfg}{12.9 {\scriptsize\mdseries\color{ritamute}2024}}
+\ritafact{High-tech, \% of mfg exports}{5.7 {\scriptsize\mdseries\color{ritamute}2024}}
+\ritafact{Firms offering training, \%}{8 {\scriptsize\mdseries\color{ritamute}2020}}
+\ritafact{R\&D, \% of GDP}{0.61 {\scriptsize\mdseries\color{ritamute}2022}}
+\ritafact{Unemployed, advanced educ., \%}{12.8 {\scriptsize\mdseries\color{ritamute}2024}}
+\end{ritafacts}
+\vspace{1mm}
+{\sffamily\small\bfseries Nigeria}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Manufacturing, \% of GDP}{8.3 {\scriptsize\mdseries\color{ritamute}2025}}
+\ritafact{Med./high-tech, \% of mfg}{33.4* {\scriptsize\mdseries\color{ritamute}2024}}
+\ritafact{High-tech, \% of mfg exports}{2.7 {\scriptsize\mdseries\color{ritamute}2024}}
+\ritafact{Firms offering training, \%}{36 {\scriptsize\mdseries\color{ritamute}2025}}
+\ritafact{R\&D, \% of GDP}{0.28 {\scriptsize\mdseries\color{ritamute}2019}}
+\ritafact{Unemployed, advanced educ., \%}{9.2 {\scriptsize\mdseries\color{ritamute}2024}}
+\end{ritafacts}
+\vspace{1mm}
+{\sffamily\small\bfseries Kenya}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Manufacturing, \% of GDP}{7.1 {\scriptsize\mdseries\color{ritamute}2025}}
+\ritafact{Med./high-tech, \% of mfg}{16.4 {\scriptsize\mdseries\color{ritamute}2024}}
+\ritafact{High-tech, \% of mfg exports}{3.2 {\scriptsize\mdseries\color{ritamute}2024}}
+\ritafact{Firms offering training, \%}{36 {\scriptsize\mdseries\color{ritamute}2025}}
+\ritafact{R\&D, \% of GDP}{0.81 {\scriptsize\mdseries\color{ritamute}2024}}
+\ritafact{Unemployed, advanced educ., \%}{7.7 {\scriptsize\mdseries\color{ritamute}2022}}
+\end{ritafacts}
+\vspace{1mm}
+{\sffamily\small\bfseries Ethiopia}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Manufacturing, \% of GDP}{4.2 {\scriptsize\mdseries\color{ritamute}2025}}
+\ritafact{Med./high-tech, \% of mfg}{16.1* {\scriptsize\mdseries\color{ritamute}2024}}
+\ritafact{High-tech, \% of mfg exports}{3.8 {\scriptsize\mdseries\color{ritamute}2023}}
+\ritafact{Firms offering training, \%}{9 {\scriptsize\mdseries\color{ritamute}2025}}
+\ritafact{R\&D, \% of GDP}{0.27 {\scriptsize\mdseries\color{ritamute}2017}}
+\ritafact{Unemployed, advanced educ., \%}{10.6 {\scriptsize\mdseries\color{ritamute}2021}}
+\end{ritafacts}
+\vspace{1mm}
+{\sffamily\small\bfseries Ghana}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Manufacturing, \% of GDP}{10.1 {\scriptsize\mdseries\color{ritamute}2025}}
+\ritafact{Med./high-tech, \% of mfg}{10.8* {\scriptsize\mdseries\color{ritamute}2024}}
+\ritafact{High-tech, \% of mfg exports}{1.6 {\scriptsize\mdseries\color{ritamute}2023}}
+\ritafact{Firms offering training, \%}{50 {\scriptsize\mdseries\color{ritamute}2023}}
+\ritafact{R\&D, \% of GDP}{0.38 {\scriptsize\mdseries\color{ritamute}2010}}
+\ritafact{Unemployed, advanced educ., \%}{5.7 {\scriptsize\mdseries\color{ritamute}2024}}
+\end{ritafacts}
+\vspace{1mm}
+{\sffamily\small\bfseries Morocco}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Manufacturing, \% of GDP}{14.9 {\scriptsize\mdseries\color{ritamute}2025}}
+\ritafact{Med./high-tech, \% of mfg}{36.5 {\scriptsize\mdseries\color{ritamute}2024}}
+\ritafact{High-tech, \% of mfg exports}{5.4 {\scriptsize\mdseries\color{ritamute}2023}}
+\ritafact{Firms offering training, \%}{9 {\scriptsize\mdseries\color{ritamute}2023}}
+\ritafact{R\&D, \% of GDP}{0.66 {\scriptsize\mdseries\color{ritamute}2010}}
+\ritafact{Unemployed, advanced educ., \%}{25.9 {\scriptsize\mdseries\color{ritamute}2022}}
+\end{ritafacts}
+{\sffamily\scriptsize\raggedright * Value unchanged in the source since 2015, so probably carried forward. Training: share of firms offering formal training (Enterprise Surveys). Unemployed, advanced educ.: unemployment rate among people with tertiary education.\par}\vspace{0.8mm}
+{\sffamily\scriptsize\color{ritamute}\raggedright Source: World Bank, World Development Indicators \citep{wdi2026}, including UNIDO \citep{unidocip2026}, Enterprise Surveys \citep{wbes2026}, UNESCO and ILO series; accessed December 2026. Data in the data package.\par}
+\vspace{1mm}{\color{ritaline}\rule{\linewidth}{0.4pt}}
+\end{figure}
+
 
 \subsection{Capability upgrading and decarbonisation}
 
 The evidence does not suggest that green and industrial goals are inherently in conflict for developing economies. It does show that the composition of manufacturing matters for emissions. Across 68 developing and emerging economies between 1990 and 2016, medium- and high-technology manufacturing industries are associated with lower CO\textsubscript{2} emissions than low-technology industries, with differences that vary by income level \citep{avenyotregenna2022}. Upgrading the technology intensity of manufacturing is therefore one plausible route to environmentally sustainable industrialisation rather than an obstacle to it. The finding is associational and estimated at country level, so it does not tell us how upgrading inside a given firm changes its energy use; it does establish that capability upgrading and decarbonisation can move in the same direction.
+
+Public data show how far most African economies are from the technology-intensive end of manufacturing to which this finding points (Figure~\ref{fig:mht}).
+
+\ritachart{Capability content of manufacturing}{Medium- and high-tech industries make up a median 9.4\% of manufacturing value added in 34 African countries, against 39.8\% in seven Asian economies}{\ritahowto{Each bar is the share of medium- and high-technology industries (such as chemicals, machinery, electrical equipment and vehicles) in manufacturing value added, latest year. Focus countries and Asian comparators in full colour; other African countries in pale tints of their region.}}{figs/mht-share}{Latest year 2024, except Libya (2021). * Value unchanged in the source since 2015, so probably carried forward rather than newly measured: 15 African countries, including Nigeria, Ethiopia and Ghana, and China. South Africa's series falls from 24.4\% in 2019 to 11.3\% in 2020, which suggests a break in the source series.}{UNIDO Competitive Industrial Performance data via the World Bank's World Development Indicators, indicator NV.MNF.TECH.ZS.UN \citep{unidocip2026, wdi2026}; accessed December 2026.}{fig:mht}
+
+\begin{ritanumbers}
+\item \textbf{Medians:} 9.4\% across 34 African countries; 39.8\% across seven Asian economies (India 45.4\%, Malaysia 44.8\%, China 41.5\%, Vietnam 39.8\%, Thailand 33.7\%, Indonesia 32.2\%, Bangladesh 8.1\%).
+\item \textbf{African countries above 30\%:} Morocco 36.5\%, Tunisia 34.5\% and Nigeria 33.4\% (the last unchanged since 2015).
+\item \textbf{Other focus countries:} Kenya 16.4\%, Ethiopia 16.1\%*, South Africa 12.9\%, Ghana 10.8\%* (2024).
+\item \textbf{Why we do not plot emissions against these shares:} for the 32 African countries with both values in 2022, the rank correlation between the medium- and high-tech share and CO\textsubscript{2} per unit of GDP \citep{owidco22026} is 0.26, that is, weak and not negative. Raw cross-country comparisons mix differences in energy mix, income and resource rents, so the relationship is better judged from studies that model it, such as \citet{avenyotregenna2022}.
+\end{ritanumbers}
 
 The direction is not automatic. For Chinese greenfield investment in manufacturing across 34 African countries between 2003 and 2014, inflows increased industrial carbon emissions, most strongly when they targeted labour- and resource-intensive sectors, and host-country environmental regulation did not significantly moderate the effect \citep{owusu2025}. Read together, the two studies imply that what matters for green industrialisation is not the volume of industrial activity but its capability content: investment that deepens technology-intensive production is associated with lower emissions intensity, whereas investment that expands low-technology activity without upgrading may raise it. Capability, in other words, is part of the climate question and not only of the growth question.
 
@@ -228,9 +335,27 @@ The evidence does not show that capability is a purely national stock that each 
 
 Related evidence on trade and structural change points the same way. In a panel of 52 African countries between 2000 and 2022, imported capital and intermediate inputs from the Global South have a positive effect on structural change, partly because they fit the technological realities of African economies, whereas inputs from the Global North deliver benefits only where domestic absorptive capacity is high \citep{ndubuisi2026twe}. This is consistent with the classic argument that the ability to exploit external knowledge depends on prior related knowledge \citep{cohenlevinthal1990}. It also implies that technology transfer is not a substitute for capability: imported technology contributes to transformation in proportion to the learning capacity that receives it. At the continental level, structural change has contributed to growth but productivity growth remains modest, and since the 1990s services, particularly wholesale and retail trade, have driven productivity gains more than manufacturing \citep{gollin2026}. Africa's learning economy has thus been built mostly outside manufacturing, which reinforces the case for treating the construction of manufacturing learning as a deliberate policy task.
 
+The national data point the same way. Manufacturing's share of GDP is lower than in 2000 in 26 of the 38 African countries with data for both years (Figure~\ref{fig:mva}), and in 37 of 44 countries manufactures make up a larger share of merchandise imports than of merchandise exports (Figure~\ref{fig:trade}). Manufactured goods, including the machinery and equipment on which the green transition depends, therefore reach most African economies as imports, and the evidence above suggests that what they contribute depends on the learning capacity that receives them.
+
+\ritachart{Deindustrialisation}{Manufacturing's share of GDP is lower than in 2000 in 26 of 38 African countries}{\ritahowto{Grey dot: 2000. Green dot: latest year (2025 unless shown after the country). Labels read 2000 $\rightarrow$ latest, in \% of GDP. Focus countries in bold.}}{figs/mva-2000-latest}{The median moved from 10.1\% to 9.1\%. South Africa fell from 19.0\% to 12.3\%, Morocco from 18.1\% to 14.9\%, Nigeria from 13.9\% to 8.3\% and Kenya from 10.3\% to 7.1\%; Ghana rose from 9.0\% to 10.1\%. Algeria's 2000 value (45.0\%) is as published. Countries without a value for 2000 or for 2022 to 2025 are left out.}{World Bank, World Development Indicators, indicator NV.IND.MANF.ZS \citep{wdi2026}; accessed December 2026.}{fig:mva}
+
+\ritachart{Trade structure}{Manufactures are a median 55.6\% of African countries' merchandise imports but only 10.9\% of their exports}{\ritahowto{Blue dot: manufactures as a share of merchandise imports. Red dot: as a share of merchandise exports. Labels read imports / exports. Latest year between 2022 and 2025 in which both exist; years before 2023 shown after the country.}}{figs/manufactures-trade}{Manufactures are SITC sections 5 to 8 excluding division 68 (non-ferrous metals). The export share is higher than the import share in seven countries: Morocco, Tunisia, Botswana, Lesotho, Eswatini, Djibouti and the Central African Republic. Botswana's figure includes diamonds, which fall within SITC section 6.}{World Bank, World Development Indicators, indicators TM.VAL.MANF.ZS.UN and TX.VAL.MANF.ZS.UN, from UN Comtrade \citep{wdi2026}; accessed December 2026.}{fig:trade}
+
+\begin{ritanumbers}
+\item \textbf{Manufacturing share:} lower than in 2000 in 26 of 38 countries; median 10.1\% (2000) and 9.1\% (latest). Sub-Saharan Africa aggregate 17.5\% (1995) and 9.9\% (2024); Vietnam 18.8\% (2005) and 24.3\%; Bangladesh 15.9\% (1995) and 21.9\% (2024).
+\item \textbf{Imports against exports:} manufactures are a larger share of imports than of exports in 37 of 44 countries; medians 55.6\% and 10.9\%.
+\item \textbf{Focus countries (imports / exports):} Ethiopia 69.2\% / 9.2\% (2023); Ghana 58.0\% / 5.8\%; Nigeria 52.5\% / 6.1\%; Kenya 58.3\% / 29.7\%; South Africa 62.1\% / 38.3\%; Morocco 68.8\% / 82.7\% (all 2025 unless shown).
+\end{ritanumbers}
+
 \subsection{Firm learning through markets and value chains}
 
 The evidence does not show that market exposure alone produces learning. It does show that market exposure and firms' own technological effort are complements. Firm-level data from 29 African countries indicate that both technological and production capabilities significantly drive direct export performance \citep{avenyo2021capab}. In the other direction, across 28 African economies innovation raises both the likelihood and the intensity of exporting, and exporting raises the likelihood of innovating, with effects driven mainly by direct exports and strengthened by foreign ownership and international quality certification \citep{avenyotregenna2025}. Participation in GVCs is associated with a higher probability of product, process and radical innovation among African firms, with gains that spill over to non-GVC firms in the same industry and region \citep{ndubuisi2025gvc}.
+
+Enterprise Survey data show how unevenly firms invest in their own learning. The share of firms offering formal training to their workers ranges from 65 per cent in South Sudan to 8 per cent in Egypt and South Africa (Figure~\ref{fig:training}), and high-technology goods remain below 5 per cent of manufactured exports in 35 of 46 African countries (Figure~\ref{fig:htx}).
+
+\ritachart{Firm-level learning}{The share of firms offering formal training ranges from 65\% in South Sudan to 8\% in Egypt and South Africa; the African median is 26\%}{\ritahowto{Each bar is the share of firms in the World Bank Enterprise Survey that run formal training programmes for permanent, full-time employees; latest survey year in brackets. Focus countries and Asian comparators in full colour.}}{figs/firm-training}{Enterprise Surveys cover formal private firms with five or more employees. Only surveys from 2016 onward are kept, so Algeria (2007), Eritrea (2009) and Sudan (2014) are left out; 50 African countries and seven Asian comparators remain, surveyed 2020 to 2025. Survey years differ, so small gaps should not be over-read.}{World Bank, World Development Indicators, indicator IC.FRM.TRNG.ZS, from the World Bank Enterprise Surveys \citep{wdi2026, wbes2026}; accessed December 2026.}{fig:training}
+
+\ritachart{Export sophistication}{High-technology goods are under 5\% of manufactured exports in 35 of 46 African countries}{The African median is 2.8\%, against 58.6\% in Malaysia and 44.3\% in Vietnam. Latest year between 2018 and 2024; years before 2023 shown after the country.}{figs/hightech-exports}{High-technology exports are products with high R\&D intensity, such as aerospace, computers, pharmaceuticals, scientific instruments and electrical machinery. The high shares for Benin (30.5\%) and S\~ao Tom\'e and Pr\'incipe (29.3\%) apply to small manufactured export bases: manufactures are 7.4\% and 1.5\% of their merchandise exports (Figure~\ref{fig:trade}).}{World Bank, World Development Indicators, indicator TX.VAL.TECH.MF.ZS, from UN Comtrade \citep{wdi2026}; accessed December 2026.}{fig:htx}
 
 The South African panel evidence adds the critical qualification. Between 2009 and 2017, GVC-related trade carried a higher productivity premium than traditional trade, but only firms that also engaged in research and development after entering export markets appear to have learned from exporting \citep{mazzi2024}. This is the firm-level analogue of the distinction drawn in Section~\ref{sec:distinction}: exposure provides the opportunity to learn, while technological effort determines whether the opportunity is taken. The policy corollary is that integration into green value chains, for example through component supply to solar or battery assemblers, is a learning strategy only when it is coupled with support for firms' own technological effort, consistent with the argument that learning opportunities in GVCs depend on the innovation systems in which suppliers sit \citep{pietrobellirabellotti2011, lema2018ejdr}.
 
@@ -245,6 +370,16 @@ The interaction between formal and informal firms runs both ways. In five sub-Sa
 The evidence does not show that individual African countries can enter complex green value chains alone. Opportunities for solar photovoltaic manufacturing within African countries are scattered, entry is hard given market concentration, high entry barriers and Chinese dominance in nearly every segment, and without a coordinated regional approach individual countries are unlikely to integrate into the global market \citep{ndubuisiavenyo2024}. Most of Africa's transition minerals are exported raw, exports depend heavily on Asian buyers, and no single country holds every input that a regional value chain would need \citep{ndubuisi2025wb}. Work on commodity linkages has long argued that resource sectors can pull industrial development through backward and forward linkages, but only where capabilities and policy allow the linkages to deepen \citep{morris2012}.
 
 What the evidence does show is that learning in green value chains is possible but fragile. Studies of renewable electrification in Kenya examine how wind and solar investments generate linkages and interactive learning for local firms \citep{lema2018enpol}, and a comparator from outside Africa is instructive: in Indonesia, domestic solar module manufacturers followed a path of coexistence with imports in two phases before their catch-up was aborted in a third, as industrial and energy policies interacted \citep{hansen2025}. Green windows of opportunity are therefore real but conditional on demand and policy direction \citep{lema2020green}, and they close as hierarchies harden \citep{pi44}. The regional dimension is not optional in this setting: the scale required to give firms a reason to learn exceeds most national markets, a point that recent background work on the bottlenecks and sectoral opportunities for industrialisation in sub-Saharan Africa also takes up \citep{avenyo2025unido}.
+
+The market that such learning could serve is growing quickly from a low base. Solar and wind generation in Africa rose about five-fold between 2015 and 2024, to 64 TWh, yet still supplied 6.7 per cent of the continent's electricity, and three countries produced about four-fifths of it (Figure~\ref{fig:solarwind}; \citealp{owidenergy2026}). Demand of this size and concentration becomes an anchor for learning only when it is organised across borders.
+
+\ritachart{Green demand}{Africa's solar and wind generation rose five-fold between 2015 and 2024, to 64 TWh, yet still supplies 6.7\% of its electricity}{Annual electricity generation from solar and wind in Africa, TWh, 2010 to 2024. South Africa (29.4 TWh), Egypt (12.2 TWh) and Morocco (9.5 TWh) produced 80\% of the 2024 total.}{figs/solar-wind-africa}{Africa is the Our World in Data continental aggregate. The data measure generation, not where the equipment was made.}{Our World in Data energy dataset, based on Ember and the Energy Institute Statistical Review of World Energy \citep{owidenergy2026}; accessed December 2026.}{fig:solarwind}
+
+\begin{ritanumbers}
+\item \textbf{2015:} 12.2 TWh (solar 3.25 + wind 8.98), 1.5\% of Africa's electricity generation.
+\item \textbf{2024:} 64.0 TWh (solar 35.65 + wind 28.31), 6.7\% of 961.8 TWh generated. Growth: 64.0 / 12.2 = 5.2 times.
+\item \textbf{Concentration in 2024:} South Africa 29.4 + Egypt 12.2 + Morocco 9.5 = 51.1 TWh, or about 80\% of the 64.0 TWh summed over countries. Kenya is next with 2.8 TWh.
+\end{ritanumbers}
 
 \begin{table}[htbp]
 \centering
@@ -278,34 +413,7 @@ What the evidence does show is that learning in green value chains is possible b
 \end{threeparttable}
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.6\linewidth, height=6.2cm,
-  xmin=1988, xmax=2024,
-  ymin=0.4, ymax=6.6,
-  ytick={1,2,3,4,5,6},
-  yticklabels={{Avenyo (2018): 513 informal firms, Ghana},{Avenyo \& Kraemer-Mbula (2021): 513 informal firms},{Mazzi et al. (2024): South African firms},{Owusu et al. (2025): 34 African countries},{Ndubuisi et al. (2026): 52 African countries},{Avenyo \& Tregenna (2022): 68 economies}},
-  yticklabel style={font=\sffamily\scriptsize, align=right},
-  xticklabel style={font=\sffamily\scriptsize, /pgf/number format/1000 sep={}},
-  xtick={1990,1995,2000,2005,2010,2015,2020},
-  axis line style={ritamute, line width=0.4pt},
-  axis x line*=bottom, axis y line*=left,
-  tick style={ritamute},
-  xmajorgrids, grid style={ritaline, line width=0.3pt},
-  clip=false
-]
-\addplot[chartblue, line width=4pt] coordinates {(1990,6) (2016,6)};
-\addplot[chartblue, line width=4pt] coordinates {(2000,5) (2022,5)};
-\addplot[chartblue, line width=4pt] coordinates {(2003,4) (2014,4)};
-\addplot[chartblue, line width=4pt] coordinates {(2009,3) (2017,3)};
-\addplot[chartgrey, line width=4pt] coordinates {(2013,2) (2015,2)};
-\addplot[chartgrey, only marks, mark=square*, mark size=2.6pt] coordinates {(2016,1)};
-\end{axis}
-\end{tikzpicture}
-\caption{Temporal coverage of the RITA studies used in this paper. Blue bars show country or firm panels; grey marks show the Ghanaian informal-enterprise survey (fielded in 2016, with a 2013--2015 reference period for innovation and employment). Sources: \citet{avenyotregenna2022}, \citet{ndubuisi2026twe}, \citet{owusu2025}, \citet{mazzi2024}, \citet{avenyokraemer2021} and \citet{avenyo2018}.}\label{fig:coverage}
-\end{figure}
+\ritachart{Evidence base}{Temporal coverage of the RITA studies used in this paper}{Blue bars show country or firm panels; grey marks show the Ghanaian informal-enterprise survey (fielded in 2016, with a 2013--2015 reference period for innovation and employment).}{figs/study-coverage}{Years as reported in each study.}{\citet{avenyotregenna2022}, \citet{ndubuisi2026twe}, \citet{owusu2025}, \citet{mazzi2024}, \citet{avenyokraemer2021} and \citet{avenyo2018}.}{fig:coverage}
 
 \subsection{Reading the evidence together}
 
@@ -373,7 +481,9 @@ Timing adds urgency to the argument. Windows of opportunity open when technologi
 \section{Discussion}\label{sec:discussion}
 %=====================================================================
 
-The findings speak to four literatures. For the capability literature, they reinforce the proposition that capability is a property of organised systems rather than of individuals \citep{bellpavitt1993, lall1992}, and they add an African specification: capability is regional, because it travels through intra-African trade \citep{mensahndubuisi2024}, and it is partly informal, because apprenticeship and formal--informal interaction generate product innovation outside the formal economy \citep{avenyo2023}. The DUI mode of learning described by \citet{jensen2007} is thus not a secondary channel in Africa but arguably the dominant one, which implies that green capability strategies built only around STI-mode instruments such as research grants and university programmes address the smaller part of the learning system.
+The findings speak to four literatures. For the capability literature, they reinforce the proposition that capability is a property of organised systems rather than of individuals \citep{bellpavitt1993, lall1992}, and they add an African specification: capability is regional, because it travels through intra-African trade \citep{mensahndubuisi2024}, and it is partly informal, because apprenticeship and formal--informal interaction generate product innovation outside the formal economy \citep{avenyo2023}. The DUI mode of learning described by \citet{jensen2007} is thus not a secondary channel in Africa but arguably the dominant one, which implies that green capability strategies built only around STI-mode instruments such as research grants and university programmes address the smaller part of the learning system. The STI base is also thin: only Egypt among 34 African countries with data since 2010 spends at least 1 per cent of GDP on research and development, and 24 spend less than 0.5 per cent (Figure~\ref{fig:rd}).
+
+\ritachart{Research effort}{Only Egypt among 34 African countries spends at least 1\% of GDP on R\&D; the median is 0.28\%}{\ritahowto{Gross domestic expenditure on research and development as a share of GDP, latest year between 2010 and 2024 in brackets. Focus countries and Asian comparators in full colour.}}{figs/rd-expenditure}{24 of the 34 African countries spend less than 0.5\%. China spends 2.58\% (2023) and Malaysia 1.01\% (2022). Researchers per million people range, among the focus countries, from 22 in Nigeria (2019) to 1,083 in Morocco (2016). Years differ widely, and Ghana's and Morocco's values date from 2010.}{World Bank, World Development Indicators, indicators GB.XPD.RSDV.GD.ZS and SP.POP.SCIE.RD.P6, from the UNESCO Institute for Statistics \citep{wdi2026}; accessed December 2026.}{fig:rd}
 
 For green industrial policy, the findings support the argument that green and industrial objectives can be complements \citep{rodrik2014, altenburgrodrik2017}, with an important qualification. The complementarity holds for the capability content of industrial activity, not its volume: technology-intensive manufacturing is associated with lower emissions \citep{avenyotregenna2022}, whereas investment concentrated in labour- and resource-intensive sectors has been associated with higher emissions \citep{owusu2025}. The latecomer question posed by \citet{pegelsaltenburg2020}, whether to green now or clean up later, therefore has a capability answer: greening now pays where it is coupled with upgrading, because upgrading is itself a route to lower emissions intensity.
 
@@ -388,6 +498,16 @@ For the windows-of-opportunity literature, the findings suggest that green windo
 This paper asked what sustains the gap between Africa's green industrial ambition and its productive base, through which mechanisms the gap is reproduced, and what kind of state action can break it. Our answer is that the gap is sustained less by a shortage of resources, finance or trained individuals than by the absence of learning economies in which these inputs are absorbed, combined and renewed. Skills, capabilities and learning economies are distinct, and a shortfall becomes a learning-economy failure when its consequences feed back to reproduce it. The clearest such feedback is the loop among skills without industrial demand, weak firm capabilities and fragmented knowledge systems.
 
 The framework identifies four components that together constitute a green learning economy: demand anchors that give firms a reason to learn, firm-level learning that converts experience into capability, knowledge linkages that diffuse what is learned, and a learning state that governs the others under uncertainty. The governing coalition acts on all four as an amplifier. RITA's evidence is consistent with the framework: capability upgrading is associated with lower emissions, capability is regional, firms learn from markets when they also invest in technological effort, and informal enterprises already learn through apprenticeship and interaction. The headline implication is that learning resides not in any single input but in the relationships among them, and that policy aimed at inputs one at a time is likely to reproduce the gap it seeks to close.
+
+\Needspace{9\baselineskip}
+The public data assembled for this paper describe the same gap from the outside.
+
+\begin{ritastats}{4}%
+\ritastat{55.6\%}{manufactures in imports}{\raggedright Median share of merchandise imports in 44 African countries, against 10.9\% of exports.}{laterite}%
+\ritastat{26\%}{firms offering formal training}{\raggedright Median across 50 African countries, Enterprise Surveys 2020 to 2025.}{malachite}%
+\ritastat{35 of 46}{high-tech exports below 5\%}{\raggedright African countries where high-technology goods are under 5\% of manufactured exports.}{sun}%
+\ritastat{64 TWh}{solar and wind, Africa, 2024}{\raggedright Five times the 2015 level, but 6.7\% of the continent's electricity.}{chartblue}%
+\end{ritastats}
 
 %=====================================================================
 \section{Implications for policy}\label{sec:policy}
