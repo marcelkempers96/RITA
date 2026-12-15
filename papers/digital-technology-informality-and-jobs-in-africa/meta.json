@@ -1,0 +1,51 @@
+{
+  "title": "Connected but informal: Digital technology, firm capabilities and jobs in Africa",
+  "number": "06",
+  "kind": "study",
+  "programme": "INN",
+  "authors": [
+    "elvis-korku-avenyo",
+    "gideon-ndubuisi"
+  ],
+  "date": "2026-12",
+  "basedOn": [
+    "determinants-of-digital-technologies-adoption-in-south-african",
+    "digital-capabilities-in-south-african-manufacturing-firms-what-matters",
+    "disruptive-technologies-and-manufacturing-performance-in-south-africa",
+    "icts-and-employment-in-ghana-the-role-of-enterprise-formality",
+    "digital-infrastructure-and-employment-in-services-evidence-from-sub",
+    "icts-quality-and-technical-efficiency",
+    "digital-platforms-and-development-a-survey-of-the-literature",
+    "informal-innovations-in-urban-ghana-data-set-and-descriptive-analysis",
+    "learning-to-innovate-in-urban-informal-enterprises-of-ghana",
+    "innovation-and-performance-of-informal-enterprises-a-gender-perspective",
+    "on-gender-and-spatial-gaps-in-africas-informal-sector-evidence-from",
+    "covid-19-lockdowns-and-africas-informal-sector-lessons-from-ghana",
+    "product-innovations-and-informal-market-competition-in-sub-saharan",
+    "the-employment-impact-of-product-innovations-in-sub-saharan-africa",
+    "effects-of-covid-19-on-the-labour-market-in-sub-saharan-africa",
+    "coping-during-covid-19-family-businesses-and-social-assistance-in",
+    "estimating-the-effects-of-robotization-on-exports",
+    "technology-capability-and-industrialization-in-africa"
+  ],
+  "abstract": "Connectivity has spread across Africa at remarkable speed, yet most workers remain in small, informal and vulnerable jobs. This study asks under what firm and country conditions digital technology adoption translates into more and better jobs, and why those conditions so rarely hold for informal enterprises. It brings together RITA's research on digital adoption and capabilities among 516 South African manufacturers, on ICTs and employment growth among 483 formal and informal Ghanaian enterprises, on innovation and learning in 513 informal enterprises in urban Ghana, and on digital infrastructure and services employment in 45 sub-Saharan African countries, and reads it alongside new descriptive data for up to 54 African countries. We distinguish connectivity, meaning access to networks, devices and accounts, from digital capability, the firm's ability to use digital tools productively across its business functions, and develop a framework in which absorptive complements convert connectivity into depth of use, and depth of use affects jobs through scale, task substitution, entry and job quality. Since 2010 the share of sub-Saharan Africans online has risen from 6 to 36 per cent while vulnerable employment has fallen only from 73 to 71 per cent. Adoption is driven by innovation, skills, foreign ownership, export exposure and capital; internet access is associated with employment growth, more so in more formal enterprises, while basic mobile phone use is associated with fewer workers; and country returns rise with institutional quality and internet quality. The evidence is largely associational, and we grade each claim accordingly. We conclude that formality matters because it bundles the complements of digital use, and that digital policy for jobs must finance and build those complements rather than count connections.",
+  "keyFindings": [
+    "Connectivity is not capability. Since 2010 the share of sub-Saharan Africans online has risen from 6 to 36 per cent, but vulnerable employment has fallen only from 73 to 71 per cent, and formal firms use email about twice as often as they run a website.",
+    "Digital adoption is driven by firm capabilities: among 516 South African manufacturers, innovation, foreign ownership, export exposure and skilled workers raise adoption, while a lack of capital holds it back, with different drivers for different business functions.",
+    "The same technology can add or remove jobs. In Ghanaian manufacturing, internet access is associated with employment growth, more so in more formal enterprises, while basic mobile phone use is associated with fewer workers.",
+    "Informal enterprises grow when they learn and innovate: apprenticeship and competitive links with formal firms raise their innovativeness, and product innovation creates jobs, but finance and gender shape who benefits.",
+    "Digital policy for jobs should measure depth of use rather than connections, finance the complements of adoption, build digital skills through apprenticeship and link informal enterprises to formal markets, while fixing the country conditions that multiply returns."
+  ],
+  "keywords": [
+    "digital technology",
+    "ICT",
+    "informality",
+    "employment",
+    "firm capabilities",
+    "technology adoption",
+    "mobile money",
+    "Africa",
+    "Ghana",
+    "South Africa"
+  ]
+}

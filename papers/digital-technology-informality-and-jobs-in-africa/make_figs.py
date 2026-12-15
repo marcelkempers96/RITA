@@ -238,13 +238,13 @@ gg = fe[['iso3', 'country', 'value', 'year']].rename(columns={'value': 'female'}
     ma[['iso3', 'value', 'year']].rename(columns={'value': 'male', 'year': 'male_year'}), on='iso3')
 gg = gg[(gg.year == gg.male_year) & (gg.year >= 2018)].copy(); gg['gap'] = gg.male - gg.female
 gg['country'] = gg.country + ' (' + gg.year.astype(str) + ')'
-rc.dumbbell(gg, 'female', 'male', 'figs/f08-gender-gap', a_name='Women', b_name='Men', a_col='#C2502A', b_col='#2F6B57', unit='%',
-            highlight=FOCUS, xlabel='Individuals using the internet (% of female / male population)')
+# not charted in the final study (length); data kept for the text statement in Section 4
+gg.to_csv('figs/t-gender-gap.csv', index=False)
 note('Gender: countries', len(gg)); note('Gender: years', yrange(gg)); note('Gender: men higher in', int((gg.gap > 0).sum()))
 note('Gender: median gap', round(gg.gap.median(), 1)); note('Gender: largest gaps', gg.nlargest(4, 'gap')[['country', 'female', 'male', 'gap']].round(1).values.tolist())
 note('Gender: smallest/negative', gg.nsmallest(3, 'gap')[['country', 'female', 'male', 'gap']].round(1).values.tolist())
 for c in sorted(FOCUS): note(f'Gender {c}', gg[gg.iso3 == c][['country', 'female', 'male']].round(1).values.tolist())
-register('Figure 9', 'f08-gender-gap', 'IT.NET.USER.FE.ZS; IT.NET.USER.MA.ZS', '% of female / male population', yrange(gg),
+register('Text gender gap', 't-gender-gap', 'IT.NET.USER.FE.ZS; IT.NET.USER.MA.ZS', '% of female / male population', yrange(gg),
          f'{len(gg)} African countries with both series for the same year since 2018', WDI,
          'https://data.worldbank.org/indicator/IT.NET.USER.FE.ZS', gg)
 
@@ -294,8 +294,8 @@ for c in sorted(FOCUS): note(f'Vulnerable {c}', vul_l[vul_l.iso3 == c][['year', 
 
 # figure numbers as they appear in main.tex (Figure 1 is the TikZ framework)
 FIGNO = {'f01-internet-users': 2, 'f02-internet-change': 3, 'f06-mobile-vs-internet': 4, 'f07-account-ownership': 5,
-         'f08-gender-gap': 6, 'f03-ssa-trend': 7, 'f04-internet-vulnerable': 8, 'f05-informal-employment': 9,
-         'f09-firms-email-website': 10, 'f10-informal-competition': 11}
+         'f03-ssa-trend': 6, 'f04-internet-vulnerable': 7, 'f05-informal-employment': 8,
+         'f09-firms-email-website': 9, 'f10-informal-competition': 10}
 for s in SOURCES:
     if s['file'] in FIGNO: s['figure'] = f"Figure {FIGNO[s['file']]}"
 SHEETS = {s['figure']: SHEETS_BY_FILE[s['file']] for s in SOURCES}

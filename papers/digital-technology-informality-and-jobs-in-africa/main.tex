@@ -54,7 +54,7 @@ The argument of this study draws on three literatures that have developed largel
 
 ICTs are the archetypal general-purpose technology: pervasive, improving over time and capable of spawning complementary innovations in the sectors that use them \citep{bresnahan1995gpt}. The defining feature of such technologies is that their returns depend on what users build around them. Firm-level work in advanced economies showed that the productivity gains from computers depended on organisational investments in work practices, decision rights and skills, and that many of the benefits were intangible and hard to measure \citep{brynjolfsson2000beyond}. By lowering the costs of search, replication, transport, tracking and verification \citep{goldfarb2019digital}, their first effects in poor economies often appear in markets rather than in factories.
 
-The diffusion literature adds a crucial distinction between the extensive and the intensive margin of adoption. Using data on technologies over two centuries, \citet{comin2018technology} show that the lags with which new technologies reach poor countries have converged towards those of rich countries, while the intensity with which they are used once they arrive has diverged, and that this pattern accounts for about 80 per cent of the income divergence between rich and poor countries since 1820. The implication for Africa is direct. Counting connections measures the extensive margin; development depends on the intensive margin, which is governed by the capabilities of the firms and workers who use the technology. At the firm level, \citet{cirera2022bridging} document that access to technology is not enough: firms in developing countries lag most in how intensively they use technologies for core business functions.
+The diffusion literature adds a distinction between the extensive and the intensive margin of adoption. Using data on technologies over two centuries, \citet{comin2018technology} show that the lags with which new technologies reach poor countries have converged towards those of rich countries, while the intensity with which they are used once they arrive has diverged, and that this pattern accounts for about 80 per cent of the income divergence between rich and poor countries since 1820. The implication for Africa is direct. Counting connections measures the extensive margin; development depends on the intensive margin, which is governed by the capabilities of the firms and workers who use the technology. At the firm level, \citet{cirera2022bridging} document that access to technology is not enough: firms in developing countries lag most in how intensively they use technologies for core business functions.
 
 This literature connects to an older tradition on technological capability. \citet{lall1992capabilities} argued that capabilities are accumulated through deliberate effort and are firm-specific, so that two firms with the same equipment may achieve very different results. \citet{cohen1990absorptive} showed that a firm's ability to recognise, assimilate and apply external knowledge depends on its prior related knowledge. Digital tools are external knowledge embodied in devices and software; their returns therefore depend on absorptive capacity, which is unevenly distributed across firms.
 
@@ -75,7 +75,7 @@ The third literature concerns the firms in which most African workers are employ
 The analytical problem that follows from these literatures is specific. The diffusion literature rarely examines informal firms; the connectivity literature estimates average effects of access for places, which cannot reveal which firms convert access into jobs; and the informality literature has only recently asked how digital tools interact with informal constraints \citep{atiyas2021senegal,girollet2024divides,girollet2025coverage}. What is missing is a framework that separates access from capability, traces how capability turns into employment through distinct channels, and explains why formality conditions the result. The next section develops such a framework.
 
 %======================================================================
-\section{Connectivity and digital capability: concept and framework}\label{sec:concept}
+\section{Connectivity and capability: concept and framework}\label{sec:concept}
 
 \subsection{Two things that are often counted as one}
 
@@ -119,30 +119,27 @@ Figure~\ref{fig:framework} sets out the framework. It has four components linked
 \centering
 \begin{tikzpicture}[
   font=\sffamily\footnotesize,
-  box/.style={draw=ritaink, line width=0.5pt, fill=white, align=center, inner sep=3pt, text width=27mm, minimum height=15mm, execute at begin node={\hyphenpenalty=10000}},
-  ch/.style={draw=chartblue, line width=0.6pt, fill=chartblue!8, align=left, text width=33mm, inner sep=3pt, minimum height=8.5mm, execute at begin node={\hyphenpenalty=10000}},
+  box/.style={draw=ritaink, line width=0.5pt, fill=white, align=center, inner sep=3pt, text width=26mm, minimum height=15mm, execute at begin node={\hyphenpenalty=10000}},
+  ch/.style={draw=chartblue, line width=0.6pt, fill=chartblue!8, align=left, text width=42mm, inner sep=3pt, minimum height=9mm, execute at begin node={\hyphenpenalty=10000}},
   arr/.style={-{Stealth[length=2.2mm]}, line width=0.6pt, ritaink},
   darr/.style={-{Stealth[length=2.2mm]}, line width=0.5pt, ritamute, dashed}]
 \node[box] (con) at (0,0) {\textbf{Connectivity}\\coverage, devices, data, accounts};
-\node[box] (use) at (3.6,0) {\textbf{Depth of use}\\by business function};
-\node[box] (comp) at (3.6,-2.9) {\textbf{Absorptive complements}\\skills, finance, innovation, market links};
-\node[ch] (c1) at (8.4,1.55) {\textbf{Scale} (+)\\new markets, more sales};
-\node[ch] (c2) at (8.4,0.35) {\textbf{Task substitution} ($-$)\\fewer coordination tasks};
-\node[ch] (c3) at (8.4,-0.85) {\textbf{Entry and reallocation} (+/$-$)\\new firms, exit, competition};
-\node[ch] (c4) at (8.4,-2.05) {\textbf{Job quality} (?)\\temporary, skilled, safer};
+\node[box] (use) at (3.7,0) {\textbf{Depth of use}\\by business function};
+\node[box] (comp) at (3.7,-2.9) {\textbf{Absorptive complements}\\skills, finance, innovation, market links};
+\node[box, draw=ritamute, dashed, rounded corners=3pt, fill=ritapaper] (form) at (0,-2.9) {\textbf{Formality gradient}\\bundles the complements};
+\node[ch] (c1) at (9.3,1.65) {\textbf{Scale} (+)\\new markets, more sales};
+\node[ch] (c2) at (9.3,0.45) {\textbf{Task substitution} ($-$)\\fewer coordination tasks};
+\node[ch] (c3) at (9.3,-0.75) {\textbf{Entry and reallocation} (+/$-$)\\new firms, exit, competition};
+\node[ch] (c4) at (9.3,-1.95) {\textbf{Job quality} (?)\\temporary, skilled, safer};
 \draw[arr] (con) -- (use);
-\draw[arr] (use.east) -- ++(0.45,0) |- (c1.west);
-\draw[arr] (use.east) -- ++(0.45,0) |- (c2.west);
-\draw[arr] (use.east) -- ++(0.45,0) |- (c3.west);
-\draw[arr] (use.east) -- ++(0.45,0) |- (c4.west);
-\draw[arr] (comp) -- node[right, font=\sffamily\scriptsize, align=left]{converts access\\into use} (use);
-\draw[darr] (comp.east) -| node[pos=0.25, below, font=\sffamily\scriptsize]{tilts the balance} ($(c4.south)+(-0.4,0)$);
-\node[draw=ritamute, dashed, line width=0.5pt, rounded corners=3pt, fill=ritapaper, align=center, text width=27mm, inner sep=3pt, minimum height=15mm] (form) at (0,-2.9) {\textbf{Formality gradient}\\bundles the complements};
+\foreach \c in {c1,c2,c3,c4} \draw[arr] (use.east) -- ++(0.5,0) |- (\c.west);
+\draw[arr] (comp) -- node[left, font=\sffamily\scriptsize, align=right]{converts access\\into use} (use);
 \draw[darr] (form) -- (comp);
-\node[draw=laterite!80, dashed, line width=0.6pt, rounded corners=3pt, fill=laterite!6, minimum width=13.4cm, minimum height=0.9cm, align=center, font=\sffamily\footnotesize] (ctry) at (4.4,-4.55) {\textbf{Country conditions (moderators):} internet quality and network size, institutions, macroeconomic stability, education, electricity};
-\draw[darr, color=laterite!80] (0,-4.1) -- (form.south);
-\draw[darr, color=laterite!80] (3.6,-4.1) -- (comp.south);
-\draw[darr, color=laterite!80] (8.4,-4.1) -- (c4.south);
+\draw[darr] (comp.east) -- node[below, font=\sffamily\scriptsize]{tilts the balance} (comp.east -| c4.south) -- (c4.south);
+\node[draw=laterite!80, dashed, line width=0.6pt, rounded corners=3pt, fill=laterite!6, text width=125mm, inner sep=4pt, align=center, font=\sffamily\footnotesize] (ctry) at (5.05,-4.75) {\textbf{Country conditions (moderators):} internet quality and network size, institutions, macroeconomic stability, education, electricity};
+\draw[darr, color=laterite!80] (ctry.north -| form.south) -- (form.south);
+\draw[darr, color=laterite!80] (ctry.north -| comp.south) -- (comp.south);
+\draw[darr, color=laterite!80] (ctry.north -| 10.6,0) -- (10.6,-2.45);
 \end{tikzpicture}
 \caption{The connectivity--capability--jobs framework. Connectivity is converted into depth of use by absorptive complements, which formality bundles; depth of use acts on employment through four channels whose balance differs across firms. Solid arrows show primary relationships; dashed arrows show conditioning influences. Source: authors, building on \citet{fu2024icts}, \citet{avenyo2024determinants}, \citet{ndubuisi2021digital,ndubuisi2022quality} and \citet{acemoglu2019automation}.}\label{fig:framework}
 \end{figure}
@@ -174,11 +171,11 @@ The framework yields four hypotheses, which Section~\ref{sec:evidence} assesses 
 
 Before turning to firm-level evidence, we document the two facts that frame the puzzle: connectivity has spread quickly across the continent, while the structure of employment has changed slowly. All figures in this section are drawn from the World Bank's World Development Indicators, Global Findex and Enterprise Surveys, accessed in December 2026 \citep{wdi2026,findex2026,wbes2026}; they describe, they do not identify causes. Each chart covers every African country for which data exist; countries without data are omitted rather than imputed, and the latest available year is stated in each note.
 
-\begin{ritastats}{4}
-\ritastat{36\%}{Sub-Saharan Africans online, 2025}{Up from 6\% in 2010; world 74\% \citep{wdi2026}.}{chartblue}
-\ritastat{71\%}{of SSA employment is vulnerable}{Own-account and contributing family work; 73\% in 2010, world 42\% \citep{wdi2026}.}{laterite}
-\ritastat{90}{mobile subscriptions per 100}{Sub-Saharan Africa, 2025; world 112 \citep{wdi2026}.}{malachite}
-\ritastat{1.1}{fixed broadband lines per 100}{Sub-Saharan Africa, 2025; world 20.1 \citep{wdi2026}.}{sun}
+\begin{ritastats}{4}%
+\ritastat{36\%}{Sub-Saharan Africans online, 2025}{Up from 6\% in 2010; world 74\% \citep{wdi2026}.}{chartblue}%
+\ritastat{71\%}{of SSA employment is vulnerable}{Own-account and contributing family work; 73\% in 2010, world 42\% \citep{wdi2026}.}{laterite}%
+\ritastat{90}{mobile subscriptions per 100}{Sub-Saharan Africa, 2025; world 112 \citep{wdi2026}.}{malachite}%
+\ritastat{1.1}{fixed broadband lines per 100}{Sub-Saharan Africa, 2025; world 20.1 \citep{wdi2026}.}{sun}%
 \end{ritastats}
 
 \subsection{Connectivity has spread fast and unevenly}
@@ -262,16 +259,21 @@ Formal and informal firms also meet in the same markets. In 34 of 51 African cou
 
 The strips below summarise the indicators for the five countries from which most of the firm-level evidence is drawn. South Africa combines high connectivity, little vulnerable employment and high youth inactivity; in Ghana, Kenya, Nigeria and Senegal most workers are in vulnerable employment whatever the level of connectivity.
 
-{\small\textbf{South Africa}}
-\begin{ritafacts}\ritafact{Internet users}{78\%}\ritafact{Mobile subs /100}{179}\ritafact{Mobile money acct}{32\%}\ritafact{Vulnerable empl.}{12\%}\ritafact{Firms vs informal}{17\%}\ritafact{Youth NEET}{35\%}\end{ritafacts}
-{\small\textbf{Ghana}}
-\begin{ritafacts}\ritafact{Internet users}{72\%}\ritafact{Mobile subs /100}{114}\ritafact{Mobile money acct}{78\%}\ritafact{Vulnerable empl.}{60\%}\ritafact{Firms vs informal}{56\%}\ritafact{Youth NEET}{18\%}\end{ritafacts}
-{\small\textbf{Kenya}}
-\begin{ritafacts}\ritafact{Internet users}{35\%}\ritafact{Mobile subs /100}{127}\ritafact{Mobile money acct}{87\%}\ritafact{Vulnerable empl.}{64\%}\ritafact{Firms vs informal}{54\%}\ritafact{Youth NEET}{19\%}\end{ritafacts}
-{\small\textbf{Nigeria}}
-\begin{ritafacts}\ritafact{Internet users}{41\%}\ritafact{Mobile subs /100}{71}\ritafact{Mobile money acct}{33\%}\ritafact{Vulnerable empl.}{67\%}\ritafact{Firms vs informal}{56\%}\ritafact{Youth NEET}{12\%}\end{ritafacts}
-{\small\textbf{Senegal}}
-\begin{ritafacts}\ritafact{Internet users}{60\%}\ritafact{Mobile subs /100}{124}\ritafact{Mobile money acct}{67\%}\ritafact{Vulnerable empl.}{63\%}\ritafact{Firms vs informal}{55\%}\ritafact{Youth NEET}{34\%}\end{ritafacts}
+\noindent\begin{minipage}{\linewidth}{\small\textbf{South Africa}}
+\begin{ritafacts}\ritafact{Internet users}{78\%}\ritafact{Mobile subs /100}{179}\ritafact{Mobile money acct}{32\%}\ritafact{Vulnerable empl.}{12\%}\ritafact{Firms vs informal}{17\%}\ritafact{Youth NEET}{35\%}\end{ritafacts}\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}{\small\textbf{Ghana}}
+\begin{ritafacts}\ritafact{Internet users}{72\%}\ritafact{Mobile subs /100}{114}\ritafact{Mobile money acct}{78\%}\ritafact{Vulnerable empl.}{60\%}\ritafact{Firms vs informal}{56\%}\ritafact{Youth NEET}{18\%}\end{ritafacts}\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}{\small\textbf{Kenya}}
+\begin{ritafacts}\ritafact{Internet users}{35\%}\ritafact{Mobile subs /100}{127}\ritafact{Mobile money acct}{87\%}\ritafact{Vulnerable empl.}{64\%}\ritafact{Firms vs informal}{54\%}\ritafact{Youth NEET}{19\%}\end{ritafacts}\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}{\small\textbf{Nigeria}}
+\begin{ritafacts}\ritafact{Internet users}{41\%}\ritafact{Mobile subs /100}{71}\ritafact{Mobile money acct}{33\%}\ritafact{Vulnerable empl.}{67\%}\ritafact{Firms vs informal}{56\%}\ritafact{Youth NEET}{12\%}\end{ritafacts}\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}{\small\textbf{Senegal}}
+\begin{ritafacts}\ritafact{Internet users}{60\%}\ritafact{Mobile subs /100}{124}\ritafact{Mobile money acct}{67\%}\ritafact{Vulnerable empl.}{63\%}\ritafact{Firms vs informal}{55\%}\ritafact{Youth NEET}{34\%}\end{ritafacts}\end{minipage}
+
 {\footnotesize\color{ritamute} Internet users, mobile subscriptions and mobile money accounts: 2024. Vulnerable employment: 2025 (modelled ILO estimate). Firms competing against informal firms: latest Enterprise Survey (South Africa 2020, Ghana 2023, Kenya 2025, Nigeria 2025, Senegal 2024). Youth NEET: South Africa 2024, Ghana 2025, Kenya 2021, Nigeria 2024, Senegal 2025. Source: \citet{wdi2026,findex2026}.\par}
 
 
@@ -280,11 +282,11 @@ The strips below summarise the indicators for the five countries from which most
 
 This section reads RITA's firm- and country-level research, and the closest comparable studies, against the four hypotheses. The evidence base is summarised in Table~\ref{tab:evidence}. It is uneven: the South African evidence covers formal manufacturers, the Ghanaian evidence spans the formality gradient but relies on repeated cross-sections, and the cross-country evidence identifies conditional associations rather than mechanisms. For each domain we state what the evidence shows and what it does not.
 
-\begin{ritastats}{4}
-\ritastat{516}{South African manufacturers}{Firm survey of digital adoption by business function \citep{avenyo2024determinants}.}{ritaink}
-\ritastat{483}{Ghanaian manufacturing enterprises}{Formal and informal, 2013 and 2015 \citep{fu2024icts}.}{chartblue}
-\ritastat{513}{informal enterprises, Accra and Tema}{Original 2016 survey of informal innovation \citep{avenyo2018informal}.}{laterite}
-\ritastat{45}{sub-Saharan African countries}{Panel, 1996--2017, digital infrastructure and services jobs \citep{ndubuisi2021digital}.}{malachite}
+\begin{ritastats}{4}%
+\ritastat{516}{South African manufacturers}{Firm survey of digital adoption by business function \citep{avenyo2024determinants}.}{ritaink}%
+\ritastat{483}{Ghanaian manufacturing enterprises}{Formal and informal, 2013 and 2015 \citep{fu2024icts}.}{chartblue}%
+\ritastat{513}{informal enterprises, Accra and Tema}{Original 2016 survey of informal innovation \citep{avenyo2018informal}.}{laterite}%
+\ritastat{45}{sub-Saharan African countries}{Panel, 1996--2017, digital infrastructure and services jobs \citep{ndubuisi2021digital}.}{malachite}%
 \end{ritastats}
 
 \begin{table}[htbp]
@@ -339,7 +341,7 @@ The country-level evidence on employment points to conditions. Across 45 sub-Sah
 
 If informal enterprises remain small when they use the internet, the question is what does make them grow. RITA's Ghanaian survey of 513 informal enterprises in 17 randomly selected zones of Accra and Tema provides an answer that runs through innovation and learning rather than through digital tools directly. Informal enterprises do innovate; their innovations are mostly incremental, occur over several years and matter for survival \citep{avenyo2018informal}. Apprenticeship builds the technological capability that leads to product innovation, and competitive interaction with formal enterprises provides market feedback that raises innovativeness \citep{avenyo2023learning}, in line with earlier work on apprenticeship as the main route to skills in Ghana's informal sector \citep{frazer2006apprenticeship}. Product innovation in turn has considerable positive effects on employment in informal enterprises \citep{avenyo2021gender}. The informal enterprise that grows is the one that learns, innovates and engages with formal markets, like the second workshop in our example.
 
-Two qualifications from the same body of work bear directly on digital policy. The first concerns finance: financially constrained informal enterprises that compete with formal firms in product markets performed poorly with their new products compared with unconstrained ones \citep{avenyo2023learning}. A digital tool that brings an informal firm into contact with formal competitors will therefore help only if the firm can finance the response. The second concerns gender. Female-owned informal enterprises are less likely to introduce product innovations but sell more innovative products when they do, and the factors affecting innovation do not differ systematically between female- and male-owned enterprises \citep{avenyo2021gender}. Gaps appear in how past sales and firm size translate into current sales \citep{zinyemba2021gaps,avenyo2020lockdowns}. Combined with the gender gap in internet use in Figure~\ref{fig:gender}, this implies that gender-blind digital programmes risk reaching the enterprises that are already connected and already growing.
+Two qualifications from the same body of work bear directly on digital policy. The first concerns finance: financially constrained informal enterprises that compete with formal firms in product markets performed poorly with their new products compared with unconstrained ones \citep{avenyo2023learning}. A digital tool that brings an informal firm into contact with formal competitors will therefore help only if the firm can finance the response. The second concerns gender. Female-owned informal enterprises are less likely to introduce product innovations but sell more innovative products when they do, and the factors affecting innovation do not differ systematically between female- and male-owned enterprises \citep{avenyo2021gender}. Gaps appear in how past sales and firm size translate into current sales \citep{zinyemba2021gaps,avenyo2020lockdowns}. Combined with the gender gap in internet use (Section~\ref{sec:landscape}), this implies that gender-blind digital programmes risk reaching the enterprises that are already connected and already growing.
 
 The employment effects of innovation also raise questions about job quality. Across sub-Saharan Africa, product innovations raise total employment in formal firms only at specific intervals of innovation intensity, and the gains are larger for temporary and unskilled jobs \citep{avenyo2019employment}. If digital adoption works through innovation, as the South African and Johannesburg evidence suggests \citep{avenyo2024determinants,gaglio2022digital}, the jobs it creates may be similarly skewed towards less secure forms of work. Studies of platform work in Africa document both new earning opportunities and precarity \citep{fu2021platforms,anwar2021gig}. The evidence does not show that digital technology systematically worsens job quality. It does show that the quantity and quality channels can diverge, and that the jobs created at the margin are often temporary.
 
@@ -399,11 +401,11 @@ Two cautions about identification are in order. First, most of the firm-level ev
 
 This study asked under what conditions digital technology adoption translates into more and better jobs in Africa, and why those conditions hold so rarely for informal enterprises. Our answer has three parts. First, connectivity and digital capability are different things. Africa has closed much of the connectivity gap at remarkable speed, but connectivity is used mainly for communication and payments rather than for the market-reaching and management uses that change a firm's scale. Second, the conversion of connectivity into jobs depends on absorptive complements, including innovation, skills, finance, foreign and export links, and on country conditions such as institutional quality, macroeconomic stability and the quality and reach of internet services. Third, formality matters because it bundles these complements. Informal enterprises grow when they learn, innovate and engage with formal markets.
 
-\begin{ritastats}{4}
-\ritastat{84 / 22}{\% covered by 3G / \% using it}{Africa's mobile internet usage gap \citep{begazo2023digital}.}{chartblue}
-\ritastat{<7\%}{of microenterprises use a smartphone}{Seven sub-Saharan African countries, over 3,300 firms \citep{atiyas2023microenterprises}.}{laterite}
-\ritastat{63 / 30}{\% of formal firms: email / website}{Median of 28 African countries, 2013--2018 \citep{wbes2026}.}{sun}
-\ritastat{2 of 18}{well-connected countries}{with most workers still in vulnerable jobs: Ghana and Senegal \citep{wdi2026}.}{malachite}
+\begin{ritastats}{4}%
+\ritastat{84 / 22}{\% covered by 3G / \% using it}{Africa's mobile internet usage gap \citep{begazo2023digital}.}{chartblue}%
+\ritastat{<7\%}{of microenterprises use a smartphone}{Seven sub-Saharan African countries, over 3,300 firms \citep{atiyas2023microenterprises}.}{laterite}%
+\ritastat{63 / 30}{\% of formal firms: email / website}{Median of 28 African countries, 2013--2018 \citep{wbes2026}.}{sun}%
+\ritastat{2 of 18}{well-connected countries}{with most workers still in vulnerable jobs: Ghana and Senegal \citep{wdi2026}.}{malachite}%
 \end{ritastats}
 
 The title of this study, \emph{connected but informal}, describes the situation of a growing share of African workers and firms. They are connected, often through a phone and a mobile money account, but their enterprises remain small, their work vulnerable and their use of digital tools shallow. The evidence suggests that this is not a temporary phase that further connectivity will resolve by itself. Without the complements that turn access into capability, connectivity can raise the efficiency of small firms without raising their scale, and in some cases it can reduce the number of people they employ. Reliable and affordable connectivity is necessary; it is not sufficient.
