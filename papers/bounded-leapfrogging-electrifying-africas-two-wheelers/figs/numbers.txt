@@ -1,0 +1,66 @@
+access KEN: 2010 19.2 -> 2024 77.0 (+57.8 pp)
+access UGA: 2010 12.1 -> 2024 55.3 (+43.2 pp)
+access RWA: 2010 9.7 -> 2024 72.0 (+62.3 pp)
+access TZA: 2010 14.8 -> 2024 52.4 (+37.6 pp)
+access ETH: 2010 25.5 -> 2024 56.6 (+31.1 pp)
+access NGA: 2010 48.0 -> 2024 62.5 (+14.5 pp)
+access years: [np.int64(2024)]; n=54; rank of KEN in 2024: 17
+countries above KEN 2024: ['DZA', 'BWA', 'CPV', 'COM', 'EGY', 'SWZ', 'GAB', 'GHA', 'LBY', 'MUS', 'MAR', 'STP', 'SEN', 'SYC', 'ZAF', 'TUN']
+KEN gain rank: 2; biggest gains: [['RWA', 62.3], ['KEN', 57.8], ['SWZ', 43.7], ['LSO', 43.6], ['UGA', 43.2]]
+countries below 50% in 2024: 14
+SSA access 2024: 55.1
+urban/rural KEN: urban 98.1 rural 67.1 gap 31.0
+urban/rural UGA: urban 78.3 rural 44.8 gap 33.5
+urban/rural RWA: urban 88.0 rural 65.2 gap 22.8
+urban/rural TZA: urban 85.2 rural 33.7 gap 51.5
+urban/rural ETH: urban 95.1 rural 44.8 gap 50.3
+urban/rural NGA: urban 85.5 rural 23.5 gap 62.0
+urban-rural n=51; median gap 40.7; urban>=90: 20; rural<50: 33
+gdp KEN: 1908 (2025) access 77.0 above fit 11.1
+gdp UGA: 1021 (2025) access 55.3 above fit 2.5
+gdp RWA: 1116 (2025) access 72.0 above fit 17.3
+gdp TZA: 1153 (2025) access 52.4 above fit -2.9
+gdp ETH: 945 (2025) access 56.6 above fit 5.5
+gdp NGA: 2369 (2025) access 62.5 above fit -8.0
+gdp years [np.int64(2025)]; n=52; slope per 10x GDP 48.6 pp; corr(log) 0.79
+countries poorer than KEN with higher access: ['COM', 'STP', 'SEN']
+renewables KEN: 91.5% ; carbon intensity 85 g/kWh
+renewables UGA: 97.1% ; carbon intensity 59 g/kWh
+renewables RWA: 49.6% ; carbon intensity 354 g/kWh
+renewables TZA: 32.9% ; carbon intensity 345 g/kWh
+renewables ETH: 100.0% ; carbon intensity 23 g/kWh
+renewables NGA: 25.0% ; carbon intensity 496 g/kWh
+renewables ZAF: 12.5% ; carbon intensity 717 g/kWh
+Africa renewables 2024 24.7; n=50; countries >=90%: ['COD', 'SWZ', 'ETH', 'KEN', 'MWI', 'NAM', 'SLE', 'UGA']
+KEN rank renewables: 8
+mix ETH: Hydro 96.9, Geothermal and other 0.1, Wind 2.8, Solar 0.2, Bioenergy 0.0, Nuclear 0.0, Fossil fuels 0.0; CI 23; TWh 25.2
+mix UGA: Hydro 86.1, Geothermal and other 0.0, Wind 0.0, Solar 2.9, Bioenergy 8.1, Nuclear 0.0, Fossil fuels 2.9; CI 59; TWh 5.8
+mix KEN: Hydro 23.4, Geothermal and other 45.2, Wind 16.4, Solar 5.0, Bioenergy 1.5, Nuclear 0.0, Fossil fuels 8.5; CI 85; TWh 13.3
+mix RWA: Hydro 46.0, Geothermal and other 0.0, Wind 0.0, Solar 3.5, Bioenergy 0.0, Nuclear 0.0, Fossil fuels 50.4; CI 354; TWh 1.1
+mix TZA: Hydro 31.7, Geothermal and other 0.0, Wind 0.0, Solar 0.5, Bioenergy 0.8, Nuclear 0.0, Fossil fuels 67.1; CI 345; TWh 8.8
+mix NGA: Hydro 24.5, Geothermal and other 0.0, Wind 0.0, Solar 0.3, Bioenergy 0.2, Nuclear 0.0, Fossil fuels 75.0; CI 496; TWh 37.6
+mix ZAF: Hydro 0.4, Geothermal and other 0.0, Wind 4.5, Solar 7.4, Bioenergy 0.2, Nuclear 3.2, Fossil fuels 84.3; CI 717; TWh 247.5
+mix AFR: Hydro 17.2, Geothermal and other 0.6, Wind 2.9, Solar 3.7, Bioenergy 0.3, Nuclear 0.8, Fossil fuels 74.5; CI 544; TWh 961.8
+urban KEN: growth 2.92 share 32.2 (year 2025)
+urban UGA: growth 4.80 share 31.9 (year 2025)
+urban RWA: growth 5.55 share 30.9 (year 2025)
+urban TZA: growth 4.81 share 36.9 (year 2025)
+urban ETH: growth 4.59 share 24.1 (year 2025)
+urban NGA: growth 3.32 share 63.8 (year 2025)
+urban growth n=54 year=[np.int64(2025)]; median 3.31; ranks: {'KEN': 35, 'UGA': 7, 'RWA': 3, 'TZA': 6, 'ETH': 9, 'NGA': 26}
+Kenya: 2024 share computed 7.07%; 2025 computed 15.02% vs reported 15.3; growth 2024->2025 x5.2; 2022->2025 x69
+price ratio electric/new petrol 2.73; energy ratio petrol/electric 6.56; saving per 80-100 km KES 445; electric share of petrol cost 15%
+domain mean salience: {'Economic': 6.8, 'Epistemic': 6.33, 'Individual': 4.1, 'Institutional': 5.32, 'Social': 4.07, 'Technological': 7.1}
+coupling: strong cells 13, moderate 15, weak 2; outgoing strong per domain {'Technological': np.int64(2), 'Economic': np.int64(2), 'Social': np.int64(3), 'Individual': np.int64(1), 'Institutional': np.int64(2), 'Epistemic': np.int64(3)}; incoming strong {'Technological': np.int64(2), 'Economic': np.int64(1), 'Social': np.int64(3), 'Individual': np.int64(3), 'Institutional': np.int64(1), 'Epistemic': np.int64(3)}
+strategy ratings: {'Bypass': {'Strong': 3, 'Potentially strong': 1, 'Partial': 2, 'Limited': 0}, 'Repurpose': {'Strong': 1, 'Potentially strong': 0, 'Partial': 3, 'Limited': 1}, 'Weaken': {'Strong': 3, 'Potentially strong': 0, 'Partial': 2, 'Limited': 0}}
+FACT KEN Kenya: pop 57.5m (2025); urban 32% (2025); access 77%; urban access 98%; renewables 91%; GDPpc $1,908 (2025)
+FACT UGA Uganda: pop 51.4m (2025); urban 32% (2025); access 55%; urban access 78%; renewables 97%; GDPpc $1,021 (2025)
+FACT RWA Rwanda: pop 14.6m (2025); urban 31% (2025); access 72%; urban access 88%; renewables 50%; GDPpc $1,116 (2025)
+FACT TZA Tanzania: pop 70.5m (2025); urban 37% (2025); access 52%; urban access 85%; renewables 33%; GDPpc $1,153 (2025)
+FACT ETH Ethiopia: pop 135.5m (2025); urban 24% (2025); access 57%; urban access 95%; renewables 100%; GDPpc $945 (2025)
+FACT NGA Nigeria: pop 237.5m (2025); urban 64% (2025); access 62%; urban access 86%; renewables 25%; GDPpc $2,369 (2025)
+THESIS Kenya: about 2.5 million registered motorcycles; about 1.8 million riders; KES 700 billion a year, about 3.4% of GDP (KNBS 2025 via thesis s.4.1.2)
+THESIS Riders lose 9-12 operational hours a week waiting for batteries; KES 1,000-2,000 lost per long wait; peak waits 3-4 hours (thesis summary, s.7.1)
+THESIS PAYG daily payment about KES 300-500 (thesis s.6.3.2), KES 530 quoted by G.Elec; daily fuel savings KES 300-750 (thesis s.6.3.2)
+THESIS Tariffs: Roam Point about KES 40/kWh day, KES 25/kWh night; home e-mobility off-peak about KES 19/kWh (thesis s.6.3.1)
+THESIS 4,934 retail fuel stations in Kenya (thesis); e-mobility electricity use 1.26 GWh FY2024 -> 5.04 GWh FY2025 (EPRA via thesis s.4.4.1)

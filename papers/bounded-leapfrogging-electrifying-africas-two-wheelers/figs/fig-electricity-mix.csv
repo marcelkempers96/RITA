@@ -1,0 +1,9 @@
+iso3,country,hydro_share_elec,other_renewables_share_elec_exc_biofuel,wind_share_elec,solar_share_elec,biofuel_share_elec,nuclear_share_elec,fossil_share_elec,carbon_intensity_gco2_kwh,generation_twh
+ETH,Ethiopia,96.905,0.119,2.778,0.159,0.04,0.0,0.0,23.41,25.2
+UGA,Uganda,86.059,0.0,0.0,2.926,8.09,0.0,2.926,58.52,5.81
+KEN,Kenya,23.379,45.249,16.365,4.977,1.508,0.0,8.522,85.22,13.26
+RWA,Rwanda,46.018,0.0,0.0,3.54,0.0,0.0,50.442,353.98,1.13
+TZA,Tanzania,31.674,0.0,0.0,0.452,0.792,0.0,67.081,345.02,8.84
+NGA,Nigeria,24.494,0.0,0.0,0.346,0.16,0.0,75.0,495.74,37.56
+ZAF,South Africa,0.444,0.0,4.484,7.393,0.19,3.151,84.337,717.36,247.52
+AFR,Africa (all),17.155,0.627,2.944,3.707,0.304,0.811,74.453,544.132,961.77

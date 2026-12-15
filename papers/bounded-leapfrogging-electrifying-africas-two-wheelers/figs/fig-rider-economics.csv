@@ -1,0 +1,6 @@
+item,low,high,panel,kes
+Used petrol motorcycle,40000.0,70000.0,purchase price KES,
+New petrol motorcycle,143000.0,143000.0,purchase price KES,
+New electric motorcycle with batteries,390000.0,390000.0,purchase price KES,
+Petrol (3 litres at KES 175),,,"energy cost for 80-100 km, KES",525.0
+Electric (one battery charge),,,"energy cost for 80-100 km, KES",80.0

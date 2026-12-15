@@ -1,0 +1,7 @@
+from \ to,Technological,Economic,Social,Individual,Institutional,Epistemic
+Technological,0,3,2,2,2,3
+Economic,3,0,2,3,2,2
+Social,1,2,0,3,3,3
+Individual,2,2,3,0,1,2
+Institutional,2,2,3,2,0,3
+Epistemic,3,2,3,3,2,0

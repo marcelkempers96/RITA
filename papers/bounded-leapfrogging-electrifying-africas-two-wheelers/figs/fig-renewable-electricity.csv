@@ -1,0 +1,51 @@
+iso3,country,renewables_share_elec,carbon_intensity_elec,region
+GNB,Guinea-Bissau,0.0,625.0,West Africa
+GMB,Gambia,0.0,666.67,West Africa
+LBY,Libya,0.029,826.83,North Africa
+BWA,Botswana,0.292,851.31,Southern Africa
+DZA,Algeria,1.069,632.94,North Africa
+SSD,South Sudan,1.786,642.86,East Africa
+NER,Niger,3.158,673.68,West Africa
+BEN,Benin,3.96,584.16,West Africa
+TUN,Tunisia,4.399,558.26,North Africa
+TCD,Chad,5.405,621.62,Central Africa
+ERI,Eritrea,11.111,577.78,East Africa
+EGY,Egypt,11.197,574.5,North Africa
+ZAF,South Africa,12.512,717.36,Southern Africa
+SYC,Seychelles,15.873,555.56,East Africa
+BFA,Burkina Faso,17.16,562.13,West Africa
+MUS,Mauritius,17.889,642.23,East Africa
+MLI,Mali,19.463,538.59,West Africa
+SEN,Senegal,19.79,539.97,West Africa
+COG,Congo,20.879,716.12,Central Africa
+SOM,Somalia,20.93,511.63,East Africa
+MRT,Mauritania,22.705,512.08,West Africa
+MAR,Morocco,24.41,594.81,North Africa
+NGA,Nigeria,25.0,495.74,West Africa
+GNQ,Eq. Guinea,26.846,644.3,Central Africa
+CIV,Côte d'Ivoire,28.916,405.01,West Africa
+TGO,Togo,29.577,422.54,West Africa
+CPV,Cape Verde,30.769,461.54,West Africa
+TZA,Tanzania,32.919,345.02,East Africa
+DJI,Djibouti,35.0,450.0,East Africa
+GAB,Gabon,35.385,523.08,Central Africa
+GHA,Ghana,36.218,468.89,West Africa
+MDG,Madagascar,42.387,432.1,East Africa
+RWA,Rwanda,49.558,353.98,East Africa
+LBR,Liberia,54.386,315.79,West Africa
+ZWE,Zimbabwe,57.115,384.02,Southern Africa
+CMR,Cameroon,73.14,225.9,Central Africa
+AGO,Angola,73.701,185.38,Southern Africa
+GIN,Guinea,75.186,181.14,West Africa
+BDI,Burundi,75.51,183.67,East Africa
+SDN,Sudan,79.689,153.69,East Africa
+MOZ,Mozambique,83.426,129.36,Southern Africa
+ZMB,Zambia,87.475,119.68,Southern Africa
+KEN,Kenya,91.478,85.22,East Africa
+SLE,Sierra Leone,95.238,47.62,West Africa
+MWI,Malawi,95.628,54.65,Southern Africa
+SWZ,Eswatini,96.721,131.15,Southern Africa
+UGA,Uganda,97.074,58.52,East Africa
+NAM,Namibia,97.561,48.78,Southern Africa
+ETH,Ethiopia,100.0,23.41,East Africa
+COD,DR Congo,100.0,27.64,Central Africa

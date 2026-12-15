@@ -1,0 +1,22 @@
+rank,barrier,domain,frequency_30,breadth_25,intensity_25,corroboration_20,total,sum_of_components
+1,Charging scarcity and battery availability,Technological,3.0,2.5,2.5,2.0,10.0,10.0
+2,Upfront cost and deposits,Economic,2.43,2.08,2.5,2.0,9.0,9.01
+3,Geographic operating limits,Technological,1.85,1.67,2.0,2.0,7.5,7.52
+4,Mechanic expertise concentrated in petrol,Epistemic,1.53,1.67,2.0,2.0,7.2,7.2
+5,Petrol supply chains and cost structures,Economic,1.4,1.67,2.0,2.0,7.1,7.07
+6,Misinformation and myths about electric,Epistemic,1.15,1.67,2.0,2.0,6.8,6.82
+7,SACCO membership as gatekeeping,Institutional,1.34,1.67,1.5,2.0,6.5,6.51
+8,Higher repair costs for electrical parts,Economic,1.02,1.25,2.0,2.0,6.3,6.27
+9,Weather vulnerability,Technological,0.89,1.25,1.5,2.0,5.6,5.64
+10,Stage networks centred on petrol,Social,1.21,1.25,1.0,2.0,5.5,5.46
+11,Ubiquity benchmark of petrol stations,Technological,1.02,1.25,1.0,2.0,5.3,5.27
+12,Embodied riding and fuelling routines,Individual,0.96,1.25,1.0,2.0,5.2,5.21
+13,Variable SACCO quality,Institutional,0.77,1.25,1.0,2.0,5.0,5.02
+14,"Electric as ""epistemically thin"" technology",Epistemic,0.7,1.25,1.0,2.0,5.0,4.95
+15,Policy gaps and neglect of the sector,Institutional,0.7,1.25,1.0,2.0,5.0,4.95
+16,Informal fuel credit as switching cost,Economic,0.51,1.25,1.0,2.0,4.8,4.76
+17,Insurance not adapted to electric,Institutional,0.57,1.25,1.0,2.0,4.8,4.82
+18,Friction between rider groups,Social,0.51,0.83,1.0,1.33,3.7,3.67
+19,Sensory attachment to petrol,Individual,0.45,0.83,1.0,1.33,3.6,3.61
+20,Status quo bias and brand loyalty,Individual,0.38,0.83,1.0,1.33,3.5,3.54
+21,Family occupational identity,Social,0.38,0.83,0.5,1.33,3.0,3.04
