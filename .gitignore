@@ -20,3 +20,5 @@ papers/**/*.out
 papers/**/*.run.xml
 papers/**/*.toc
 papers/**/*.synctex.gz
+__pycache__/
+papers/data/cache/
