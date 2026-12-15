@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../shared/rita-paper}
+\addbibresource{refs.bib}
+\ritasetup{kind=White Paper, number=02, programme=MIN, date=December 2026,
+  title={From geology to value chains},
+  subtitle={A regional strategy for Africa's transition minerals},
+  authors={Gideon Ndubuisi and Elvis Korku Avenyo},
+  affiliations={Delft University of Technology; University of Johannesburg},
+  shorttitle={From geology to value chains},
+  slug=from-geology-to-value-chains-africas-transition-minerals,
+  citation={Ndubuisi, G., \& Avenyo, E. K. (2026). From geology to value chains: A regional strategy for Africa's transition minerals. RITA White Paper No. 02. Research Institute for Transitions in Africa.}}
+
+\tikzset{
+  box/.style={draw=ritaink!70, line width=0.5pt, fill=white, align=center, font=\sffamily\footnotesize, inner sep=4pt, rounded corners=1pt},
+  sbox/.style={box, fill=ritapaper},
+  abox/.style={box, fill=ritasand},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.6pt, draw=ritaink!80},
+  darr/.style={-{Stealth[length=2.2mm]}, line width=0.5pt, dashed, draw=ritamute},
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\ritacover
+
+\ritaabstract{Transition minerals are found in 48 African countries, yet most leave the continent raw or semi-processed and are sold mainly to Asian buyers. This white paper synthesises RITA's research for the World Bank, UNCTAD and the Africa Policy Research Institute, together with the wider literatures on resource-based industrialisation, linkages and value chains, to ask why the processing that already takes place in Africa has produced so little industrial depth and what a regional strategy would change. We distinguish processing as reclassification, which changes the customs heading of an export, from processing as capability, which builds learning that can be redeployed as technologies change. The evidence does not show that Africa lacks processing; it shows processing that is narrow in scope, small in scale, technologically shallow and concentrated in a few countries. We argue that national strategies reproduce this shallowness through a feedback loop: small national shares weaken bargaining power, weak bargaining yields concessions and non-binding partnership terms, and coercive instruments such as export bans then invite minimal compliance rather than capability. Because no single country holds every input of a battery or solar value chain, complete value chains are regional by construction. The paper sets out four regional moves: pooling supply, infrastructure and skills; writing processing, technology transfer and training into every mineral partnership; using the African Continental Free Trade Area to aggregate demand; and building end-to-end capabilities that retain relevance as battery and solar technologies change. It closes with the evidence still needed to design shared processing and distribute its gains.}
+{transition minerals; regional value chains; mineral processing; export bans; AfCFTA; batteries; solar PV; industrial policy}
+{F15; L72; O13; O14; O25; Q32}
+
+\begin{ritakeybox}[Key messages]
+\begin{itemize}[leftmargin=1.2em]
+\item Africa has deposits, reserves or production of at least one of 41 transition minerals in 48 countries; South Africa alone holds 24. The binding constraint is not geology but what happens after extraction.
+\item Processing exists, but it is narrow, shallow and concentrated in a few countries such as the DRC, Morocco, South Africa and Zambia. Congolese cobalt sells for about US\$5.80 per kilogram at extraction and US\$16.20 after local refining.
+\item National strategies fall short because most countries hold small global shares of each mineral and none holds every input. Export bans without power, finance and skills invite minimal processing that changes a tariff code rather than building capabilities.
+\item A regional strategy pools supply, infrastructure and skills, conditions partnerships on processing, technology transfer and training, uses the AfCFTA to aggregate demand, and builds capabilities that remain valuable when battery and solar technologies change.
+\end{itemize}
+\end{ritakeybox}
+
+\vspace{2mm}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\clearpage
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+The minerals that clean-energy technologies require are among Africa's most consequential economic assets for the coming decades. A World Bank-commissioned study that maps 41 minerals used in bioenergy, electricity networks, batteries, energy storage, electric vehicles and carbon capture finds deposits, reserves or production of at least one of them in 48 African countries, with South Africa alone holding 24 \citep{ndubuisi2025wb}. Global demand for several of these minerals is projected to grow by an order of magnitude as electricity systems and transport decarbonise \citep{iea2021,xu2020}. Yet most African transition minerals are exported raw, exports rely heavily on Asian buyers, mainly China, and local processing remains weak \citep{ndubuisi2025wb,pi01}. The stake is therefore not geological but developmental. It concerns whether mineral wealth becomes a foundation for structural transformation, with the jobs, firms and technological learning that come with it, or remains a stream of commodity revenue whose value is realised elsewhere.
+
+The value at stake is visible in a single comparison. Congolese cobalt sells for about US\$5.80 per kilogram at extraction and about US\$16.20 after local refining \citep{ndubuisi2025wb}, so that one refining step multiplies the unit value of the export by a factor of almost three. Each further stage of processing, precursor and component manufacturing, assembly and recycling adds value of its own. More consequentially, each stage also builds the engineering skills, supplier networks and organisational routines that allow an economy to adapt as technologies change \citep{lall1992,bell1993}. Mineral wealth thus matters less for the rents it yields at the mine gate than for the production experience it can anchor further along the chain.
+
+Much of the policy and academic debate proceeds as if mineral processing were simply absent in Africa. That assumption is not accurate. Export data show that processing takes place across the continent; the problem lies in its scale, scope and variety \citep{pi15}. The range of processed mineral exports does not reflect Africa's diverse endowment, processed exports are concentrated in a few countries such as the Democratic Republic of the Congo (DRC), Morocco, South Africa and Zambia, and most processed products require further refining abroad before they enter high-technology industries. The central puzzle is thus not simply whether Africa processes its minerals, but why the processing that already exists has produced so little industrial depth, and why policies designed to deepen it, from export bans to bilateral mineral partnerships, have so far changed little.
+
+This white paper addresses one question: \emph{why has the processing of Africa's transition minerals generated so little industrial depth, through what mechanisms do purely national strategies reproduce this shallowness, and what regional arrangements could convert a dispersed geology into value chains that remain relevant as technologies change?} We answer it by synthesising RITA's research for the World Bank \citep{ndubuisi2025wb}, four background papers for UNCTAD's Economic Development in Africa Report 2023 \citep{andreoni2023linkages,andreoni2023morocco,andreoni2023southafrica,andreoni2023drc}, a study of solar photovoltaic (PV) manufacturing for the Africa Policy Research Institute \citep{ndubuisi2024solar}, related journal articles, and the 2026 series of RITA Policy Insights on Africa's green mineral and industrial future. We read this evidence against the wider literatures on the resource curse, linkages, global value chains (GVCs), technological capabilities and the politics of industrial policy.
+
+The paper makes three contributions. First, it introduces a distinction between \emph{processing as reclassification} and \emph{processing as capability}, which explains why processed exports can rise while industrial depth does not. Second, it develops a framework with four named components, namely endowment complementarity, bargaining scale, capability depth and demand anchoring, together with technological substitution risk as a cross-cutting amplifier, and uses it to trace how national strategies feed back into shallow processing. Third, it sets out a regional strategy in four moves and specifies, for each, what it is and what it is not. Section~\ref{sec:genealogy} reviews the literatures and identifies the analytical problem they leave open. Section~\ref{sec:distinction} develops the pivotal distinction. Section~\ref{sec:framework} presents the framework and Section~\ref{sec:approach} the evidence base. Section~\ref{sec:evidence} organises the evidence by domain, Section~\ref{sec:national} explains why national strategies fall short, Section~\ref{sec:regional} sets out the regional strategy, and Sections~\ref{sec:discussion} to \ref{sec:further} discuss, conclude and outline further research.
+
+% =====================================================================
+\section{From the resource curse to regional value chains}\label{sec:genealogy}
+
+The modern debate on mineral-led development begins with the resource curse. Cross-country evidence that resource-abundant economies grew more slowly than resource-poor ones in the post-war decades \citep{sachs2001} was explained through several channels. Commodity booms appreciate the real exchange rate and draw labour and capital out of manufacturing, the mechanism formalised as Dutch disease \citep{corden1982}. Resource rents also shape politics, weakening the incentive to tax, encouraging rent-seeking and undermining state capacity \citep{ross1999}. A later generation of work showed that the curse is conditional rather than inevitable: whether resource abundance harms growth depends on whether institutions favour producers or rent-grabbers \citep{mehlum2006}. The lesson for policy was largely defensive. It concerned how to manage rents, smooth expenditure and protect governance, rather than how to build industries around the resource.
+
+A second lineage asked the productive question directly. \citet{hirschman1977} argued that staples could generate backward, forward and fiscal linkages, and that the development effect of a commodity depends on how far these linkages are realised domestically. \citet{morris2012} revived this approach for Africa's commodity economies, arguing that linkages from the commodities sector are not automatic but can be deepened through policy and value chain dynamics. Country studies gave the idea empirical content. \citet{fessehaie2012} showed that the breadth and depth of Zambia's backward linkages to copper mining depend on public policy and on how lead firms govern their supply chains, and \citet{kaplan2012} documented how South Africa's mining equipment and specialist services built technological capacity and export performance on the back of domestic mining demand. \citet{morris2014} drew these strands into a case for a commodities-based industrialisation path for Africa, and \citet{lebdioui2022} showed for Malaysia that value addition to natural resources required coherent industrial policy and the strategic orientation of rents towards learning, not market forces alone.
+
+A third lineage, the GVC literature, explained why linkages are shaped by power as well as by policy. \citet{gereffi2005} showed that value chains are governed through distinct coordination modes that depend on the complexity of transactions, the codifiability of knowledge and supplier capabilities, while \citet{humphrey2002} distinguished process, product, functional and inter-sectoral upgrading. \citet{kaplinsky2016} argued that productive sector policy in the GVC era must work on both the thinning and the thickening of chains. A growing strand on regional value chains added that markets within the developing world can offer suppliers routes to upgrading that global chains do not, although with uneven results \citep{barrientos2016,black2019}. RITA's own work adds firm and product evidence that GVC participation can raise the quality of exported products \citep{ndubuisi2021gvc}.
+
+Finally, the energy transition has produced a literature on critical minerals that reframes these older debates. Clean-energy technologies are markedly more mineral-intensive than the fossil systems they replace \citep{iea2021}, supply and processing are geographically concentrated \citep{iea2023,kowalski2023}, and major economies are competing for secure access because no nation holds all the nonfuel minerals it needs \citep{gulley2018}. Scholars have also documented the social and environmental costs that accompany the scramble for supply \citep{sovacool2020,boafo2024} and the return of resource nationalism in Southern Africa \citep{caramento2023}. At the continental level, the Africa Mining Vision placed development, rather than revenue alone, at the centre of mineral policy \citep{busia2017}.
+
+The accumulation of these literatures creates an analytical problem. Each of them treats value addition, implicitly or explicitly, as a \emph{national} project, measured by whether processing happens within a country's borders. When the problem is framed this way, the policy toolkit reduces to national instruments, of which export bans and local-content rules are the most prominent, and success is measured by the volume or share of processed exports. Two difficulties follow. First, processing statistics cannot by themselves distinguish processing that builds capabilities from processing that only changes the customs heading of an export, a distinction the linkage literature implies but rarely operationalises \citep{morris2012}. Second, the national frame obscures the fact that the value chains in question, from battery cells to solar modules, require inputs that no single African country holds. The critical analytical question is therefore not simply how much processing takes place in a country, but what kind of processing it is and at which spatial scale its capabilities can be sustained. \citet{ostensson2019} provides the sharpest statement of the problem from the policy side, concluding that there are few if any examples of successful use of taxes or restrictions on unprocessed exports to promote downstream processing. This paper takes that conclusion as its starting point and asks what would work instead.
+
+% =====================================================================
+\section{Processing as reclassification versus processing as capability}\label{sec:distinction}
+
+The pivotal distinction in this paper separates two outcomes that trade statistics record identically. \emph{Processing as reclassification} occurs when a mineral undergoes the minimum transformation needed to move it into a different customs heading, typically to comply with an export restriction or to capture a tariff differential, without creating learning that can be redeployed to other products or stages. \emph{Processing as capability} occurs when the transformation embeds production knowledge, engineering services, quality systems and supplier relationships that the economy can use to upgrade further, diversify into adjacent products, or adapt when the end-use technology changes. The two may have similar export values in a given year. They differ in what they cause elsewhere in the economy and, crucially, in whether that consequence reinforces further upgrading.
+
+Consider a hypothetical copper and cobalt producer that bans the export of unprocessed concentrate. In the first branch, a mining firm installs the simplest plant that converts concentrate into an intermediate product acceptable to customs, imports the equipment and the operating know-how, ships the intermediate to the same foreign refinery as before and employs few local engineers. Exports are now recorded as processed. Yet nothing in the economy has changed that would make the next stage, such as battery-grade sulphate or precursor production, more likely: there is no domestic supplier base, no training pipeline and no buyer for further-processed output within reach. This is the minimal-compliance response that RITA's analysis of export data warns against \citep{pi15}. In the second branch, the same ban is accompanied by reliable power, a pooled offtake commitment from regional battery or storage buyers and a partnership clause that requires the operator to train local metallurgists and qualify local suppliers. Here the first processing stage creates people, firms and demand that lower the cost of the next stage. Only the second branch is self-reinforcing.
+
+The distinction matters for three reasons. First, it explains how the share of processed exports can rise while industrial depth stagnates, because reclassification inflates the former without moving the latter. Second, it shifts the policy question from whether to process to under what conditions processing becomes cumulative, which is the question the capability literature poses \citep{lall1992,bell1993,hidalgo2009}. Third, it ties the national-versus-regional question to the outcome: many of the conditions that separate the two branches, such as scale of offtake, shared infrastructure and bargaining strength, are more easily assembled across borders than within them. Table~\ref{tab:distinction} sets out the contrast along six dimensions.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{threeparttable}
+\caption{Processing as reclassification and processing as capability.}\label{tab:distinction}
+\begin{tabularx}{\linewidth}{@{}P{2.9cm}YY@{}}
+\toprule
+Dimension & Processing as reclassification & Processing as capability \\
+\midrule
+Trigger & Compliance with a ban, tax or tariff threshold & Expected returns from further stages and learning \\
+Technology & Imported turnkey plant, foreign operators & Adapted processes, local engineering and maintenance \\
+Linkages & Few backward or forward linkages & Supplier development, services, downstream users \\
+Market & Same foreign refinery or buyer as before & Includes regional and domestic users of the output \\
+Feedback & No effect on the cost of the next stage & Lowers the cost of the next stage \\
+Exposure to substitution & High: tied to one mineral and buyer & Lower: skills redeployable across chemistries \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\footnotesize
+\item \emph{Note}: Analytical distinction developed by the authors. The minimal-compliance response to export bans is documented in \citet{pi15}; the capability dimensions draw on \citet{lall1992}, \citet{bell1993} and \citet{morris2012}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =====================================================================
+\section{Analytical framework}\label{sec:framework}
+
+We organise the analysis around four components and one cross-cutting amplifier (Figure~\ref{fig:framework}). Each component has a single job in the explanation, and each is fenced off from the concept with which it is most easily confused.
+
+\emph{Endowment complementarity} describes where the inputs of a value chain sit relative to one another. Its job is to identify which combinations of countries jointly hold what a battery, solar or hydrogen technology chain needs. It is not a resource inventory: a country with many minerals may still lack the specific combination a chain requires, while two countries with few minerals each may together hold it.
+
+\emph{Bargaining scale} describes the volume and coordination with which suppliers face buyers and investors. Its job is to explain the terms countries obtain, from fiscal concessions to processing commitments. It is not a producer cartel aimed at restricting supply or fixing prices; its aim is to make processing and training commitments credible and enforceable.
+
+\emph{Capability depth} describes whether processing is cumulative in the sense of Section~\ref{sec:distinction}. Its job is to separate reclassification from capability. It is not the volume or share of processed exports, which can rise while depth stagnates.
+
+\emph{Demand anchoring} describes whether processors and manufacturers can count on predictable offtake within reach. Its job is to explain why investment in intermediate and downstream stages does or does not occur. It is not tariff liberalisation alone: a free trade area lowers barriers but does not by itself create a buyer \citep{pi18}.
+
+\emph{Technological substitution risk} is conceptualised not as another component but as an amplifier. Changes in battery chemistry, material substitution and recycling can shift demand away from particular raw materials faster than mining investments pay back \citep{xu2020,gourley2020,pi21}. The amplifier raises the cost of shallow positions in the chain, because a country whose only asset is one mineral loses relevance when that mineral is engineered out, and lowers the relative cost of capability-based positions, whose skills can be redeployed.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm and 5mm]
+\node[sbox, text width=3.4cm] (ec) {\textbf{Endowment}\\\textbf{complementarity}\\ where inputs sit};
+\node[sbox, text width=3.4cm, right=of ec] (bs) {\textbf{Bargaining scale}\\ terms with buyers\\and investors};
+\node[sbox, text width=3.4cm, right=of bs] (da) {\textbf{Demand anchoring}\\ predictable\\offtake};
+\node[abox, text width=7.2cm, below=12mm of bs] (cd) {\textbf{Capability depth}\\ processing as capability, not reclassification};
+\node[box, text width=7.2cm, below=9mm of cd] (out) {\textbf{Outcome}: regional value chains that retain relevance across technological generations};
+\node[box, draw=laterite, line width=0.8pt, text width=2.4cm, left=6mm of cd, yshift=-8mm] (sr) {\textbf{Substitution risk}\\ cross-cutting amplifier};
+\draw[arr] (ec.south) -- ++(0,-4mm) -| ([xshift=-25mm]cd.north);
+\draw[arr] (bs.south) -- (cd.north);
+\draw[arr] (da.south) -- ++(0,-4mm) -| ([xshift=25mm]cd.north);
+\draw[arr] (cd.south) -- (out.north);
+\draw[darr] (sr.east) -- (cd.west|-sr.east);
+\draw[darr] (sr.south) |- (out.west);
+\draw[darr] (out.east) -| ($(da.east)+(7mm,0)$) -- (da.east);
+\node[font=\sffamily\scriptsize, align=left, text=ritamute, anchor=west] at ($(da.east)+(8mm,-22mm)$) {feedback:\\learning\\lowers cost\\of next stage};
+\end{tikzpicture}
+\caption{Analytical framework. Endowment complementarity, bargaining scale and demand anchoring jointly determine whether processing becomes capability; technological substitution risk amplifies the penalty for shallow positions. Dashed lines denote secondary links and feedback. Source: authors.}\label{fig:framework}
+\end{figure}
+
+The framework rests on a feedback logic that we state as a hypothesis. Where the three upstream components are weak, processing tends towards reclassification, which yields little learning and does not strengthen the country's position in the next negotiation; the weak position is then reproduced. Where they are strong, processing builds capabilities that lower the cost of the next stage and strengthen bargaining in subsequent rounds. Section~\ref{sec:national} examines how far the evidence supports this loop for national strategies, and grades each link accordingly.
+
+% =====================================================================
+\section{Evidence base and approach}\label{sec:approach}
+
+The paper is a structured synthesis rather than a new empirical study. Its primary evidence comes from the RITA studies summarised in Table~\ref{tab:evidence}, each produced with a different method and commissioner, and from the 2026 Policy Insights in which Gideon Ndubuisi and colleagues drew out the policy implications of this work. We complement this base with the peer-reviewed literature on linkages, GVCs, critical minerals and export restrictions, and with recent case evidence on downstreaming in the DRC and Indonesia \citep{burger2026,kim2026}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{threeparttable}
+\caption{RITA studies underpinning the paper.}\label{tab:evidence}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm}P{3.6cm}Y@{}}
+\toprule
+Study & Scope and method & Main finding used here \\
+\midrule
+\citet{ndubuisi2025wb} (World Bank) & Mapping of 41 minerals across African countries; review of national and regional mineral and industrial policies; trade analysis & Deposits, reserves or production in 48 countries; exports largely raw and directed to Asian buyers; fragmented policies; regional coordination needed \\
+\addlinespace
+\citet{andreoni2023linkages,andreoni2023morocco,andreoni2023southafrica,andreoni2023drc} (UNCTAD) & Value chain mapping and country cases of Morocco, South Africa and the DRC & Routes to diversification into renewable energy technologies, batteries and fuel cells, mining equipment and mobile phone technologies; regional coordination as part of each route \\
+\addlinespace
+\citet{ndubuisi2024solar} (APRI) & Analysis of critical minerals, trade and investment flows in the solar PV chain & Opportunities for national PV manufacturing are scattered; a regionalised PV strategy is the realistic route into the global chain \\
+\addlinespace
+\citet{ndubuisi2025urom} & Cross-quantilograms and Granger causality tests on market data, 2018--2024 & Transition minerals respond asymmetrically to clean energy and technology markets \\
+\addlinespace
+\citet{nwaila2026} & Monte Carlo stress tests of royalty regimes for lithium, nickel and rare earths & An adaptive royalty design improves downside cushioning relative to simple ad valorem royalties \\
+\addlinespace
+Policy Insights Nos.~1--31 (2026) & Synthesis commentaries & Processing exists but is shallow; fragmented bargaining; regional demand; substitution risk; hydrogen and urban mining \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\footnotesize
+\item \emph{Note}: Policy Insights cited are Nos.~1, 4, 7, 12, 15, 16, 18--21, 23--27 and 31. \emph{Source}: RITA publication records.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Three rules govern how we use this evidence. First, we grade each claim to the strength of its source. Statements resting on mapping and trade data are reported as findings; statements resting on policy commentary or on the logic of the framework are labelled as interpretations or hypotheses. Second, we organise the evidence by domain (geological, processing, trade and bargaining, downstream manufacturing, demand and technology), and in each domain we state what the evidence does not show before stating what it does. Third, we treat the regional strategy as a design proposal to be tested rather than a proven remedy, and Section~\ref{sec:further} lists the evidence that would confirm or weaken it. The synthesis has limits that follow from these sources. It cannot attribute causal effects to particular policies, it relies on country cases that are not a random sample, and much of the price and trade evidence summarised in the World Bank study covers a period of rapid change in mineral markets.
+
+% =====================================================================
+\section{Evidence by domain}\label{sec:evidence}
+
+\subsection{Geology: dispersed, complementary endowments}
+
+The geological evidence does not show that Africa is short of transition minerals; it shows an endowment that is broad but dispersed. Deposits, reserves or production of at least one of the 41 mapped minerals occur in 48 countries, and South Africa alone holds 24 \citep{ndubuisi2025wb}. Most countries, however, hold a few minerals each and small global shares of any one of them. The DRC is the conspicuous exception for cobalt, where its mine production has been the world's dominant source and grew at a compound annual rate of about 20\% between 1995 and 2020, in large part because of investment by Chinese firms from the mid-2000s \citep{gulley2022}.
+
+Dispersion has a direct implication for value chains. A lithium-ion battery requires, depending on the chemistry, lithium, nickel, cobalt, manganese, graphite, copper and aluminium, and a solar PV module requires silicon, silver, copper, tin and aluminium among other inputs \citep{iea2021,ndubuisi2024solar}. No single African country holds every input of either chain. The solar PV study finds that each African country exports at least one key solar raw material, mostly unprocessed, and proposes a division of the chain in which mineral-rich countries such as the DRC and Zambia focus on extraction and processing while others concentrate on later stages \citep{ndubuisi2024solar}. The UNCTAD country cases point the same way: Morocco's routes to diversification run through solar and battery technologies and the circular economy, South Africa's through batteries, fuel cells and mining equipment, and the DRC's through the minerals used in mobile phone technologies, with regional coordination treated as part of each route \citep{andreoni2023morocco,andreoni2023southafrica,andreoni2023drc}. Complementarity, in the sense of our framework, is therefore a regional property of the endowment rather than a national one. Figure~\ref{fig:chain} positions these endowments along a stylised battery and solar value chain.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=3mm]
+\foreach \i/\lab in {1/{Exploration\\and mining}, 2/{Concen-\\tration and\\smelting}, 3/{Refining to\\battery or\\solar grade}, 4/{Precursors,\\cathodes,\\wafers}, 5/{Cells,\\modules,\\components}, 6/{Systems,\\deployment,\\services}, 7/{Repair,\\reuse and\\recycling}}{
+  \node[box, font=\sffamily\scriptsize, text width=1.6cm, minimum height=1.5cm, fill=white, anchor=north] (s\i) at (\i*1.98,0) {\lab};
+}
+\foreach \i in {1,...,6}{ \pgfmathtruncatemacro{\j}{\i+1} \draw[arr] (s\i.east) -- (s\j.west); }
+\draw[darr] (s7.south) -- ++(0,-4mm) -| (s3.south);
+% where Africa sits
+\fill[laterite!85] ($(s1.north west)+(0,2mm)$) rectangle ($(s1.north east)+(0,4.5mm)$);
+\fill[laterite!55] ($(s2.north west)+(0,2mm)$) rectangle ($(s2.north east)+(0,4.5mm)$);
+\fill[laterite!25] ($(s3.north west)+(0,2mm)$) rectangle ($(s3.north east)+(0,4.5mm)$);
+\foreach \i in {4,5}{\draw[laterite!60, line width=0.4pt] ($(s\i.north west)+(0,2mm)$) rectangle ($(s\i.north east)+(0,4.5mm)$);}
+\fill[laterite!25] ($(s6.north west)+(0,2mm)$) rectangle ($(s6.north east)+(0,4.5mm)$);
+\fill[laterite!25] ($(s7.north west)+(0,2mm)$) rectangle ($(s7.north east)+(0,4.5mm)$);
+\node[font=\sffamily\scriptsize, anchor=south west, text=ritamute] at ($(s1.north west)+(0,5mm)$) {Africa's present position (darker = more established)};
+% brackets
+\draw[ritamute, line width=0.4pt] ($(s1.south west)+(0,-9mm)$) -- ++(0,1.5mm) -- ($(s2.south east)+(0,-7.5mm)$) -- ++(0,-1.5mm);
+\node[font=\sffamily\scriptsize, text=ritamute, align=center] at ($(s1.south)!0.5!(s2.south)+(0,-12mm)$) {narrow, shallow, concentrated\\(DRC, Morocco, South Africa, Zambia)};
+\draw[ritamute, line width=0.4pt] ($(s4.south west)+(0,-9mm)$) -- ++(0,1.5mm) -- ($(s5.south east)+(0,-7.5mm)$) -- ++(0,-1.5mm);
+\node[font=\sffamily\scriptsize, text=ritamute, align=center] at ($(s4.south)!0.5!(s5.south)+(0,-12mm)$) {largely outside Africa;\\scattered national openings};
+\node[font=\sffamily\scriptsize, text=ritamute, align=center] at ($(s7.south)+(0,-12mm)$) {informal urban\\mining};
+\end{tikzpicture}
+\caption{A stylised battery and solar value chain and Africa's present position. Shading is qualitative and summarises the studies cited rather than measured shares; the dashed arrow marks the recycling loop that returns secondary materials to refining. Source: authors, based on \citet{ndubuisi2025wb}, \citet{pi15}, \citet{ndubuisi2024solar} and \citet{pi31}.}\label{fig:chain}
+\end{figure}
+
+\subsection{Processing: present, but narrow, shallow and concentrated}
+
+The processing evidence does not show that Africa fails to process its minerals; it shows processing whose scope, scale and variety fall far short of the endowment. RITA's analysis of export data identifies three features \citep{pi15}. The range of processed mineral exports does not reflect the diversity of Africa's mineral base. Processed exports are concentrated in a few countries, notably the DRC, Morocco, South Africa and Zambia. And processing is technologically shallow, with most processed products requiring further refining abroad before they enter high-technology manufacturing, so that much of the value is realised outside the continent. The profile is, in short, tilted towards raw and semi-processed exports.
+
+The price evidence indicates what shallowness costs. The step from extraction to local refining raises the value of Congolese cobalt from about US\$5.80 to about US\$16.20 per kilogram (Figure~\ref{fig:cobalt}), and further steps to battery-grade chemicals and cathode materials lie beyond that. The geography of the next steps is equally telling. RITA's World Bank work identifies China as Africa's main mineral processing hub, a pattern that Policy Insight No.~1 characterises as a structural feature of the global green and digital economy rather than a mere trade outcome \citep{ndubuisi2025wb,pi01}. The concentration of processing in a small number of locations worldwide is also documented in market reviews \citep{iea2023}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\linewidth, height=5.2cm,
+  ybar, bar width=16mm,
+  ymin=0, ymax=19,
+  symbolic x coords={At extraction, After local refining},
+  xtick={At extraction, After local refining}, enlarge x limits=0.45, bar shift=0pt,
+  ylabel={US\$ per kilogram}, ylabel style={font=\sffamily\small},
+  ticklabel style={font=\sffamily\small},
+  axis line style={ritamute}, tick style={ritamute},
+  ymajorgrids, grid style={ritaline, line width=0.3pt},
+  axis x line*=bottom, axis y line*=left,
+  nodes near coords, nodes near coords style={font=\sffamily\small, /pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/fixed zerofill},
+]
+\addplot[fill=chartgrey, draw=none] coordinates {(At extraction,5.80)};
+\addplot[fill=chartblue, draw=none] coordinates {(After local refining,16.20)};
+\end{axis}
+\end{tikzpicture}
+\caption{Value of Congolese cobalt at extraction and after local refining. A single refining step raises the unit value by a factor of almost three; later stages towards battery-grade chemicals add further value that is currently captured mostly outside Africa. Source: \citet{ndubuisi2025wb}.}\label{fig:cobalt}
+\end{figure}
+
+Comparative evidence clarifies what separates shallow from deeper processing. \citet{burger2026} compares the DRC and Indonesia, both of which control extraction of a critical battery mineral and have enacted policies to capture greater export revenue, cobalt in the DRC and nickel in Indonesia. Only Indonesia has moved into higher-value portions of the chain; the DRC has been held back by weak governance, human rights controversies and insufficient electricity and technological capacities. The comparison is instructive precisely because the policy instrument, a push for downstream value, was similar while the outcome differed. It suggests that the conditions surrounding the instrument, rather than the instrument itself, determine whether processing becomes capability.
+
+\subsection{Trade, partnerships and bargaining}
+
+The trade evidence does not show that African minerals lack buyers; it shows a buyer structure that concentrates bargaining power on the other side of the table. Exports rely heavily on Asian buyers, mainly China \citep{ndubuisi2025wb}, and most individual African countries hold small global shares of each mineral. In fragmented negotiations, individual countries seeking investment, foreign exchange or quick results offer generous fiscal terms and regulatory concessions to remain competitive, and in doing so they weaken both their own leverage and that of their neighbours \citep{pi16}. Policy Insight No.~16 describes the outcome as a race to the bottom in which buyers play countries against one another, processing and manufacturing commitments are postponed or diluted, and technology transfer becomes optional. This is an interpretation from policy analysis rather than an estimated effect, but it is consistent with the finding that national and regional mineral and industrial policies remain fragmented \citep{ndubuisi2025wb}.
+
+The design of the new generation of green mineral partnerships reinforces the pattern. Many of these agreements include provisions on value chain integration, joint ventures, knowledge transfer and capacity building, but most are negotiated at the national level, with limited transparency, through vague and non-binding commitments with short time horizons \citep{pi04}. Commitments of this kind are unlikely to induce investment in smelting, refining and intermediate manufacturing, which require patient capital, stable policy and long-term demand certainty. Investment flows show a similar bias. Foreign direct investment into Africa's resource sector has flowed overwhelmingly into extraction, while processing and manufacturing have been largely neglected, so that the issue is less the volume of capital than its structure \citep{pi12}. Where foreign investment does enter manufacturing, its composition matters for the low-carbon character of industrialisation: Chinese greenfield investment in African manufacturing between 2003 and 2014 increased industrial carbon emissions, particularly where it targeted labour- and resource-intensive sectors \citep{owusu2025chinese}.
+
+The evidence on export restrictions completes the picture. OECD countries have been increasingly exposed to export restrictions on critical raw materials, which appear to play a non-trivial role in international markets, affecting availability and prices \citep{kowalski2023}. Their developmental record is weaker. Reviewing the arguments for coercive downstream policies, \citet{ostensson2019} finds few if any examples of successful use of export taxes or bans and recommends removing the constraints, in skills, credit, energy, transport and regulation, that stand in the way of processing. A review of downstream policy in India, Indonesia, Zambia and Tanzania finds that vertical integration is driven mainly by production economics, that processing margins fluctuate and raise investment risk, and that unintended consequences dominated outcomes in most cases \citep{ostensson2017}. Indonesia, often cited as the exception, saw notable increases in nickel production, exports and investment after its ore export ban and smelter requirements, yet there is insufficient information to assess the overall economic effect on value added, employment and public finances, and concerns about working conditions, market concentration and environmental effects remain \citep{kim2026,lederer2016}. The evidence does not show that bans never work; it shows that their effect depends on conditions that a ban by itself does not create. Where power, finance and skills are missing, firms can respond with the minimum processing needed to comply \citep{pi15}, which is processing as reclassification in our terms.
+
+\subsection{Downstream manufacturing: scattered national openings}
+
+The manufacturing evidence does not show that African countries cannot enter clean-technology value chains; it shows that national openings are scattered and that entry barriers are high. In solar PV, Africa holds key minerals such as copper, tin and silicon, but most countries on their own lack the finance, technological capabilities and infrastructure to build a competitive manufacturing sector \citep{ndubuisi2024solar}. The global PV chain is highly concentrated, barriers to entry are high, and China is dominant in nearly every segment. The study therefore finds only limited and scattered opportunities for national manufacturing and concludes that, without a coordinated regional approach, individual countries are unlikely to integrate into the global market.
+
+The UNCTAD cases show where the more promising national openings lie. South Africa's case in batteries, fuel cells and mining equipment indicates that the strongest openings often sit in linkages, where existing mining creates demand for locally produced equipment, technology and services \citep{andreoni2023southafrica}, a finding consistent with the earlier evidence on the country's mining equipment and specialist services \citep{kaplan2012}. Morocco's routes run from adopter to producer of solar and solar battery technologies, and towards electric vehicle batteries and the circular economy \citep{andreoni2023morocco}. The linkage background paper frames these routes in terms of pulling dynamics into medium-high-technology supply chains \citep{andreoni2023linkages}, and UNCTAD's report draws the wider policy conclusion that African countries should use national and regional markets to foster domestic supply chains \citep{unctad2023}.
+
+RITA's analysis of green hydrogen offers a parallel from an adjacent technology. The choice between exporting hydrogen molecules and embedding hydrogen in domestic production of green steel, fertilisers and chemicals is a development decision rather than a technical one \citep{pi23}, and an export-first phase can finance infrastructure provided it is designed as a bridge to domestic value chains rather than as an enclave \citep{pi24}. Doing so requires coordination across energy, industry, trade, agriculture and finance ministries \citep{pi25}. Africa's platinum group metals, which are critical for certain electrolyser and fuel cell technologies, give a further reason to consider technology manufacturing \citep{pi26}, but the most accessible entry points are balance-of-plant components, storage tanks, structures, piping, compression, assembly, installation and maintenance rather than frontier membranes and catalysts \citep{pi27}. The general lesson, which we apply to minerals below, is selective entry where capability gaps are manageable, followed by upgrading. A similar pattern appears in agro-minerals. Africa imports most of the fertilisers it needs while exporting the raw minerals used to make them, yet Morocco has built a globally competitive phosphate-to-fertiliser industry and Nigeria is using natural gas to expand domestic fertiliser production \citep{pi07}.
+
+\subsection{Demand: fragmented markets, unorganised offtake}
+
+The demand evidence does not show that Africa lacks a market for clean-technology products; it shows that the market is fragmented and that demand has not been organised. The African Continental Free Trade Area (AfCFTA) connects 1.3 billion people across 55 countries with a combined gross domestic product of US\$3.4 trillion, and full implementation could raise income by 7\%, or nearly US\$450 billion, by 2035 \citep{worldbank2020}. These gains, however, depend on policy reforms and trade facilitation, and a free trade area does not automatically create demand. Under the AfCFTA, demand for regional processors and manufacturers emerges only when states act deliberately and collectively, through coordinated public procurement, regional anchor buyers committing to long-term offtake, and harmonised regulations and standards that allow firms to produce once and sell across borders \citep{pi18}. Without such action the agreement risks becoming a trade facilitation instrument for goods produced elsewhere.
+
+The forms that organised demand could take are concrete. They include regional battery value chains in which standardised specifications and pooled procurement create markets for assembly, recycling and systems integration, electric public transport fleets procured jointly by cities, and pooled procurement for infrastructure that creates anchor demand for green steel \citep{pi19}. End-to-end value chains, from extraction through manufacturing, deployment and maintenance, require demand at a scale that no single African country can generate \citep{pi20}. Regional evidence from other sectors supports the general point that regional markets can support upgrading: trade data and case studies of apparel, food retail and automotive chains show the expansion and diversity of regional value chains in Southern Africa and the need for a regional industrial policy to sustain them \citep{black2019}, although regional chains can also exclude less capable suppliers \citep{barrientos2016}.
+
+\subsection{Technology: substitution, recycling and relevance}
+
+The technology evidence does not show that Africa's minerals are about to lose their value; it shows that the value of any particular mineral depends on technology choices made elsewhere. Under a scenario dominated by lithium nickel manganese cobalt oxide batteries, automotive demand for key battery materials is projected to rise between 2020 and 2050 by factors of 18 to 20 for lithium, 17 to 19 for cobalt and 28 to 31 for nickel (Figure~\ref{fig:demand}). The same study shows that if other chemistries, such as lithium iron phosphate or lithium-sulphur, were adopted at scale, demand for cobalt and nickel would be substantially smaller \citep{xu2020}. Research on cobalt-free cathodes is motivated precisely by cobalt's cost, scarcity and concentrated supply \citep{gourley2020}, and recycling of electric vehicle batteries is developing into a source of secondary materials \citep{harper2019}. Mineral prices also respond to technology markets: RITA's analysis finds that transition minerals respond asymmetrically to clean energy and technology stocks, that aluminium, cobalt, copper and zinc tend to track technology market returns, and that clean energy market signals can serve as an early warning for mineral-rich economies \citep{ndubuisi2025urom}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\linewidth, height=5.0cm,
+  xbar stacked, bar width=4.5mm,
+  xmin=0, xmax=34,
+  symbolic y coords={Most other materials, Cobalt, Lithium, Nickel},
+  ytick=data,
+  xlabel={Projected demand in 2050 relative to 2020 (multiple)}, xlabel style={font=\sffamily\small},
+  ticklabel style={font=\sffamily\small},
+  axis line style={ritamute}, tick style={ritamute},
+  xmajorgrids, grid style={ritaline, line width=0.3pt},
+  axis x line*=bottom, axis y line*=left,
+  enlarge y limits=0.18,
+]
+\addplot[fill=chartgrey!55, draw=none] coordinates {(15,Most other materials) (17,Cobalt) (18,Lithium) (28,Nickel)};
+\addplot[fill=chartblue, draw=none] coordinates {(5,Most other materials) (2,Cobalt) (2,Lithium) (3,Nickel)};
+\node[font=\sffamily\scriptsize, anchor=west] at (axis cs:20.4,Most other materials) {15--20};
+\node[font=\sffamily\scriptsize, anchor=west] at (axis cs:19.4,Cobalt) {17--19};
+\node[font=\sffamily\scriptsize, anchor=west] at (axis cs:20.4,Lithium) {18--20};
+\node[font=\sffamily\scriptsize, anchor=west] at (axis cs:31.4,Nickel) {28--31};
+\end{axis}
+\end{tikzpicture}
+\caption{Projected growth in automotive battery material demand, 2020 to 2050, under a scenario dominated by nickel manganese cobalt chemistries. Blue segments show the projected range; under lithium iron phosphate or other chemistries, cobalt and nickel demand would be substantially smaller. Source: \citet{xu2020}.}\label{fig:demand}
+\end{figure}
+
+The implication for strategy is that the greatest risk for resource-rich countries is less running out of minerals than running out of relevance \citep{pi21}. A country supplying lithium ore benefits only while demand for raw lithium is high; a country that produces battery-grade chemicals, assembles cells and integrates storage systems retains relevance across technological generations because its skills can be redeployed. This is the substitution amplifier of our framework: it does not create the problem of shallow processing, but it raises the cost of remaining shallow. Urban mining adds a further dimension. Informal e-waste networks in cities such as Abidjan, Accra, Lagos and Dar es Salaam already recover copper, aluminium and precious metals, yet most recovered material leaves the continent as low-value scrap \citep{pi31}. A growing share of strategic materials therefore already sits above ground, and capabilities in refining secondary materials are among those least exposed to the choice of any one battery chemistry.
+
+% =====================================================================
+\section{Why national strategies fall short}\label{sec:national}
+
+The evidence assembled in Section~\ref{sec:evidence} suggests that purely national strategies fall short not because national governments lack ambition, but because of three structural features that interact. First, small national shares limit bargaining scale: most countries hold small global shares of each mineral, which limits their influence over buyers and their attractiveness to large processing plants \citep{ndubuisi2025wb}. Second, dispersed endowments limit complementarity within borders: no single country holds every input that a battery or solar chain requires, so complete value chains are regional by construction \citep{ndubuisi2025wb,ndubuisi2024solar}. Third, fragmented markets limit demand anchoring: national markets are too small to support investment in intermediate and downstream stages, and the AfCFTA has not yet been used to aggregate demand \citep{pi18,pi19}. Table~\ref{tab:mechanisms} summarises these mechanisms and the evidence for each.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{threeparttable}
+\caption{Mechanisms through which national strategies reproduce shallow processing.}\label{tab:mechanisms}
+\begin{tabularx}{\linewidth}{@{}P{2.7cm}YYP{2.1cm}@{}}
+\toprule
+Mechanism & What it does & Principal evidence & Strength \\
+\midrule
+Small national shares & Limits influence over buyers and the attraction of large plants & Mapping and trade analysis \citep{ndubuisi2025wb} & Finding \\
+\addlinespace
+Fragmented negotiation & Concessions and diluted processing and training terms & Partnership review and policy analysis \citep{pi04,pi16} & Interpretation \\
+\addlinespace
+Extraction-biased capital & Investment flows to mining rather than processing & Investment patterns \citep{pi12} & Finding \\
+\addlinespace
+Coercion without conditions & Bans induce minimal processing that reclassifies exports & Downstream policy reviews \citep{ostensson2017,ostensson2019,pi15} & Finding, mixed cases \\
+\addlinespace
+Fragmented demand & No predictable offtake for intermediate and downstream stages & AfCFTA and demand analysis \citep{worldbank2020,pi18} & Interpretation \\
+\addlinespace
+Substitution exposure & Shallow positions lose relevance as chemistries change & Material demand scenarios \citep{xu2020,pi21} & Finding, scenario-based \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\footnotesize
+\item \emph{Note}: ``Finding'' denotes a claim resting on data analysis; ``interpretation'' denotes a claim resting on policy analysis consistent with, but not estimated from, the data. \emph{Source}: authors' synthesis of the studies cited.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+These mechanisms do not merely coexist; they can feed back into one another (Figure~\ref{fig:loop}). Small shares weaken bargaining, weak bargaining yields concessions and non-binding partnership terms, and governments frustrated by the absence of processing then turn to coercive instruments such as export bans. Where those instruments are not backed by power, finance, skills and demand, firms respond with processing as reclassification. Reclassification produces little learning and few domestic suppliers, so the country enters the next negotiation with no stronger hand than before. The loop is thus self-reinforcing: its consequences reproduce the initial condition.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\def\R{3.5cm}
+\foreach \a/\n/\t in {90/a/{Small national\\shares of each mineral}, 18/b/{Weak bargaining\\with buyers and investors}, -54/c/{Concessions and\\non-binding\\partnership terms}, -126/d/{Export bans without power,\\finance, skills or demand}, 162/e/{Processing as\\reclassification;\\little learning}}{
+  \node[sbox, text width=3.2cm] (\n) at (\a:\R) {\t};
+}
+\draw[arr] (a) to[bend left=18] (b);
+\draw[arr] (b) to[bend left=18] (c);
+\draw[arr] (c) to[bend left=18] (d);
+\draw[arr] (d) to[bend left=18] (e);
+\draw[arr] (e) to[bend left=18] (a);
+\node[font=\sffamily\scriptsize, text=ritamute, align=center] at (0,0) {national\\shallow-processing\\loop};
+\node[box, draw=laterite, line width=0.8pt, text width=2.9cm, anchor=west] (sr) at (6.0,-0.4) {\textbf{Substitution risk}\\raises the cost of each turn of the loop};
+\draw[darr] (sr.north) |- (b.east);
+\draw[darr] (sr.south) |- (c.east);
+\end{tikzpicture}
+\caption{The national shallow-processing loop. Each link is supported by evidence of different strength (Table~\ref{tab:mechanisms}); the closure of the loop, from reclassification back to weak bargaining, is a hypothesis consistent with the evidence rather than an estimated effect. Source: authors, drawing on \citet{ndubuisi2025wb}, \citet{pi04}, \citet{pi15} and \citet{pi16}.}\label{fig:loop}
+\end{figure}
+
+We reserve the term self-reinforcing for this loop with care. The first links are well supported: small shares are documented in the mapping \citep{ndubuisi2025wb}, and the minimal-compliance response to bans is documented in RITA's analysis of processed exports \citep{pi15} and consistent with downstream policy reviews \citep{ostensson2017,ostensson2019}. The closure of the loop, from reclassification back to weak bargaining, is more inferential. It follows from the capability literature, which holds that bargaining strength and the ability to absorb technology rise with accumulated production experience \citep{lall1992,bell1993}, but it has not been estimated for African transition minerals. We therefore present it as a hypothesis whose plausibility is high and whose testing is a priority for further research. The substitution amplifier sharpens the stakes. Each turn of the loop that leaves a country in a shallow position also leaves it more exposed to the possibility that its mineral is engineered out of the dominant technology \citep{pi21,xu2020}.
+
+The DRC-Indonesia comparison illustrates how the loop can be broken. Indonesia's ore export ban was accompanied by smelter requirements and followed by notable increases in nickel production, exports and investment, and the country moved into higher-value stages, although the long-run economic gains remain uncertain \citep{burger2026,kim2026}. The DRC, with comparable leverage in cobalt but weaker governance, electricity and technological capacities, has not made the same move \citep{burger2026}. Indonesia's experience thus does not show that bans work; it shows that bans can contribute to deeper processing when combined with conditions that most African countries cannot assemble individually. The regional strategy that follows aims to assemble those conditions across borders.
+
+% =====================================================================
+\section{A regional strategy in four moves}\label{sec:regional}
+
+A regional strategy addresses each component of the framework at the scale at which it can be strengthened. It does not replace national policy, which retains responsibility for licensing, fiscal regimes, power supply and skills, but it adds a layer of coordination that national policy cannot supply. Figure~\ref{fig:strategy} summarises the four moves and how they map onto the framework, and Table~\ref{tab:moves} specifies instruments, actors and what each move is not.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=5mm and 5mm]
+\node[abox, text width=3.0cm, minimum height=2.0cm] (m1) {\textbf{1. Pool}\\supply, infrastructure\\and skills};
+\node[abox, text width=3.0cm, minimum height=1.5cm, right=of m1] (m2) {\textbf{2. Condition}\\partnerships on processing,\\technology and training};
+\node[abox, text width=3.0cm, minimum height=1.5cm, right=of m2] (m3) {\textbf{3. Aggregate}\\demand through\\the AfCFTA};
+\node[abox, text width=3.0cm, minimum height=1.5cm, right=of m3] (m4) {\textbf{4. Build}\\capabilities that survive\\substitution};
+\node[sbox, text width=3.0cm, below=11mm of m1] (c1) {Endowment\\complementarity};
+\node[sbox, text width=3.0cm, below=11mm of m2] (c2) {Bargaining\\scale};
+\node[sbox, text width=3.0cm, below=11mm of m3] (c3) {Demand\\anchoring};
+\node[sbox, text width=3.0cm, below=11mm of m4, draw=laterite] (c4) {Substitution\\risk};
+\foreach \i in {1,2,3,4}{\draw[arr] (m\i.south) -- (c\i.north);}
+\draw[darr] (m1.south east) -- (c2.north west);
+\node[box, text width=14.2cm, below=8mm of $(c2.south)!0.5!(c3.south)$] (cd) {\textbf{Capability depth}: processing as capability, cumulative across stages and redeployable across technologies};
+\foreach \i in {1,2,3,4}{\draw[arr] (c\i.south) -- (c\i.south|-cd.north);}
+\node[font=\sffamily\scriptsize, text=ritamute, anchor=north] at (cd.south) {National policy remains responsible for licensing, fiscal regimes, power and skills; the regional layer adds coordination.};
+\end{tikzpicture}
+\caption{A regional strategy in four moves. Each move strengthens one component of the framework; pooling also strengthens bargaining scale (dashed). Together they shift processing from reclassification towards capability. Source: authors, building on \citet{ndubuisi2025wb}, \citet{pi19} and \citet{pi21}.}\label{fig:strategy}
+\end{figure}
+
+\subsection{Move 1: Pool supply, infrastructure and skills}
+
+The first move is to pool mineral supply, infrastructure and skills across borders. Pooling lowers the cost of shared processing centres, strengthens negotiating power with buyers and investors, and allows complementary endowments to be combined into value chains that no single country could support \citep{ndubuisi2025wb}. In practice, pooling means that countries with complementary inputs commit feedstock to shared refining or precursor facilities sited where power, water, logistics and skills are most favourable, and coordinate investment in the corridors, grids and training institutions those facilities need. The solar PV study's proposal of a division of labour along the chain, with mineral-rich countries specialising in extraction and processing and others in later stages, is one version of this logic \citep{ndubuisi2024solar}.
+
+Pooling has to solve a distributional problem, because a shared plant creates jobs and learning in one country while others supply feedstock. This is where the regional layer must do more than coordinate volumes. Arrangements to share fiscal revenue, to place complementary activities such as component manufacturing, services and training in feedstock-supplying countries, and to give all participants equity in shared facilities are candidates, but their design has not been tested in the transition mineral context. Fiscal stability can also support pooled arrangements: an adaptive royalty architecture that combines a statutory ad valorem floor with a margin- or price-linked escalator, a downside price-variance buffer and a rules-based community dividend improves downside cushioning relative to simple ad valorem royalties in stress tests for lithium, nickel and rare earths \citep{nwaila2026}. Harmonising such designs regionally would reduce the scope for the fiscal undercutting described in Section~\ref{sec:evidence}.
+
+\subsection{Move 2: Condition partnerships on processing, technology transfer and training}
+
+The second move is to make processing, technology transfer and worker training part of every mineral partnership. Partnerships with foreign governments and firms should go beyond securing extraction and export \citep{ndubuisi2025wb}. Where partners need supply security, African governments can ask for processing capacity, supplier development and training in return, and can strengthen that position by negotiating jointly rather than one by one \citep{pi16}. The design weaknesses identified in current agreements indicate what conditioning should mean in practice: binding rather than voluntary commitments, time horizons that match the payback period of processing investments, and transparency that allows commitments to be monitored \citep{pi04}. The policy aim is not to decouple from China, which is Africa's main processing hub, but to recalibrate partnerships so that extraction translates into domestic processing capacity and industrial capabilities \citep{pi01}. Conditions should also cover environmental performance, given evidence that the composition of foreign manufacturing investment affects the carbon intensity of African industrialisation \citep{owusu2025chinese}, and the social and environmental standards that the critical minerals literature identifies as weak points of current supply chains \citep{sovacool2020,boafo2024}.
+
+Conditioning is credible only if the other moves make the conditions attainable. A demand for local refining is a threat that partners can discount if the host country lacks power and skills; it becomes a credible offer when it is backed by pooled feedstock and regional offtake. Conditioning is therefore not a substitute for capability building but a way of tying foreign investment to it, in line with the lesson from Malaysia that value addition depended on orienting rents towards learning \citep{lebdioui2022}.
+
+\subsection{Move 3: Use the AfCFTA to aggregate demand}
+
+The third move is to use the AfCFTA as an instrument for regional demand, not only for tariff reduction. Harmonised standards, shared infrastructure and pooled procurement can give processors and manufacturers the predictable offtake they need to invest \citep{pi18,pi19}. In the transition mineral context, candidate demand anchors include batteries and storage systems for regional grids and mini-grids, electric buses and fleets procured jointly by cities, solar components for public electrification programmes, and fertilisers produced from African agro-minerals \citep{pi19,pi07}. Standardised specifications matter as much as volumes, because they allow a producer to design once and sell across borders.
+
+Demand aggregation is distinct from protection. Its purpose is to create a market large and predictable enough for firms to commit to intermediate and downstream stages and to learn by producing, not to shelter firms indefinitely from competition. Regional evidence suggests that regional markets can provide such learning opportunities while still exposing weaker suppliers to exclusion \citep{barrientos2016,black2019}, which is why procurement criteria should reward upgrading and supplier development rather than local presence alone.
+
+\subsection{Move 4: Build capabilities that survive technological substitution}
+
+The fourth move is to plan for capabilities that outlast specific technologies. Strategies built around a single mineral or chemistry are exposed to substitution; strategies built around processing know-how, metallurgical and chemical engineering, maintenance and engineering services, recycling and systems integration accumulate capabilities that can be redeployed as technologies change \citep{pi20,pi21}. The capability literature gives this move its rationale: what diffuses into new products is not the commodity but the capabilities embodied in producing it \citep{hidalgo2007,hidalgo2009}, and catch-up often happens when latecomers use windows of opportunity opened by technological, demand or institutional change \citep{lee2017}. Changes in battery chemistry are such windows for those positioned to use them, and threats for those who are not.
+
+The hydrogen analysis suggests how to sequence this move: enter accessible segments where capability gaps are manageable, such as balance-of-plant components, structures, storage, installation and maintenance, and upgrade towards more knowledge-intensive segments over time \citep{pi27}. In minerals, the analogous entry points include mining equipment and services \citep{kaplan2012,andreoni2023southafrica}, refining of secondary materials from urban mining and battery recycling \citep{pi31,harper2019}, and assembly and integration of storage systems for African grids. These segments draw on fabrication, chemical and electrical skills that remain valuable whichever battery chemistry dominates.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{threeparttable}
+\caption{Instruments, actors and boundaries of the four regional moves.}\label{tab:moves}
+\begin{tabularx}{\linewidth}{@{}P{2.3cm}YYY@{}}
+\toprule
+Move & Example instruments & Principal actors & What it is not \\
+\midrule
+1. Pool & Shared refining and precursor facilities; joint corridors and grids; regional training centres; harmonised royalty designs & Groups of producer states, regional economic communities, development finance institutions & A producer cartel restricting supply \\
+\addlinespace
+2. Condition & Binding, long-horizon processing, training and supplier clauses; joint negotiation; environmental and social standards & Producer states negotiating jointly; partner governments and firms & Decoupling from any partner \\
+\addlinespace
+3. Aggregate & Pooled procurement of storage, buses and solar components; common standards; regional anchor buyers & AfCFTA institutions, utilities, cities, public procurement agencies & Indefinite protection of incumbents \\
+\addlinespace
+4. Build & Equipment and services linkages; recycling and urban mining; systems integration; engineering education & Firms, universities, technical colleges, industrial policy agencies & Localising the full technology stack at once \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\footnotesize
+\item \emph{Source}: authors, drawing on \citet{ndubuisi2025wb}, \citet{pi04}, \citet{pi18}, \citet{pi19}, \citet{pi27}, \citet{pi31} and \citet{nwaila2026}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+The analysis speaks to four literatures. For the resource curse literature, it suggests that the developmental question is not only how rents are managed but where along the chain a country's production experience accumulates. The conditional view of the curse \citep{mehlum2006} emphasises institutions that favour producers over rent-grabbers. Our analysis adds that the scale at which producers can organise is itself an institutional variable, and that in the transition mineral context it is often regional rather than national. The fiscal undercutting described in Policy Insight No.~16 is a regional collective action problem that national institutional quality alone does not solve.
+
+For the linkage literature, the distinction between processing as reclassification and processing as capability provides a way to operationalise depth. \citet{morris2012} and \citet{fessehaie2012} emphasised that linkages vary in breadth and depth and depend on policy and lead-firm strategies. Our framework specifies the conditions, namely complementarity, bargaining scale and demand anchoring, under which a forward linkage becomes cumulative rather than a one-off reclassification, and it predicts that the same instrument will produce different outcomes depending on those conditions. The DRC-Indonesia comparison is consistent with this prediction \citep{burger2026}, although a two-country comparison cannot establish it.
+
+For the GVC literature, the analysis highlights a governance problem that is upstream of the familiar firm-level modes \citep{gereffi2005}. The coordination problem in transition minerals lies not only between lead firms and suppliers but among supplier states, whose fragmentation shapes the terms on which lead firms engage. Regional value chains have usually been studied as alternatives to global chains for final goods \citep{barrientos2016,black2019}; in transition minerals they are better understood as a way of assembling the inputs and the market needed to enter global chains on better terms. This also connects to the thinning and thickening agenda \citep{kaplinsky2016}: pooling and demand aggregation are thickening policies that operate at the regional scale.
+
+For the industrial policy literature, the four moves raise the political economy questions that the literature on African industrial policy has emphasised \citep{whitfield2015}. Regional coordination requires aligning interests across countries with different endowments, ruling coalitions and fiscal pressures, and managing the conflicts that arise when gains concentrate in host countries of shared facilities \citep{andreoni2019}. The return of resource nationalism in Southern Africa \citep{caramento2023} shows that the political demand for greater control over minerals is strong; the question is whether it can be channelled into coordinated rather than competitive action. The Africa Mining Vision already provides a continental frame for development-centred mineral policy \citep{busia2017}, but its implementation has been uneven and largely national. A regional strategy for transition minerals can be read as an attempt to give that vision a value chain architecture. Finally, the analysis suggests that coordination problems in self-discovery \citep{hausmann2003} are more severe for chains whose inputs are spread across borders, because no single government internalises the returns to the first investment.
+
+% =====================================================================
+\section{Conclusion and policy implications}\label{sec:conclusion}
+
+This white paper asked why the processing of Africa's transition minerals has generated so little industrial depth, how national strategies reproduce this outcome, and what regional arrangements could change it. The answer begins with a correction to the dominant narrative. Africa is not starting from zero: processing exists, but it is narrow in scope, small in scale, technologically shallow and concentrated in a few countries \citep{pi15}. The distinction between processing as reclassification and processing as capability explains why processed exports can grow without industrial depth. Our framework identifies the conditions that separate the two, namely endowment complementarity, bargaining scale and demand anchoring, and treats technological substitution as an amplifier that raises the cost of remaining shallow. National strategies fall short because small shares, dispersed endowments and fragmented markets weaken all three conditions at once, and because coercive instruments applied without them invite minimal compliance. We have argued, as a hypothesis consistent with the evidence, that these mechanisms form a loop in which shallow processing reproduces the weak position from which it began.
+
+The policy implications follow from the framework. For African governments, the priority is to negotiate and invest together: to pool feedstock, infrastructure and skills around shared facilities; to negotiate partnerships jointly and insist on binding, long-horizon commitments on processing, technology transfer and training; and to design fiscal regimes, such as adaptive royalties, that reduce the incentive to undercut neighbours \citep{nwaila2026}. For regional economic communities and AfCFTA institutions, the priority is to turn the agreement into an instrument of demand through common standards and pooled procurement of batteries, storage, buses and solar components \citep{pi18,pi19}. For development finance institutions, it is to finance shared processing and the corridors and grids it depends on, with structures that reward processing and manufacturing rather than extraction alone \citep{pi12}. For firms, including foreign partners, it is to treat local supplier development and training as conditions of access rather than optional commitments, and to invest in the equipment, services and recycling segments where African capabilities can be built quickly. Across all actors, strategies should be judged by whether they build capabilities that survive changes in battery and solar technology rather than by the share of processed exports in any given year \citep{pi21}.
+
+% =====================================================================
+\section{Further research}\label{sec:further}
+
+The regional case is strong in principle, but its design needs evidence that does not yet exist. The most immediate need is techno-economic analysis of which combinations of countries and minerals could support viable shared processing at current prices, energy costs and logistics, and where such facilities should be sited. This analysis should be paired with work on how the gains from shared facilities can be distributed so that countries without processing plants still benefit, including revenue sharing, equity participation and the placement of complementary activities.
+
+A second line of research concerns firm behaviour. The distinction between reclassification and capability calls for firm- and plant-level evidence on how processors respond to export restrictions once processing capacity exists, how much local engineering, maintenance and supplier development they generate, and whether these effects differ between foreign and domestic owners. Such evidence would also allow the closure of the national shallow-processing loop to be tested rather than inferred, for example by examining whether countries that built deeper processing obtained better terms in subsequent agreements. Careful identification will be essential, since countries that adopt bans or attract processing investment differ systematically from those that do not.
+
+A third line concerns demand and technology. Research is needed on the volumes of regional demand that pooled procurement of storage, transport and solar components could realistically create, on the standards that would make such procurement workable, and on how regional strategies should be adjusted as battery chemistries, recycling and substitution evolve. Market-based early-warning indicators of the kind developed in RITA's work on transition mineral and clean energy markets \citep{ndubuisi2025urom} could inform such adjustment. Finally, the political economy of coordination merits comparative study of the conditions under which mineral-rich states have, or have not, sustained joint negotiation and shared infrastructure. RITA's work on regionalising transition minerals continues on these questions with partners across the continent.
+
+\printbibliography[heading=bibintoc,title={References}]
+
+\end{document}
