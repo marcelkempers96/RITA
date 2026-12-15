@@ -154,8 +154,9 @@ for reg, g in d3.groupby('region'):
     ax.scatter(g.gdp_pc_2015usd[on], g.access_2024[on], s=34, color=rc.REGION_COLOURS[reg], lw=0.8, edgecolor=INK, zorder=3)
 xx = np.linspace(xs_.min(), xs_.max(), 50); yy = bb[0] * xx + bb[1]; keep = yy <= 100
 ax.plot(10 ** xx[keep], yy[keep], color=MUTE, lw=0.8, ls=(0, (3, 2)), zorder=1)
-xl = np.log10(330); ax.annotate('DASHED LINE: EXPECTED ACCESS\nAT THIS INCOME (FITTED TREND)', (10 ** xl, bb[0] * xl + bb[1]), xytext=(-8, 98), textcoords='offset points',
-            fontsize=5.8, family=rc.MONO, color=MUTE, ha='left', arrowprops=dict(arrowstyle='-', color=MUTE, lw=0.5))
+xe, ye = 10 ** xx[keep][-1], yy[keep][-1]
+ax.annotate('EXPECTED ACCESS AT\nTHIS INCOME (TREND)', (xe, ye), xytext=(6, -2), textcoords='offset points',
+            fontsize=5.8, family=rc.MONO, color=MUTE, ha='left', va='top')
 OFF = {'KEN': (5, 3), 'RWA': (-8, 5), 'UGA': (-7, -11), 'ETH': (-40, 4), 'TZA': (6, -10), 'NGA': (5, -9), 'ZAF': (-58, 3), 'COD': (5, -3)}
 for _, r in d3[d3.iso3.isin(OFF)].iterrows():
     ax.annotate(r.country, (r.gdp_pc_2015usd, r.access_2024), xytext=OFF[r.iso3], textcoords='offset points', fontsize=7,
