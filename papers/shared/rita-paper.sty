@@ -22,6 +22,7 @@
 \RequirePackage{booktabs,threeparttable,tabularx,array,multirow}
 \RequirePackage[style=apa,backend=biber,natbib=true,uniquename=false]{biblatex}
 \RequirePackage[british]{babel}
+\RequirePackage{csquotes}
 \DeclareLanguageMapping{british}{british-apa}
 \RequirePackage{titlesec}
 \RequirePackage{fancyhdr}
@@ -152,6 +153,21 @@
 
 % key-messages box
 \newenvironment{ritakeybox}[1][Key messages]{\par\noindent\begin{tikzpicture}\node[fill=ritasand,inner sep=4mm,text width=\dimexpr\linewidth-8mm\relax,align=left]\bgroup{\sffamily\bfseries\small\MakeUppercase{#1}}\par\vspace{1mm}\small}{\egroup;\end{tikzpicture}\par}
+
+% ---- data chart in RITA report style ----
+% \ritachart[placement]{kicker}{headline claim}{standfirst}{figs/file}{note}{source}{label}
+% Headline states the finding; standfirst gives the numbers; note explains the measure; source names the data.
+\newcommand{\ritachart}[8][tbp]{%
+  \begin{figure}[#1]
+  \captionsetup{font={sf,normalsize,bf},labelfont={sf,color=ritamute},labelsep=quad,justification=raggedright,singlelinecheck=false,skip=1mm}
+  {\sffamily\scriptsize\color{ritamute}\MakeUppercase{#2}\par}\vspace{0.6mm}
+  \caption{#3}\label{#8}
+  {\sffamily\small\color{ritamute}\raggedright #4\par}\vspace{2.5mm}
+  \includegraphics[width=\linewidth]{#5}\par\vspace{1.5mm}
+  {\sffamily\scriptsize\raggedright #6\par}\vspace{0.8mm}
+  {\sffamily\scriptsize\color{ritamute}\raggedright Source: #7\par}
+  \vspace{1mm}{\color{ritaline}\rule{\linewidth}{0.4pt}}
+  \end{figure}}
 
 \setlength{\bibhang}{1.5em}
 \renewcommand*{\bibfont}{\small}
