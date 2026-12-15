@@ -91,10 +91,12 @@
 \frenchspacing
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em}
-\titleformat{\section}{\sffamily\LARGE\bfseries\color{ritaink}}{\thesection.}{0.6em}{}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000}{\thesection.}{0.6em}{}
 \titleformat{\subsection}{\sffamily\large\bfseries\color{ritaink}}{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{ritaink}}{\thesubsubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{1.6em}{0.6em}
+% each numbered section (chapter) starts on a new page
+\pretocmd{\section}{\clearpage}{}{}
 \titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
 \setlist{itemsep=0.2em,topsep=0.3em}
 
