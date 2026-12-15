@@ -7,10 +7,22 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{rita-paper}[2026/12/15 RITA white paper style]
 
-\RequirePackage[T1]{fontenc}
-\RequirePackage[utf8]{inputenc}
-\RequirePackage{mathptmx}
-\RequirePackage[scaled=0.92]{helvet}
+\providecommand{\ritalogopath}{../shared/}
+\RequirePackage{iftex}
+\RequirePackage{etoolbox}
+\ifluatex
+  % RITA brand fonts (same as ritafrica.org). Build with: latexmk -lualatex main.tex
+  \RequirePackage{fontspec}
+  \def\rita@fontdir{\ritalogopath fonts/}
+  \setmainfont{IBMPlexSans}[Path=\rita@fontdir, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic]
+  \setsansfont{IBMPlexSans}[Path=\rita@fontdir, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic]
+  \setmonofont{IBMPlexMono}[Path=\rita@fontdir, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Medium, Scale=0.95]
+\else
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage{mathptmx}
+  \RequirePackage[scaled=0.92]{helvet}
+\fi
 \RequirePackage[a4paper,top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
 \RequirePackage{microtype}
 \RequirePackage[dvipsnames]{xcolor}
@@ -61,21 +73,20 @@
 }
 \newcommand{\ritasetup}[1]{\pgfkeys{/rita,#1}%
   \def\rita@progname{}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}%
-  \ifnum\pdfstrcmp{\rita@prog}{IND}=0 \colorlet{ritaprog}{malachite}\def\rita@progname{Green industrialisation \& policy}\fi
-  \ifnum\pdfstrcmp{\rita@prog}{MIN}=0 \colorlet{ritaprog}{laterite}\def\rita@progname{Transition minerals \& value chains}\fi
-  \ifnum\pdfstrcmp{\rita@prog}{EN}=0  \colorlet{ritaprog}{sun}\def\rita@progname{Energy \& industry}\def\rita@coverfg{ritaink}\def\rita@logo{rita-logo-black}\fi
-  \ifnum\pdfstrcmp{\rita@prog}{INN}=0 \colorlet{ritaprog}{ritaink}\def\rita@progname{Innovation, firms \& work}\fi
+  \ifdefstring{\rita@prog}{IND}{\colorlet{ritaprog}{malachite}\def\rita@progname{Green industrialisation \& policy}}{}
+  \ifdefstring{\rita@prog}{MIN}{\colorlet{ritaprog}{laterite}\def\rita@progname{Transition minerals \& value chains}}{}
+  \ifdefstring{\rita@prog}{EN}{\colorlet{ritaprog}{sun}\def\rita@progname{Energy \& industry}\def\rita@coverfg{ritaink}\def\rita@logo{rita-logo-black}}{}
+  \ifdefstring{\rita@prog}{INN}{\colorlet{ritaprog}{ritaink}\def\rita@progname{Innovation, firms \& work}}{}
   \hypersetup{pdftitle={\rita@title}, pdfauthor={\rita@authors}, pdfsubject={RITA \rita@kind\space No. \rita@number}}%
 }
 \colorlet{ritaprog}{malachite}
-\newcommand{\ritalogopath}{../shared/}
 
 % ---- headings ----
 \renewcommand{\familydefault}{\rmdefault}
-\setstretch{1.12}
+\setstretch{1.18}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em}
-\titleformat{\section}{\sffamily\Large\bfseries\color{ritaink}}{\thesection.}{0.6em}{}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ritaink}}{\thesection.}{0.6em}{}
 \titleformat{\subsection}{\sffamily\large\bfseries\color{ritaink}}{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{ritaink}}{\thesubsubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{1.6em}{0.6em}
@@ -86,9 +97,9 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyhead[L]{\sffamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number}}
-\fancyhead[R]{\sffamily\scriptsize\color{ritamute}\rita@short}
-\fancyfoot[L]{\sffamily\scriptsize\color{ritamute}Research Institute for Transitions in Africa \textbar\ ritafrica.org}
+\fancyhead[L]{\ttfamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number}}
+\fancyhead[R]{\includegraphics[height=3.2mm]{\ritalogopath rita-logo-black}}
+\fancyfoot[L]{\ttfamily\scriptsize\color{ritamute}\MakeUppercase{RITA \textperiodcentered\ \rita@kind\ \rita@number\ \textperiodcentered\ \rita@short}}
 \fancyfoot[R]{\sffamily\scriptsize\color{ritaink}\thepage}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\sffamily\scriptsize\thepage}}
 
@@ -159,15 +170,32 @@
 % Headline states the finding; standfirst gives the numbers; note explains the measure; source names the data.
 \newcommand{\ritachart}[8][tbp]{%
   \begin{figure}[#1]
-  \captionsetup{font={sf,normalsize,bf},labelfont={sf,color=ritamute},labelsep=quad,justification=raggedright,singlelinecheck=false,skip=1mm}
-  {\sffamily\scriptsize\color{ritamute}\MakeUppercase{#2}\par}\vspace{0.6mm}
+  \captionsetup{font={sf,large,bf},labelfont={sf,normalsize,color=ritamute},labelsep=quad,justification=raggedright,singlelinecheck=false,skip=1mm}
+  {\ttfamily\scriptsize\color{ritamute}\MakeUppercase{#2}\par}\vspace{0.6mm}
   \caption{#3}\label{#8}
   {\sffamily\small\color{ritamute}\raggedright #4\par}\vspace{2.5mm}
-  \includegraphics[width=\linewidth]{#5}\par\vspace{1.5mm}
+  \includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{#5}\par\vspace{1.5mm}
   {\sffamily\scriptsize\raggedright #6\par}\vspace{0.8mm}
   {\sffamily\scriptsize\color{ritamute}\raggedright Source: #7\par}
   \vspace{1mm}{\color{ritaline}\rule{\linewidth}{0.4pt}}
   \end{figure}}
+
+% ---- big-number stat tiles (like a dashboard row) ----
+% \begin{ritastats}{4} \ritastat{19}{markets sell 100,000+ a year}{Explanation.}{malachite} ... \end{ritastats}
+\newlength{\rita@statw}
+\newenvironment{ritastats}[1]{\par\vspace{2mm}\noindent\setlength{\rita@statw}{\dimexpr(\linewidth-5mm*\numexpr#1-1\relax)/#1\relax}\def\rita@sep{}}{\par\vspace{3mm}}
+\newcommand{\ritastat}[4]{\rita@sep\def\rita@sep{\hspace{5mm}}\begin{minipage}[t]{\rita@statw}
+  {\color{#4}\rule{\linewidth}{1.6pt}}\par\vspace{1.5mm}
+  {\fontsize{24}{26}\selectfont\bfseries\color{#4}#1\par}\vspace{1mm}
+  {\ttfamily\fontsize{6.5}{8}\selectfont\color{ritamute}\MakeUppercase{#2}\par}\vspace{1mm}
+  {\footnotesize #3\par}\end{minipage}}
+% ---- country fact strip: \begin{ritafacts} \ritafact{Population}{55.3m} ... \end{ritafacts} ----
+\newenvironment{ritafacts}{\par\vspace{1mm}\noindent}{\par\vspace{2mm}}
+\newcommand{\ritafact}[2]{{\color{ritaink}\vrule width 1.4pt}\hspace{1.2mm}\begin{minipage}[b]{0.135\linewidth}{\ttfamily\fontsize{6}{7}\selectfont\color{ritamute}\MakeUppercase{#1}\par}{\large\bfseries #2}\end{minipage}\hspace{1mm}}
+% ---- "Key numbers and the sums behind them" box ----
+\newenvironment{ritanumbers}[1][Key numbers and the sums behind them]{\par\noindent\begin{tikzpicture}\node[fill=ritasand,inner sep=4mm,text width=\dimexpr\linewidth-8mm\relax,align=left]\bgroup{\ttfamily\scriptsize\color{ritamute}\MakeUppercase{#1}}\par\vspace{1.5mm}\footnotesize\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]}{\end{itemize}\egroup;\end{tikzpicture}\par}
+% ---- "How to read this chart" lines, used inside \ritachart's standfirst ----
+\newcommand{\ritahowto}[1]{{\ttfamily\scriptsize\color{ritamute}HOW TO READ THIS CHART}\par\vspace{0.5mm}{\footnotesize\color{ritaink}#1\par}}
 
 \setlength{\bibhang}{1.5em}
 \renewcommand*{\bibfont}{\small}
