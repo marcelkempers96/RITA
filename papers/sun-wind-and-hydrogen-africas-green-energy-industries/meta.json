@@ -1,0 +1,43 @@
+{
+  "title": "Sun, wind and hydrogen: which green energy industries can Africa build?",
+  "number": "05",
+  "kind": "white-paper",
+  "programme": "EN",
+  "authors": [
+    "gideon-ndubuisi",
+    "elvis-korku-avenyo"
+  ],
+  "date": "2026-12",
+  "abstract": "Africa's solar and wind generation has grown quickly since 2015, yet almost all the equipment behind it is imported, and green hydrogen strategies are written around export terminals. This white paper asks which segments of the solar, wind, hydrogen and battery value chains African economies can realistically capture, and under which conditions deployment turns into industrial capture. We distinguish deployment (installing and operating clean-energy capacity) from capture (the value, jobs and learning that domestic firms retain and carry into the next project), and propose a capture map that sorts value-chain segments by entry barrier and proximity premium, together with five conversion conditions: demand, finance, grid, skills and regional markets. Original charts for up to 54 African countries show deployment that is fast but concentrated (South Africa, Egypt and Morocco produced 80% of the continent's wind and solar power in 2024), thin electricity demand, unreliable power for most firms, costly credit and a narrow medium- and high-technology manufacturing base. Read with RITA's research on solar PV, green hydrogen and electric vehicles, the evidence suggests that the realistic near-term prizes are installation, maintenance, structures and balance of system, off-grid distribution and after-sales services, battery pack assembly, hydrogen balance-of-plant and green ammonia for domestic fertiliser, while cell, wafer, stack and turbine manufacturing remain out of reach for most countries acting alone. We close with five policy moves built around sequenced pipelines, cheaper capital for suppliers, reliable industrial power, domestic hydrogen offtake and pooled regional demand.",
+  "keyFindings": [
+    "Deployment is not capture: Africa's solar generation grew about elevenfold between 2015 and 2024, yet the continent produced only 1.7% of the world's solar power and imports most of the equipment behind its growth.",
+    "Deployment is concentrated: South Africa, Egypt and Morocco generated 80% of Africa's wind and solar power in 2024, so most national markets are too small to support manufacturing on their own.",
+    "The conditions that turn projects into industry lag: in the median African country three in four firms experience power outages, bank lending rates exceed 13% and medium- and high-tech industries make up less than a tenth of manufacturing.",
+    "The realistic near-term prizes are segments where being close to the project pays, such as installation, maintenance, structures, balance of system, off-grid distribution and after-sales, battery pack assembly and hydrogen balance-of-plant, rather than cells, wafers, stacks or turbines.",
+    "Green hydrogen can anchor industry only if part of the molecule stays at home, above all as green ammonia for domestic fertiliser, and policy should turn projects into pipelines with time-bound local content, cheaper supplier finance, reliable industrial power and pooled regional demand."
+  ],
+  "keywords": [
+    "solar photovoltaics",
+    "wind energy",
+    "green hydrogen",
+    "batteries",
+    "electric vehicles",
+    "local content",
+    "value chains",
+    "green industrial policy",
+    "industrial capture",
+    "Africa"
+  ],
+  "basedOn": [
+    "solar-photovoltaic-manufacturing-in-africa-opportunity-or-mirage",
+    "regionalizing-green-transition-minerals-for-structural-transformation",
+    "critical-minerals-and-routes-to-diversification-in-africa-renewable",
+    "critical-minerals-and-routes-to-diversification-in-africa-batteries",
+    "clean-energy-sectors-and-oil-price-uncertainty",
+    "renewable-energy-consumption-globalization-and-economic-growth-shocks",
+    "greening-manufacturing-technology-intensity-and-co2-emissions-in",
+    "dancing-on-the-grid-electricity-crises-manufacturing-energy",
+    "jobs-investments-and-exporting-the-real-effects-of-electricity-crises",
+    "too-big-to-be-ignored-how-energy-poverty-undermines-productive"
+  ]
+}
