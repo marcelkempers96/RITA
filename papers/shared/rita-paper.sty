@@ -221,9 +221,9 @@
 \newcommand{\ritachart}[8][tbp]{%
   \begin{figure}[#1]
   \captionsetup{font={sf,large,bf},labelfont={sf,normalsize,color=ritamute},labelsep=quad,justification=raggedright,singlelinecheck=false,skip=1mm}
-  {\ttfamily\scriptsize\color{ritamute}\MakeUppercase{#2}\par}\vspace{0.6mm}
-  \caption{#3}\label{#8}
-  {\sffamily\small\color{ritamute}\raggedright #4\par}\vspace{2.5mm}
+  {\ttfamily\scriptsize\color{ritamute}\MakeUppercase{#2}\par}\vspace{1.2mm}
+  \caption{#3}\label{#8}\vspace{3mm}
+  {\sffamily\small\color{ritamute}\raggedright #4\par}\vspace{4mm}
   \includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{#5}\par\vspace{1.5mm}
   {\sffamily\scriptsize\raggedright #6\par}\vspace{0.8mm}
   {\sffamily\scriptsize\color{ritamute}\raggedright Source: #7\par}
@@ -245,7 +245,7 @@
 % ---- "Key numbers and the sums behind them" box ----
 \newenvironment{ritanumbers}[1][Key numbers and the sums behind them]{\par\noindent\begin{tikzpicture}\node[fill=ritasand,inner sep=4mm,text width=\dimexpr\linewidth-8mm\relax,align=left]\bgroup{\ttfamily\scriptsize\color{ritamute}\MakeUppercase{#1}}\par\vspace{1.5mm}\footnotesize\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]}{\end{itemize}\egroup;\end{tikzpicture}\par}
 % ---- "How to read this chart" lines, used inside \ritachart's standfirst ----
-\newcommand{\ritahowto}[1]{{\ttfamily\scriptsize\color{ritamute}HOW TO READ THIS CHART}\par\vspace{0.5mm}{\footnotesize\color{ritaink}#1\par}}
+\newcommand{\ritahowto}[1]{{\ttfamily\scriptsize\color{ritamute}HOW TO READ THIS CHART}\par\vspace{1.2mm}{\fontsize{8.5}{12.5}\selectfont\color{ritaink}#1\par}}
 
 \setlength{\bibhang}{1.5em}
 \renewcommand*{\bibfont}{\small}
