@@ -313,8 +313,8 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
   .people li, .based li { display: grid; gap: 2px; }
   .based { margin-top: 12px; }
   @media (max-width: 900px) {
-    .head { grid-template-columns: 1fr; gap: 32px; align-items: start; }
-    .cover-wrap { max-width: 200px; order: -1; }
+    .head { grid-template-columns: 1fr; gap: 24px; align-items: start; margin-top: 20px; padding-bottom: 40px; }
+    .cover-wrap { max-width: 170px; order: -1; }
     .side { position: static; }
   }
   @media print {
