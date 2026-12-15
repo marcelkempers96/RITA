@@ -1,5 +1,5 @@
 // Minimal renderer for article bodies stored as plain text (Policy Insights, RITA blogs).
-// Blank line = new block. A block of "- " lines = bullet list. "## " = heading. "> " = quote. **bold**.
+// Blank line = new block. A block of "- " lines = bullet list. "## " = heading, "### " = subheading. "> " = quote. **bold**.
 // [text](url) = link. A block "![alt](src) Caption" = figure with caption.
 // URLs become links, and mentions like "Policy Insights N43-2026" link to that issue on the site.
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -30,6 +30,7 @@ export function renderBody(body: string, issueHref?: (n: number) => string | und
     const fig = block.match(/^!\[([^\]]*)\]\(([^)\s]+)\)\s*([\s\S]*)$/);
     if (fig) return `<figure><img src="${esc(fig[2])}" alt="${esc(fig[1])}" loading="lazy" decoding="async" />${fig[3].trim() ? `<figcaption>${inline(fig[3].trim().replace(/\s+/g, ' '), issueHref)}</figcaption>` : ''}</figure>`;
     if (lines.every((l) => l.startsWith('> '))) return `<blockquote>${inline(lines.map((l) => l.slice(2)).join(' '), issueHref)}</blockquote>`;
+    if (block.startsWith('### ')) return `<h3>${inline(block.slice(4), issueHref)}</h3>`;
     if (block.startsWith('## ')) return `<h2>${inline(block.slice(3), issueHref)}</h2>`;
     return `<p>${inline(lines.join(' '), issueHref)}</p>`;
   }).join('\n');

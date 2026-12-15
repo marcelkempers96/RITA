@@ -26,8 +26,24 @@ const no = studyNo(s.number);
 const kind = STUDY_KIND[s.kind] ?? 'White paper';
 const series = `RITA ${kind} No. ${no}`;
 const based = s.basedOn.map((r) => resolveRef(r, d)).filter((x) => x !== undefined);
-const html = renderBody(s.body);
-const sections = [...s.body.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
+// Contents: every "## " section and "### " subsection, with anchor ids added to the rendered headings.
+const slugify = (t: string) => t.toLowerCase().replace(/\*\*/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+type TocItem = { id: string; title: string; subs: { id: string; title: string }[] };
+const toc: TocItem[] = [];
+const ids: string[] = [];
+for (const m of s.body.matchAll(/^(#{2,3}) (.+)$/gm)) {
+  const title = m[2].replace(/\*\*/g, '').trim();
+  let id = slugify(title) || 'section';
+  while (ids.includes(id)) id += '-x';
+  ids.push(id);
+  if (m[1] === '##') toc.push({ id, title, subs: [] });
+  else if (toc.length) toc[toc.length - 1].subs.push({ id, title });
+  else toc.push({ id, title, subs: [] });
+}
+if (s.references.length > 0) toc.push({ id: 'references', title: 'References', subs: [] });
+let hi = 0;
+const html = renderBody(s.body).replace(/<(h[23])>/g, (_m, h) => `<${h} id="${ids[hi++] ?? ''}">`);
+const sections = toc;
 const minutes = Math.max(1, Math.round(wordsIn(s.body) / 230));
 // Size and page count of a PDF stored in public/, shown on the download button.
 let pdfInfo = '';
@@ -97,10 +113,22 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
   <section class="section" id="full-text">
     <div class="wrap with-aside">
       <article>
+        {sections.length > 1 && (
+          <details class="toc-top noprint">
+            <summary><span class="label">Contents</span><span class="mute small">{toc.length} sections</span></summary>
+            <ol class="nolist toc-list">
+              {toc.map((t) => (
+                <li><a href={`#${t.id}`}>{t.title}</a>
+                  {t.subs.length > 0 && <ol class="nolist toc-sub">{t.subs.map((u) => <li><a href={`#${u.id}`}>{u.title}</a></li>)}</ol>}
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
         <div class="prose study-body" set:html={html} />
         {s.references.length > 0 && (
           <div class="prose refs">
-            <h2>References</h2>
+            <h2 id="references">References</h2>
             <ul class="nolist">
               {s.references.map((r) => <li set:html={r.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/(https?:\/\/\S+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')} />)}
             </ul>
@@ -109,9 +137,15 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
       </article>
       <aside class="stack sticky side" style="--stack:24px" aria-label="About this paper">
         {sections.length > 1 && (
-          <nav class="box-paper toc" aria-label="Contents">
+          <nav class="box-paper toc toc-side" aria-label="Contents">
             <h2 class="label">Contents</h2>
-            <ol class="nolist mt-8">{sections.map((t) => <li><a href={`#${t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`}>{t}</a></li>)}</ol>
+            <ol class="nolist mt-8 toc-list">
+              {toc.map((t) => (
+                <li><a href={`#${t.id}`} data-toc={t.id}>{t.title}</a>
+                  {t.subs.length > 0 && <ol class="nolist toc-sub">{t.subs.map((u) => <li><a href={`#${u.id}`} data-toc={u.id}>{u.title}</a></li>)}</ol>}
+                </li>
+              ))}
+            </ol>
           </nav>
         )}
         <div class="box-paper">
@@ -142,6 +176,20 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
       <a class="btn btn-secondary" href="/research/white-papers">All white papers & studies →</a>
     </div>
   </section>
+
+  {sections.length > 1 && (
+    <button class="toc-fab noprint" type="button" aria-haspopup="dialog" hidden>☰ Contents</button>
+    <dialog class="toc-sheet noprint" aria-label="Contents">
+      <div class="between"><p class="label">Contents</p><button class="sheet-close" type="button" aria-label="Close">&times;</button></div>
+      <ol class="nolist toc-list mt-8">
+        {toc.map((t) => (
+          <li><a href={`#${t.id}`} data-toc={t.id}>{t.title}</a>
+            {t.subs.length > 0 && <ol class="nolist toc-sub">{t.subs.map((u) => <li><a href={`#${u.id}`} data-toc={u.id}>{u.title}</a></li>)}</ol>}
+          </li>
+        ))}
+      </ol>
+    </dialog>
+  )}
 
   <dialog class="lightbox noprint" aria-label="Figure">
     <button class="lb-close" type="button" aria-label="Close">&times;</button>
@@ -184,7 +232,29 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
     lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
     lb.addEventListener('close', () => lb.classList.remove('zoomed'));
   }
-  document.querySelectorAll('.study-body h2').forEach((h) => { h.id = (h.textContent || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
+  // Contents: highlight the section being read; on phones a floating button opens the list once the reader is in the text.
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+  const heads = [...document.querySelectorAll<HTMLElement>('.study-body h2[id], .study-body h3[id], #references')];
+  const mark = () => {
+    let cur = '';
+    for (const h of heads) { if (h.getBoundingClientRect().top < 140) cur = h.id; else break; }
+    tocLinks.forEach((a) => a.classList.toggle('on', a.dataset.toc === cur));
+    const sideOn = document.querySelector<HTMLElement>('.toc-side a.on');
+    const box = document.querySelector<HTMLElement>('.toc-side .toc-list');
+    if (sideOn && box) { const r = sideOn.offsetTop - box.offsetTop; if (r < box.scrollTop || r > box.scrollTop + box.clientHeight - 40) box.scrollTop = r - 60; }
+    const fab = document.querySelector<HTMLElement>('.toc-fab');
+    const body = document.querySelector('.study-body');
+    if (fab && body) fab.hidden = body.getBoundingClientRect().top > 0 || body.getBoundingClientRect().bottom < 200;
+  };
+  let raf = 0;
+  addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
+  mark();
+  const sheet = document.querySelector<HTMLDialogElement>('dialog.toc-sheet');
+  if (sheet) {
+    document.querySelector('.toc-fab')?.addEventListener('click', () => sheet.showModal());
+    sheet.querySelector('.sheet-close')?.addEventListener('click', () => sheet.close());
+    sheet.addEventListener('click', (e) => { if (e.target === sheet || (e.target as HTMLElement).closest('a')) sheet.close(); });
+  }
 </script>
 
 <style>
@@ -198,7 +268,6 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
   .abstract { font-size: 19px; line-height: 1.6; max-width: var(--read); }
   .findings { display: grid; gap: 14px; }
   .findings li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; border-top: 1px solid rgba(0, 0, 0, .15); padding-top: 12px; line-height: 1.45; }
-  .study-body :global(h2) { scroll-margin-top: calc(var(--header-h) + 24px); }
   .study-body :global(figure) { margin: 32px 0; }
   .study-body :global(figure img) { display: block; width: 100%; height: auto; cursor: zoom-in; background: #fff; }
   .study-body :global(figcaption) { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--mute); }
@@ -215,7 +284,29 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
   .refs ul { display: grid; gap: 10px; font-size: 15px; line-height: 1.5; }
   .refs li { padding-left: 1.5em; text-indent: -1.5em; overflow-wrap: anywhere; }
   .box-paper { background: var(--paper); padding: 24px; }
-  .toc ol { display: grid; gap: 8px; font-size: 15px; }
+  .toc-list { display: grid; gap: 8px; font-size: 15px; line-height: 1.35; }
+  .toc-sub { display: grid; gap: 6px; margin: 6px 0 2px 14px; padding-left: 10px; border-left: 1px solid var(--line); font-size: 13.5px; }
+  .toc-sub a { font-weight: 400; }
+  .toc-side .toc-list { max-height: min(56vh, 520px); overflow: auto; padding-right: 6px; }
+  .toc-list a { display: block; text-decoration: none; color: inherit; }
+  .toc-list a:hover { text-decoration: underline; }
+  .toc-list a.on { color: var(--c, var(--ink)); font-weight: 600; box-shadow: inset 3px 0 0 currentColor; padding-left: 8px; }
+  .study-body :global(h2), .study-body :global(h3), .refs h2 { scroll-margin-top: calc(var(--header-h) + 24px); }
+  .study-body :global(h3) { margin-top: 1.6em; }
+  .toc-top { display: none; margin-bottom: 32px; background: var(--paper); padding: 16px 18px; }
+  .toc-top summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; }
+  .toc-top summary::-webkit-details-marker { display: none; }
+  .toc-top summary::after { content: '+'; font-size: 22px; line-height: 1; margin-left: 12px; }
+  .toc-top[open] summary::after { content: '−'; }
+  .toc-top[open] summary { margin-bottom: 14px; }
+  .toc-fab { position: fixed; left: 16px; bottom: 16px; z-index: 40; border: 0; border-radius: 999px; padding: 12px 18px; background: var(--ink); color: #fff; font: inherit; font-size: 15px; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.25); cursor: pointer; }
+  .toc-fab[hidden] { display: none; }
+  .toc-sheet { width: min(560px, 100vw); max-width: 100vw; max-height: 78dvh; margin: auto auto 0; padding: 20px 20px 28px; border: 0; border-radius: 16px 16px 0 0; background: var(--white, #fff); color: var(--ink); }
+  .toc-sheet::backdrop { background: rgba(17, 17, 16, .5); }
+  .toc-sheet .toc-list { font-size: 16px; gap: 12px; }
+  .sheet-close { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--paper); font-size: 26px; line-height: 1; cursor: pointer; }
+  @media (min-width: 900px) { .toc-fab { display: none !important; } }
+  @media (max-width: 899px) { .toc-top { display: block; } .toc-side { display: none; } }
   .toc a, .people a, .based a { text-decoration: none; font-weight: 500; }
   .toc a:hover, .people a:hover, .based a:hover { text-decoration: underline; }
   .people, .based { display: grid; gap: 12px; }
