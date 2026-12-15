@@ -378,14 +378,22 @@ pd.set_option('display.width', 250); print(facts.round(1).to_string())
 readme = pd.DataFrame({'Productive scars: data package': [
     'RITA Study No. 03, Productive scars: What South Africa\'s electricity crises did to manufacturing, and what a green transition must repair (Avenyo and Ndubuisi, 2026).',
     'This workbook holds the data behind every chart, stat tile, country fact strip and key-numbers box in the study.',
-    'Sheet Sources lists, for each figure, the variable, unit, years, geography, source, URL and access date.',
+    'Sheets F1-F14 follow the chart file numbers in figs/ (fig-01 ... fig-14); the Sources sheet maps each to its figure number in the PDF and on the website. Sheet Sources lists, for each figure, the variable, unit, years, geography, source, URL and access date.',
     'Figures 1-11 use public data: World Bank World Development Indicators and Enterprise Surveys (api.worldbank.org) and the Our World in Data energy dataset (Ember, Energy Institute).',
     'Figures 12-14 restyle estimates published in the RITA studies cited in the paper (Ndubuisi and Avenyo, 2026a; Ndubuisi et al., 2025).',
     'Enterprise Survey values are from each country\'s latest survey; survey years differ across countries and are given in each sheet.',
     'No values are estimated, interpolated or imputed. Countries without data are left out of the charts.',
     'Charts are rebuilt with make_figs.py in the paper folder. Accessed ' + ACCESS + '.']})
+# chart file / sheet number (F#) -> figure number in the PDF (main.tex) and on the website (web.md)
+PAPER_FIG = {'Figure 1': 7, 'Figure 2': 8, 'Figure 4': 15, 'Figure 5': 3, 'Figure 6': 4, 'Figure 7': 5, 'Figure 8': 6, 'Figure 9': 9,
+             'Figure 10': 1, 'Figure 10 (employment)': 1, 'Figure 11': 10, 'Figure 12': 12, 'Figure 13': 13, 'Figure 14': 14}
+WEB_FIG = {'Figure 1': 6, 'Figure 2': 7, 'Figure 4': 13, 'Figure 5': 2, 'Figure 6': 3, 'Figure 7': 4, 'Figure 8': 5, 'Figure 9': 8,
+           'Figure 10': 1, 'Figure 10 (employment)': 1, 'Figure 11': 9, 'Figure 12': 10, 'Figure 13': 11, 'Figure 14': 12}
+srcdf = pd.DataFrame(SOURCES).rename(columns={'figure': 'sheet_and_chart_file'})
+srcdf.insert(1, 'figure_in_pdf', srcdf.sheet_and_chart_file.map(PAPER_FIG))
+srcdf.insert(2, 'figure_on_website', srcdf.sheet_and_chart_file.map(WEB_FIG))
 with pd.ExcelWriter('data/productive-scars-data.xlsx', engine='openpyxl') as xw:
     readme.to_excel(xw, sheet_name='README', index=False)
-    pd.DataFrame(SOURCES).to_excel(xw, sheet_name='Sources', index=False)
+    srcdf.to_excel(xw, sheet_name='Sources', index=False)
     for k, v in SHEETS.items(): v.to_excel(xw, sheet_name=k[:31], index=False)
 print('package written', len(SHEETS), 'sheets')

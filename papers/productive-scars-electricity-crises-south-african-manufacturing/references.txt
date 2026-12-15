@@ -5,9 +5,9 @@ Allcott, H., Collard-Wexler, A., & O’Connell, S. D. (2016). How do electricity
 Andersen, T. B., & Dalgaard, C.-J. (2013). Power outages and economic growth in Africa. Energy Economics, 38, 19–23. https://doi.org/10.1016/j.eneco.2013.02.016
 Andreoni, A., & Tregenna, F. (2020). Escaping the middle-income technology trap: A comparative analysis of industrial policies in China, Brazil and South Africa. Structural Change and Economic Dynamics, 54, 324–340. https://doi.org/10.1016/j.strueco.2020.05.008
 Arrow, K. J. (1962). The economic implications of learning by doing. Review of Economic Studies, 29(3), 155–173. https://doi.org/10.2307/2295952
+Avenyo, E. K., & Tregenna, F. (2022). Greening manufacturing: Technology intensity and carbon dioxide emissions in developing countries. Applied Energy, 324, 119726. https://doi.org/10.1016/j.apenergy.2022.119726
 Avenyo, E. K., Bell, J., & Nyamwena, J. (2024). Determinants of digital technologies’ adoption in South African manufacturing: Evidence from a firm-level survey. South African Journal of Economics, 92(2), 235–259. https://doi.org/10.1111/saje.12378
 Avenyo, E. K., Bosiu, T., & Nyamwena, J. (2023). Localisation in South Africa: Analysis of key emerging issues (CCRED Working Paper No. 2023/01). Centre for Competition, Regulation and Economic Development, University of Johannesburg. https://competition.org.za/working-papers
-Avenyo, E. K., & Tregenna, F. (2022). Greening manufacturing: Technology intensity and carbon dioxide emissions in developing countries. Applied Energy, 324, 119726. https://doi.org/10.1016/j.apenergy.2022.119726
 Baker, L., & Phillips, J. (2019). Tensions in the transition: The politics of electricity distribution in South Africa. Environment and Planning C: Politics and Space, 37(1), 177–196. https://doi.org/10.1177/2399654418778590
 Baldwin, R., & Krugman, P. (1989). Persistent trade effects of large exchange rate shocks. Quarterly Journal of Economics, 104(4), 635–654. https://doi.org/10.2307/2937860
 Ball, L. M. (2014). Long-term damage from the Great Recession in OECD countries. European Journal of Economics and Economic Policies: Intervention, 11(2), 149–160. https://doi.org/10.4337/ejeep.2014.02.02
@@ -43,6 +43,7 @@ Ndubuisi, G., & Avenyo, E. K. (2026c, September). The policy coherence trap: Sou
 Ndubuisi, G., & Avenyo, E. K. (2026d, October). Beyond load shedding: How South Africa’s electricity crisis scarred industry and deepened deindustrialisation. African Arguments. https://africanarguments.org/?p=48463
 Ndubuisi, G., Avenyo, E. K., & Asiama, R. (2025). Dancing on the grid: Electricity crises, energy vulnerability, and manufacturing jobs in South Africa. Energy Policy, 202, 114534. https://doi.org/10.1016/j.enpol.2025.114534
 Ndubuisi, G., Yuni, D. N., Urom, C., & Abid, I. (2023). Too big to be ignored: How energy poverty undermines productive efficiency. Energy Policy, 181, 113733. https://doi.org/10.1016/j.enpol.2023.113733
+Our World in Data. (2026). Energy dataset [Data set]. Global Change Data Lab. Retrieved December 15, 2026, from https://github.com/owid/energy-data
 Pegels, A. (2010). Renewable energy in South Africa: Potentials, barriers and options for support. Energy Policy, 38(9), 4945–4954. https://doi.org/10.1016/j.enpol.2010.03.077
 Pieterse, D., Gavin, E., & Kreuser, C. F. (2018). Introduction to the South African Revenue Service and National Treasury firm-level panel. South African Journal of Economics, 86(S1), 6–39. https://doi.org/10.1111/saje.12156
 Rajan, R. G., & Zingales, L. (1998). Financial dependence and growth. American Economic Review, 88(3), 559–586.
@@ -55,3 +56,5 @@ Ting, M. B., & Byrne, R. (2020). Eskom and the rise of renewables: Regime-resist
 Tregenna, F. (2009). Characterising deindustrialisation: An analysis of changes in manufacturing employment and output internationally. Cambridge Journal of Economics, 33(3), 433–466. https://doi.org/10.1093/cje/ben032
 Winkler, H. (2020). Towards a theory of just transition: A neo-Gramscian understanding of how to shift development pathways to zero poverty and zero carbon. Energy Research & Social Science, 70, 101789. https://doi.org/10.1016/j.erss.2020.101789
 Winkler, H., & Black, A. (2024). Creating employment and reducing emissions: Options for South Africa. Development Southern Africa, 41(6), 1078–1097. https://doi.org/10.1080/0376835X.2024.2380716
+World Bank. (2022). Enterprise Surveys indicators [Data set]. World Bank. Retrieved December 15, 2026, from https://www.enterprisesurveys.org/en/data
+World Bank. (2026). World Development Indicators [Data set]. World Bank. Retrieved December 15, 2026, from https://databank.worldbank.org/source/world-development-indicators
