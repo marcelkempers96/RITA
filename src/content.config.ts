@@ -170,6 +170,7 @@ const studies = defineCollection({
     references: z.array(z.string()).default([]),
     basedOn: z.array(z.string()).default([]), // publication ids
     pdf: z.string().optional(),
+    coverColour: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), // overrides the programme colour on the cover
   }),
 });
 

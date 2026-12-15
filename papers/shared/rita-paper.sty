@@ -72,6 +72,7 @@
   slug/.store in=\rita@slug, slug={},
   citation/.store in=\rita@citation, citation={},
   credits/.store in=\rita@credits, credits={},
+  colour/.store in=\rita@colour, colour={},
 }
 \newcommand{\ritasetup}[1]{\pgfkeys{/rita,#1}%
   \def\rita@progname{}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}%
@@ -79,6 +80,7 @@
   \ifdefstring{\rita@prog}{MIN}{\colorlet{ritaprog}{laterite}\def\rita@progname{Transition minerals \& value chains}}{}
   \ifdefstring{\rita@prog}{EN}{\colorlet{ritaprog}{sun}\def\rita@progname{Energy \& industry}\def\rita@coverfg{ritaink}\def\rita@logo{rita-logo-black}}{}
   \ifdefstring{\rita@prog}{INN}{\colorlet{ritaprog}{ritaink}\def\rita@progname{Innovation, firms \& work}}{}
+  \ifdefempty{\rita@colour}{}{\definecolor{ritaprog}{HTML}{\rita@colour}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}}%
   \hypersetup{pdftitle={\rita@title}, pdfauthor={\rita@authors}, pdfsubject={RITA \rita@kind\space No. \rita@number}}%
 }
 \colorlet{ritaprog}{malachite}

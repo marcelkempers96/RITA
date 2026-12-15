@@ -88,7 +88,7 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
           <a class="btn btn-secondary" href="#cite" data-open="cite" aria-haspopup="dialog">Cite</a>
         </div>
       </div>
-      <div class="cover-wrap"><StudyCover title={s.title} number={s.number} kind={s.kind} programme={code} date={s.date} authors={names} size="lg" /></div>
+      <div class="cover-wrap"><StudyCover title={s.title} number={s.number} kind={s.kind} programme={code} date={s.date} authors={names} size="lg" colour={s.coverColour} /></div>
     </div>
   </section>
 

@@ -39,7 +39,7 @@ const kinds = [...new Set(items.map((i) => i.kind))];
             {items.map((s) => (
               <li class="paper" data-kind={s.kind}>
                 <a class="cov" href={s.href} tabindex="-1" aria-hidden="true">
-                  <StudyCover title={s.title} number={s.number} kind={s.kind} programme={s.code} date={s.date} authors={s.names} />
+                  <StudyCover title={s.title} number={s.number} kind={s.kind} programme={s.code} date={s.date} authors={s.names} colour={s.coverColour} />
                 </a>
                 <div class="txt">
                   <p class="label"><span class:list={['sq', `c-${s.code}`]} aria-hidden="true"></span> {STUDY_KIND[s.kind]} {studyNo(s.number)} <span class="sep">·</span> {PROGRAMMES[s.code].name}</p>

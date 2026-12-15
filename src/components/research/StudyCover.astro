@@ -1,11 +1,11 @@
 ---
 // Printed-report style cover for a RITA white paper or study, drawn in CSS (no image needed).
 import { PROGRAMMES, STUDY_KIND, studyNo, type Code } from '../../lib/content';
-interface Props { title: string; number: number; kind: string; programme: Code; date: string; authors: string[]; size?: 'sm' | 'lg' }
-const { title, number, kind, programme, date, authors, size = 'sm' } = Astro.props;
+interface Props { title: string; number: number; kind: string; programme: Code; date: string; authors: string[]; size?: 'sm' | 'lg'; colour?: string }
+const { title, number, kind, programme, date, authors, size = 'sm', colour } = Astro.props;
 const year = date.slice(0, 4);
 ---
-<div class:list={['cover', `c-${programme}`, size]} aria-hidden="true">
+<div class:list={['cover', `c-${programme}`, size]} style={colour ? `--c:${colour};--fg:#fff` : undefined} aria-hidden="true">
   <div class="top">
     <span>RITA {STUDY_KIND[kind] ?? 'White paper'}</span>
     <span class="no">{studyNo(number)}</span>
