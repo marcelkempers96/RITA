@@ -227,12 +227,18 @@ In 2024, 91.5 per cent of Kenya's electricity came from renewables, mostly geoth
 
 \ritachart[t]{Electricity mix of the focus countries}{Kenya's grid runs on geothermal, hydro and wind; its electricity emits 85 grams of CO$_2$ per kWh, against 544 grams for Africa as a whole}{\ritahowto{Each bar splits 2024 electricity generation by source; numbers inside the bars are shares of 7 per cent or more. The bold figure on the right is the carbon intensity of electricity in grams of CO$_2$ per kilowatt-hour.}}{figs/fig-electricity-mix}{Note: ``Geothermal and other'' is other renewables excluding bioenergy (geothermal, wave and tidal); in Kenya it is geothermal generation. Carbon intensity is life-cycle emissions per kilowatt-hour generated. Shares may not sum to exactly 100 because of rounding.}{Our World in Data energy dataset, based on Ember and the Energy Institute \citep{owid2026energy}; data for 2024.}{fig:mix}
 
-\begin{ritanumbers}
-\item \textbf{Kenya's renewable share, 2024:} geothermal and other 45.2\% + hydro 23.4\% + wind 16.4\% + solar 5.0\% + bioenergy 1.5\% = 91.5\%; fossil fuels 8.5\% \citep{owid2026energy}.
-\item \textbf{Carbon intensity, 2024 (gCO$_2$/kWh):} Ethiopia 23, Uganda 59, Kenya 85, Tanzania 345, Rwanda 354, Nigeria 496, Africa 544, South Africa 717. Kenya's figure is 85 / 544 = 16 per cent of the African average.
-\item \textbf{Scale:} Kenya generated 13.3 TWh in 2024, Uganda 5.8 TWh and Rwanda 1.1 TWh, against 961.8 TWh for Africa as a whole \citep{owid2026energy}.
-\item \textbf{Price of a charge in Nairobi:} about KES 40 per kWh by day and KES 25 at night at the case firm's fast chargers, and about KES 19 per kWh for off-peak home charging under the e-mobility tariff \citep[Section 6.3.1]{kempers2026}. Electricity prices are not reported in the World Bank indicators, so no cross-country comparison is shown.
-\end{ritanumbers}
+\begin{ritasums}{l r r}{Kenya: 85 ÷ 544 = 16 per cent of the African average; renewables = geothermal and other 45.2 + hydro 23.4 + wind 16.4 + solar 5.0 + bioenergy 1.5 = 91.5 per cent, fossil fuels 8.5 \citep{owid2026energy}. Nairobi charging, KES per kWh: about 40 by day and 25 at night (case firm's fast chargers), about 19 off-peak at home \citep[Section 6.3.1]{kempers2026}; no World Bank price data for comparison.}
+\ritasumhead{2024} & \ritasumhead{Carbon intensity, gCO$_2$/kWh} & \ritasumhead{Generation, TWh} \\ \midrule
+Ethiopia & 23 & \\
+Uganda & 59 & 5.8 \\
+Kenya & 85 & 13.3 \\
+Tanzania & 345 & \\
+Rwanda & 354 & 1.1 \\
+Nigeria & 496 & \\
+South Africa & 717 & \\
+\midrule
+Africa & 544 & 961.8 \\
+\end{ritasums}
 
 A clean grid makes an electric motorcycle in Kenya a low-carbon vehicle, since each kilowatt-hour it draws carries about a sixth of the African average in emissions \citep{owid2026energy}. It does not by itself put that power within reach of riders. The gain is realised only where charging is close, quick and affordable enough to fit a working day, which is what the case study below examines.
 
@@ -292,11 +298,16 @@ The analysis identified 21 barriers (Figure~\ref{fig:salience} and Table~\ref{ta
 
 The evidence does not show that electric motorcycles are unsuited to commercial use. One rider completed 25 to 30 trips a day when batteries were available (H.Elec). It does show that \textbf{charging scarcity} anchors the lock-in system. It scored the maximum salience of 10 and was the only barrier raised by all six stakeholder groups \citep{kempers2026}. Peak-time waits ran to about four hours: ``you'll go and wait around four hours\ldots{} If there is rental, it's about 10 seconds, you exchange, and you go'' (A.Elec); ``time wasted is money lost'' (F.Elec). Electric riders lost 9 to 12 working hours a week, and a long wait cost KES 1,000 to 2,000 in earnings \citep{kempers2026}. (The thesis reports this range as a loss per waiting episode in its analysis and as a daily loss in its summary.) Growth has made it worse: ``At that time\ldots{} getting access to a rental battery\ldots{} was quite easy. Now it's quite hectic'' (C.Elec). Firm staff conceded that ``swapping is so chaotic\ldots{} It's not ideal, but it works'' (V.Firm).
 
-\begin{ritanumbers}[Waiting cost: the numbers behind the anchor barrier]
-\item \textbf{Time:} waits of about three to four hours at battery hubs at peak times; 9 to 12 working hours lost a week across the electric riders interviewed \citep{kempers2026}.
-\item \textbf{Money:} forgone earnings of KES 1,000 to 2,000 for a long wait, against a daily pay-as-you-go instalment of about KES 530 (G.Elec). Read per episode, one long wait costs 1,000 / 530 = 1.9 to 2,000 / 530 = 3.8 daily instalments; the thesis summary instead gives the range as a daily loss.
-\item \textbf{Range:} one battery gives 80 to 100 kilometres and two give about 160 kilometres; the case firm's fast chargers (dated by the thesis both to November 2025 and to early 2026) add 10 to 20 kilometres of range in under five minutes \citep[Sections 6.1.3 and 6.3.1]{kempers2026}.
-\end{ritanumbers}
+\begin{ritasums}[Waiting cost: the numbers behind the anchor barrier]{p{0.36\linewidth} p{0.58\linewidth}}{Sources: \citet{kempers2026}; range and fast chargers \citep[Sections 6.1.3 and 6.3.1]{kempers2026}, chargers dated by the thesis both to November 2025 and to early 2026. The instalment ratio reads the loss per wait; the thesis summary instead gives the range as a daily loss.}
+\ritasumhead{Item} & \ritasumhead{Value} \\ \midrule
+Peak wait at battery hubs & about 3 to 4 hours \\
+Working hours lost, electric riders & 9 to 12 a week \\
+Earnings forgone in a long wait & KES 1,000 to 2,000 \\
+Daily pay-as-you-go instalment & about KES 530 (G.Elec) \\
+Long wait in daily instalments & 1,000 ÷ 530 = 1.9 to 2,000 ÷ 530 = 3.8 \\
+Range & 80 to 100 km per battery; about 160 km with two \\
+Fast-charger top-up & 10 to 20 km in under five minutes \\
+\end{ritasums}
 
 Two further barriers stem from the same gap. Petrol's ubiquity sets the benchmark: Kenya has 4,934 retail fuel stations \citep{kempers2026}, and ``petrol stations are all over. So, I cannot run out\ldots{} not unless I don't have the cash'' (K.ICE). Electric riders stay near hubs and decline long trips: ``you cannot predict if there will be somewhere to swap'' (A.Elec). The barrier is not range, since two batteries give about 160 kilometres (J.Elec), but the spatial density of energy access. The fourth barrier, weather vulnerability, mixes a real sensitivity to water with partly misinformed fears and borders the epistemic domain.
 
@@ -354,11 +365,16 @@ The evidence does not show that electric motorcycles cost more to operate. ``The
 
 \ritachart[t]{Rider economics}{An electric motorcycle costs 2.7 times as much to buy as a new petrol one, but about a sixth as much to fuel}{\ritahowto{Left: purchase prices in Nairobi in Kenyan shillings; used petrol motorcycles sell across a range. Right: energy cost of 80 to 100 kilometres, one battery charge against three litres of petrol.}}{figs/fig-rider-economics}{Note: the energy comparison uses figures published by the case firm and the regulated pump price of KES 175 a litre, as reported in the thesis. Maintenance, finance charges, insurance and depreciation are not included.}{\citet{kempers2026}, Sections 5.2.2.1 and 6.1.3, from interviews, the case firm's published figures and Energy and Petroleum Regulatory Authority (EPRA) pump prices; 2025 to 2026.}{fig:economics}
 
-\begin{ritanumbers}
-\item \textbf{Fuel:} petrol 3 litres $\times$ KES 175 = KES 525 for 80 to 100 kilometres; electric one battery charge = KES 80. Saving KES 445, so electric costs 80 / 525 = 15 per cent of petrol \citep[Section 6.1.3]{kempers2026}. The financier's rule of thumb is about \$4 against less than \$1 per 100 kilometres (U.Fin).
-\item \textbf{Purchase:} KES 390,000 / KES 143,000 = 2.7; used petrol motorcycles cost KES 40,000 to 70,000 and deposits on electric motorcycles KES 10,000 to 50,000.
-\item \textbf{Daily cash flow:} pay-as-you-go instalments of about KES 300 to 500 a day against daily fuel savings of KES 300 to 750, as reported in the thesis (which elsewhere gives instalments of KES 530 to 850, Section 7.1.1); 66 per cent of financed riders earn more after switching, according to the financier \citep[Section 6.3.2]{kempers2026}.
-\end{ritanumbers}
+\begin{ritasums}{l r r r}{Energy for 80 to 100 km: 3 litres × KES 175 = 525 against one battery charge of KES 80, a saving of KES 445 \citep[Section 6.1.3]{kempers2026}; per 100 km from the financier (U.Fin). Instalments are given elsewhere in the thesis as KES 530 to 850 a day (Section 7.1.1); 66 per cent of financed riders earn more after switching, according to the financier \citep[Section 6.3.2]{kempers2026}.}
+\ritasumhead{KES unless stated} & \ritasumhead{Petrol} & \ritasumhead{Electric} & \ritasumhead{Electric ÷ petrol} \\ \midrule
+Energy, 80 to 100 km & 525 & 80 & 15 per cent \\
+Energy, 100 km (financier) & about \$4 & less than \$1 & \\
+New motorcycle & 143,000 & 390,000 & 2.7 \\
+Used motorcycle & 40,000 to 70,000 & & \\
+Deposit & & 10,000 to 50,000 & \\
+Daily instalment & & about 300 to 500 & \\
+Daily fuel saving & & 300 to 750 & \\
+\end{ritasums}
 
 Repair costs reveal a less visible asymmetry: petrol riders face frequent small repairs, electric riders rare but large ones. ``If I was using petrol\ldots{} with 5,000 I can manage. Electric you need 10,000, 20,000'' (C.Elec), and a replacement motor was reported at KES 60,000 (C.Elec). Mature petrol parts chains reflect increasing returns \citep{arthur1989} that a small electric fleet cannot match. Informal fuel credit adds a switching cost: ``Fuel on credit\ldots{} trust built over almost one year'' (Q.ICE). It works like the sunk costs of carbon lock-in \citep{unruh2000}, except that the sunk asset is a relationship rather than a plant.
 
@@ -583,13 +599,19 @@ Seven strategies are rated strong, seven partial and one limited, with fast char
 
 \ritachart[p]{Map: East Africa's roads and rural access}{East Africa's main roads join cities where 78 to 98 per cent of people have electricity; in the same five countries 34 to 67 per cent of rural people do}{\ritahowto{Roads as in Figure~\ref{fig:maproads}. Each country is shaded by the share of its rural population with electricity in 2024; labels give urban and rural access for the five East African electric-motorcycle markets, outlined in red. White circles are cities, with area proportional to population; blue squares are seaports.}}{figs/fig-map-roads-east-africa}{Note: shading is each country's national rural access, not access along the roads; values as in Figure~\ref{fig:urbanrural}. Natural Earth shows a generalised network of major roads, not every road, and is not a measure of road quality or density. Cities are the 43 Natural Earth populated places in the window with a maximum population estimate of 200,000 or more; named are the capitals of the focus countries, Mombasa, Dar es Salaam, Kisumu, Nakuru and Djibouti. Seaports (Mombasa, Dar es Salaam, Djibouti) from the Natural Earth ports layer. Rural access 2024: Kenya 67.1, Rwanda 65.2, Ethiopia 44.8, Uganda 44.8 and Tanzania 33.7 per cent. Lambert azimuthal equal-area projection.}{Natural Earth, 1:10m roads, populated places and ports, and 1:50m countries, version 5 \citep{naturalearth2026}; World Bank, World Development Indicators, EG.ELC.ACCS.RU.ZS and EG.ELC.ACCS.UR.ZS \citep{worldbank2026wdi}; access 2024.}{fig:maproadsea}
 
-\begin{ritanumbers}
-\item \textbf{Access gains, 2010 to 2024 (per cent of population):} Rwanda 9.7 to 72.0 (+62.3 points); Kenya 19.2 to 77.0 (+57.8); Uganda 12.1 to 55.3 (+43.2); Tanzania 14.8 to 52.4 (+37.6); Ethiopia 25.5 to 56.6 (+31.1); Nigeria 48.0 to 62.5 (+14.5) \citep{worldbank2026wdi}.
-\item \textbf{Urban against rural, 2024:} Kenya 98.1 against 67.1 (gap 31.0 points); Ethiopia 95.1 against 44.8 (50.3); Tanzania 85.2 against 33.7 (51.5); Nigeria 85.5 against 23.5 (62.0).
-\item \textbf{Above the income line:} fitted access = 48.5 $\times$ log$_{10}$(GDP per capita, 2024) + constant. Kenya, at \$1,859 per person in 2024, would be expected at 77.0 $-$ 11.1 = 65.9 per cent; Rwanda, at \$1,043, at 72.0 $-$ 18.3 = 53.7 per cent.
-\item \textbf{Still below half:} 14 of 54 African countries had electricity access below 50 per cent in 2024.
-\item \textbf{Benchmarks, 2024:} access in sub-Saharan Africa 55.1 per cent, Africa (population-weighted) 61.6, world 91.9; urban access 82.9 in sub-Saharan Africa and 97.8 in the world; rural access 35.7 and 84.9. SDG target 7.1 is universal access, 100 per cent, by 2030.
-\end{ritanumbers}
+\begin{ritasums}{l r r r r r r}{Per cent of population; gain in percentage points \citep{worldbank2026wdi}. Income fit: access = 48.5 × log$_{10}$(GDP per capita, 2024) + constant, so Kenya (\$1,859) would be expected at 77.0 $-$ 11.1 = 65.9 and Rwanda (\$1,043) at 72.0 $-$ 18.3 = 53.7 per cent. In 2024, 14 of 54 African countries were below 50 per cent; SDG target 7.1 is universal access, 100 per cent, by 2030.}
+\ritasumhead{Electricity access} & \ritasumhead{2010} & \ritasumhead{2024} & \ritasumhead{Gain} & \ritasumhead{Urban 2024} & \ritasumhead{Rural 2024} & \ritasumhead{Urban $-$ rural} \\ \midrule
+Rwanda & 9.7 & 72.0 & +62.3 & & & \\
+Kenya & 19.2 & 77.0 & +57.8 & 98.1 & 67.1 & 31.0 \\
+Uganda & 12.1 & 55.3 & +43.2 & & & \\
+Tanzania & 14.8 & 52.4 & +37.6 & 85.2 & 33.7 & 51.5 \\
+Ethiopia & 25.5 & 56.6 & +31.1 & 95.1 & 44.8 & 50.3 \\
+Nigeria & 48.0 & 62.5 & +14.5 & 85.5 & 23.5 & 62.0 \\
+\midrule
+Sub-Saharan Africa & & 55.1 & & 82.9 & 35.7 & \\
+Africa, population-weighted & & 61.6 & & & & \\
+World & & 91.9 & & 97.8 & 84.9 & \\
+\end{ritasums}
 
 
 \ritatakeaway{The case firm's moves work best where they \textbf{ride on an existing system or a real cost advantage}; charging density, downtime-tolerant finance and rules need investment and coordination beyond any one company.}
