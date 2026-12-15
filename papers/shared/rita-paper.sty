@@ -249,4 +249,64 @@
 
 \setlength{\bibhang}{1.5em}
 \renewcommand*{\bibfont}{\small}
+
+% ---- abstract page (one full, readable page) ----
+\renewcommand{\ritaabstract}[3]{%
+  \clearpage\thispagestyle{fancy}%
+  {\ttfamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number\ \textperiodcentered\ \rita@date\ \textperiodcentered\ \rita@progname}\par}
+  \vspace{5mm}{\sffamily\fontsize{24}{28}\selectfont\bfseries\raggedright \rita@title\par}
+  \ifx\rita@subtitle\empty\else\vspace{3mm}{\sffamily\fontsize{14}{18}\selectfont\color{ritaink}\raggedright \rita@subtitle\par}\fi
+  \vspace{6mm}{\sffamily\large\bfseries \rita@authors\par}\vspace{1mm}{\sffamily\small\color{ritamute}\rita@affil\par}
+  \vspace{10mm}
+  {\sffamily\bfseries\large Abstract\par}\vspace{1.5mm}{\color{ritaprog}\rule{18mm}{2pt}}\par\vspace{4mm}
+  {\sffamily\fontsize{11.5}{17.5}\selectfont\raggedright\setlength{\parskip}{0.8em}#1\par}
+  \vfill
+  {\color{ritaline}\rule{\linewidth}{0.4pt}}\par\vspace{2mm}
+  {\sffamily\small\begin{tabular}{@{}p{0.2\linewidth}@{}p{0.8\linewidth}@{}}
+    \leavevmode{\ttfamily\scriptsize\color{ritamute}KEYWORDS} & \leavevmode\raggedright\arraybackslash #2\\[1.5mm]
+    \if\relax\detokenize{#3}\relax\else\leavevmode{\ttfamily\scriptsize\color{ritamute}JEL CODES} & \leavevmode\raggedright\arraybackslash #3\\\fi
+  \end{tabular}\par}
+  \clearpage
+}
+
+% ---- key messages page ----
+% \begin{ritakeymessages}
+%   \ritamsg{Bold headline of a few words}{One or two plain sentences.}{%
+%      \ritapoint{\textbf{36\%} of sub-Saharan Africans online in 2024, up from 6\% in 2010}
+%      \ritapoint{...}}{\ritadonut{36}{online}}   % last argument optional visual, or {}
+% \end{ritakeymessages}
+\newcounter{ritamsg}
+\newenvironment{ritakeymessages}[1][Key messages]{%
+  \clearpage\thispagestyle{fancy}\setcounter{ritamsg}{0}%
+  {\sffamily\fontsize{22}{26}\selectfont\bfseries #1\par}\vspace{1.5mm}{\color{ritaprog}\rule{18mm}{2pt}}\par\vspace{5mm}%
+  \sffamily\setlength{\parskip}{0pt}}{\par\clearpage}
+\newcommand{\ritapoint}[1]{\item #1}
+\newcommand{\ritamsg}[4]{%
+  \stepcounter{ritamsg}%
+  \noindent\begin{minipage}[t]{11mm}{\fontsize{20}{20}\selectfont\bfseries\color{ritaprog}\two@digits{\value{ritamsg}}}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-11mm-\ifx\relax#4\relax0mm\else30mm\fi\relax}
+    {\fontsize{12.5}{15.5}\selectfont\bfseries\raggedright #1\par}\vspace{1.2mm}
+    {\small\raggedright #2\par}
+    \if\relax\detokenize{#3}\relax\else\vspace{1mm}{\footnotesize\begin{itemize}[leftmargin=1.1em,itemsep=0.6mm,topsep=0.5mm,label={\color{ritaprog}\rule[0.35ex]{1.1ex}{1.1ex}}]#3\end{itemize}}\fi
+  \end{minipage}%
+  \ifx\relax#4\relax\else\begin{minipage}[t]{30mm}\vspace{0pt}\hfill#4\end{minipage}\fi
+  \par\vspace{3.2mm}{\color{ritaline}\rule{\linewidth}{0.4pt}}\par\vspace{3.2mm}}
+% Small visuals for key messages.
+% \ritadonut{percent}{label}: ring filled to the percentage.
+\newcommand{\ritadonut}[2]{\begin{tikzpicture}[baseline=(c.base)]
+  \fill[ritaline] (0,0) circle (11mm); \fill[white] (0,0) circle (7.4mm);
+  \fill[ritaprog] (0,0) -- (90:11mm) arc[start angle=90,end angle={90-3.6*#1},radius=11mm] -- cycle;
+  \fill[white] (0,0) circle (7.4mm);
+  \node[font=\sffamily\bfseries\large] (c) at (0,0.6mm) {#1\%};
+  \node[font=\ttfamily\fontsize{5.5}{6.5}\selectfont,text=ritamute,align=center,text width=26mm] at (0,-14.5mm) {\MakeUppercase{#2}};
+\end{tikzpicture}}
+% \ritapair{a}{label a}{b}{label b}{unit}: two bars compared, e.g. then vs now, Africa vs Asia.
+\newcommand{\ritapair}[5]{\begin{tikzpicture}[x=1mm,y=1mm]
+  \pgfmathsetmacro{\rmax}{max(#1,#3)}
+  \fill[ritachgrey] (0,8) rectangle ({26*#1/\rmax},12.5); \node[anchor=south west,font=\sffamily\bfseries\footnotesize,inner sep=0] at (0,13.3) {#1#5};
+  \node[anchor=north west,font=\ttfamily\fontsize{5.5}{6.5}\selectfont,text=ritamute,inner sep=0] at (0,7.3) {\MakeUppercase{#2}};
+  \fill[ritaprog] (0,-6) rectangle ({26*#3/\rmax},-1.5); \node[anchor=south west,font=\sffamily\bfseries\footnotesize,inner sep=0] at (0,-0.7) {#3#5};
+  \node[anchor=north west,font=\ttfamily\fontsize{5.5}{6.5}\selectfont,text=ritamute,inner sep=0] at (0,-6.7) {\MakeUppercase{#4}};
+\end{tikzpicture}}
+\colorlet{ritachgrey}{chartgrey}
 \endinput
