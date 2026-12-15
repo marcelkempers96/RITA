@@ -291,6 +291,75 @@ src('Map: renewable share of electricity 2024', 'renewables_share_elec; country 
 num(f'MAP renewables bins {REN_BINS}: counts ' + str(pd.cut(ren.renewables_share_elec, REN_BINS, include_lowest=True).value_counts().sort_index().tolist()) + f'; missing {sorted(set(rc.AFRICA) - set(ren.iso_code))}')
 
 # =====================================================================================
+# 3c. Road network maps: Natural Earth 1:10m roads over electricity access (Africa) and rural access (East Africa)
+#     Same road layer and styling on both; the layer underneath is the impact. Natural Earth roads are a generalised
+#     network of main roads, not every road, and say nothing about road quality or density.
+# =====================================================================================
+print('fig03c road maps')
+import ritamap as rm
+R = rm.roads()   # continent == 'Africa'; in Africa the `type` field is only Major Highway / Road / Unknown, so classes use scalerank
+road_main = [a for a, s_, t_ in R if s_ <= rm.ROAD_MAIN]; road_other = [a for a, s_, t_ in R if s_ > rm.ROAD_MAIN]
+ROAD_LAYERS = [(road_other, '#8C877C', 0.3, 'OTHER ROADS (NE SCALE RANK 5-10)'), (road_main, '#2B2A27', 0.62, 'PRINCIPAL ROADS (NE SCALE RANK 3-4)')]
+rk = rm.line_km_by_country([(a, 'principal' if s_ <= rm.ROAD_MAIN else 'other') for a, s_, t_ in R])
+rk = rk.pivot_table(index='iso3', columns='key', values='km', fill_value=0).reset_index()
+rk = rk.rename(columns={'principal': 'principal_roads_km_ne', 'other': 'other_roads_km_ne'})
+num(f'ROADS NE10m Africa: {len(R)} line parts; types {pd.Series([t_ for _, _, t_ in R]).value_counts().to_dict()}; '
+    f'principal (rank<=4) {rk.principal_roads_km_ne.sum():,.0f} km, other (5-10) {rk.other_roads_km_ne.sum():,.0f} km; outside any country outline '
+    f'{rk.loc[rk.iso3 == "", ["principal_roads_km_ne", "other_roads_km_ne"]].sum().round(0).tolist()} km')
+rk = rk[rk.iso3.isin(rc.AFRICA)]
+# Map 1: roads over electricity access 2024 (same data, bins and palette as the access map, lightened)
+d1r = d1[['iso3', 'country', 'access_latest']].rename(columns={'access_latest': 'access_2024'}).merge(rk, on='iso3', how='left').fillna({'principal_roads_km_ne': 0, 'other_roads_km_ne': 0})
+d1r['below_50'] = d1r.access_2024 < 50
+LAB_R = {i: f'{rc.SHORT.get(i, d1.set_index("iso3").loc[i, "country"])}  {d1.set_index("iso3").loc[i, "access_latest"]:.0f}%' for i in FOCUS}
+rm.roads_choropleth_map(dict(zip(d1.iso3, d1.access_latest)), 'figs/fig-map-roads-access', ACC_BINS, ACC_COLS,
+                        'ACCESS TO ELECTRICITY, 2024 (% OF POPULATION)', 'NO DATA (WESTERN SAHARA)', focus=FOCUS,
+                        labels={i: (lo, la, 'left' if lo > 30 else 'right') for i, (lo, la) in LABEL_AT.items()}, label_text=LAB_R,
+                        road_layers=ROAD_LAYERS, legend_box=(0.02, 0.02, 0.38, 0.22), data=d1r)
+sheets['F-map roads and access'] = d1r
+src('Map: road network over electricity access 2024', 'Natural Earth 1:10m roads (generalised main-road network; scalerank 3-4 principal, 5-10 other), '
+    'length per country computed from the layer; access to electricity (EG.ELC.ACCS.ZS)', 'km in the Natural Earth layer; % of population', 'roads: Natural Earth 10m (current release); access 2024',
+    '54 African countries', 'Natural Earth; World Bank WDI', 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/')
+lo50 = d1r[d1r.below_50]
+num(f'ROADS x ACCESS: {len(lo50)} countries below 50% hold {lo50.principal_roads_km_ne.sum():,.0f} of {d1r.principal_roads_km_ne.sum():,.0f} km principal roads '
+    f'({lo50.principal_roads_km_ne.sum() / d1r.principal_roads_km_ne.sum() * 100:.1f}%) and {lo50.other_roads_km_ne.sum():,.0f} of {d1r.other_roads_km_ne.sum():,.0f} km other roads '
+    f'({lo50.other_roads_km_ne.sum() / d1r.other_roads_km_ne.sum() * 100:.1f}%); countries {sorted(lo50.iso3)}; focus below 50: {sorted(set(lo50.iso3) & set(FOCUS))}')
+for r in d1r[d1r.iso3.isin(FOCUS)].itertuples(): num(f'ROADS {r.iso3}: principal {r.principal_roads_km_ne:,.0f} km, other {r.other_roads_km_ne:,.0f} km (NE layer); access {r.access_2024:.1f}')
+# Map 2: East Africa zoom, roads over rural access 2024 (the Fig. urban-rural data), cities and seaports
+EA_VIEW = (25.5, 52.5, -12.0, 15.0)
+pp = rm.ne10('ne_10m_populated_places')
+cities = pd.DataFrame([dict(name=f['properties']['NAME'], adm0=f['properties']['ADM0_A3'], capital=f['properties']['ADM0CAP'], pop=f['properties']['POP_MAX'],
+                            lon=f['geometry']['coordinates'][0], lat=f['geometry']['coordinates'][1]) for f in pp['features']])
+cities = cities[(cities.lon > EA_VIEW[0]) & (cities.lon < EA_VIEW[1]) & (cities.lat > EA_VIEW[2]) & (cities.lat < EA_VIEW[3])
+                & (cities['pop'] >= 200000) & cities.adm0.isin(set(rc.AFRICA) | {'SOL'})].sort_values('pop', ascending=False).reset_index(drop=True)
+ports = rm.points('ne_10m_ports', 5); ports = ports[ports.name.isin(['Mombasa', 'Dar es Salaam', 'Djibouti'])]
+cl = cities.set_index('name')
+def city_lab(n, dx, dy, ha):
+    r_ = cl.loc[n]; return (n, r_.lon, r_.lat, r_.lon + dx, r_.lat + dy, ha)
+CITY_LABELS = [city_lab('Djibouti', 0.8, 0.5, 'left'), city_lab('Addis Ababa', 0.6, 0.6, 'left'), city_lab('Nairobi', 1.0, 0.5, 'left'),
+               city_lab('Mombasa', 1.2, -0.4, 'left'), city_lab('Dar es Salaam', -0.7, -0.9, 'right'), city_lab('Kampala', -0.6, 0.7, 'right'),
+               city_lab('Kigali', -0.9, 0.2, 'right'), city_lab('Kisumu', -0.6, -0.9, 'right'), city_lab('Nakuru', 0.6, 1.0, 'left')]
+EA = ['ETH', 'KEN', 'UGA', 'RWA', 'TZA']
+k2e = d2.set_index('iso3')
+LAB_EA = {'ETH': (44.6, 14.0, 'left'), 'KEN': (43.6, -3.6, 'left'), 'UGA': (26.3, 4.4, 'left'), 'RWA': (26.3, -4.6, 'left'), 'TZA': (26.3, -9.4, 'left')}
+gx_, gy_ = rm.laea(*np.meshgrid(np.linspace(EA_VIEW[0], EA_VIEW[1], 60), np.linspace(EA_VIEW[2], EA_VIEW[3], 60)))
+d2r = d2[['iso3', 'country', 'urban', 'rural', 'gap_pp']].merge(rk, on='iso3', how='left')
+rm.roads_choropleth_map(dict(zip(d2.iso3, d2.rural)), 'figs/fig-map-roads-east-africa', ACC_BINS, ACC_COLS, 'RURAL ACCESS TO ELECTRICITY, 2024 (%)',
+                        None, view=EA_VIEW, focus=EA, labels=LAB_EA,
+                        label_text={i: f'{rc.SHORT.get(i, k2e.loc[i, "country"])}\nurban {k2e.loc[i, "urban"]:.0f}%, rural {k2e.loc[i, "rural"]:.0f}%' for i in EA},
+                        road_layers=[(road_other, '#8C877C', 0.35, ROAD_LAYERS[0][3]), (road_main, '#2B2A27', 0.9, ROAD_LAYERS[1][3])],
+                        cities=cities, city_labels=CITY_LABELS, ports=ports, legend_box=(0.625, 0.01, 0.37, 0.195),
+                        size=(rc.W, rc.W * (gy_.max() - gy_.min()) / (gx_.max() - gx_.min())), data=d2r)
+sheets['F-map roads East Africa'] = d2r
+sheets['F-map East Africa cities'] = pd.concat([cities.assign(layer='populated place (POP_MAX >= 200,000)'),
+                                               ports[['name', 'lon', 'lat', 'scalerank', 'iso3']].assign(layer='seaport (NE ports)')], ignore_index=True)
+src('Map: East Africa road network over rural electricity access 2024', 'Natural Earth 1:10m roads (generalised), populated places (POP_MAX >= 200,000) and ports; '
+    'rural access to electricity (EG.ELC.ACCS.RU.ZS), urban access (EG.ELC.ACCS.UR.ZS)', 'km in the Natural Earth layer; people; % of rural / urban population',
+    'roads, places, ports: Natural Earth 10m (current release); access 2024', 'East Africa window 25.5-52.5E, 12S-15N', 'Natural Earth; World Bank WDI',
+    'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/')
+for i in EA: num(f'EAST AFRICA {i}: urban {k2e.loc[i, "urban"]:.1f} rural {k2e.loc[i, "rural"]:.1f} gap {k2e.loc[i, "gap_pp"]:.1f}')
+num(f'EAST AFRICA cities >=200k in window: {len(cities)}; largest {cities.head(8)[["name", "pop"]].values.tolist()}; ports {ports.name.tolist()}')
+
+# =====================================================================================
 # 4. Renewable share of electricity generation, 2024 (OWID), ranked bars
 # =====================================================================================
 print('fig04 renewables')

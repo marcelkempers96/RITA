@@ -331,3 +331,155 @@ def hub_airports(max_rank=10):
             g = g.sort_values('scalerank')
         r = g.iloc[0]; rows.append(dict(iso3=iso, name=r['name'], iata=r['iata'], lon=r['lon'], lat=r['lat'], city=cities.get(iso, ('',))[0]))
     return pd.DataFrame(rows).set_index('iso3')
+
+
+# ---------------------------------------------------------------- wave 3: road network over a choropleth (Study 02)
+ROAD_MAIN, ROAD_OTHER = 4, 10   # Natural Earth roads: scalerank <= 4 drawn as principal roads, 5-10 as other roads
+
+
+def roads(max_rank=ROAD_OTHER):
+    """Natural Earth 1:10m roads with continent == 'Africa' and scalerank <= max_rank, as a list of
+    (lon/lat array, scalerank, type). In Africa the layer's `type` is only 'Major Highway', 'Road' or 'Unknown'."""
+    out = []
+    for f in ne10('ne_10m_roads')['features']:
+        p, g = f['properties'], f['geometry']
+        if p.get('continent') != 'Africa' or g is None or p['scalerank'] > max_rank: continue
+        parts = g['coordinates'] if g['type'] == 'MultiLineString' else [g['coordinates']]
+        out += [(np.asarray(q)[:, :2], p['scalerank'], p['type']) for q in parts if len(q) > 1]
+    return out
+
+
+def _country_paths():
+    """iso3 -> list of (exterior ring Path, [hole Paths]) in lon/lat, Natural Earth 1:50m (Somaliland with Somalia)."""
+    out = {}
+    for f in ne()['features']:
+        g = f['geometry']
+        if g is None: continue
+        iso = feat_iso(f['properties']) if f['properties']['ADM0_A3'] != 'SAH' else 'ESH'
+        polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+        out.setdefault(iso, []).extend((MPath(np.asarray(p[0])), [MPath(np.asarray(h)) for h in p[1:]]) for p in polys)
+    return out
+
+
+def line_km_by_country(lines):
+    """Great-circle length (km) of line segments per country, each segment assigned to the country containing its
+    midpoint (Natural Earth 1:50m outlines; segments whose midpoint falls in no country are counted under ''). 
+    lines: list of (lon/lat array, key) -> DataFrame iso3, key, km."""
+    segs = []
+    for a, key in lines:
+        lon1, lat1, lon2, lat2 = np.radians(a[:-1, 0]), np.radians(a[:-1, 1]), np.radians(a[1:, 0]), np.radians(a[1:, 1])
+        h = np.sin((lat2 - lat1) / 2) ** 2 + np.cos(lat1) * np.cos(lat2) * np.sin((lon2 - lon1) / 2) ** 2
+        km = 2 * 6371.0088 * np.arcsin(np.sqrt(h))
+        segs.append(pd.DataFrame(dict(mx=(a[:-1, 0] + a[1:, 0]) / 2, my=(a[:-1, 1] + a[1:, 1]) / 2, km=km, key=key)))
+    s = pd.concat(segs, ignore_index=True); s['iso3'] = ''
+    xy = s[['mx', 'my']].values
+    for iso, parts in _country_paths().items():
+        todo = (s.iso3 == '').values
+        if not todo.any(): break
+        inside = np.zeros(len(s), bool)
+        for ext, holes in parts:
+            m = ext.contains_points(xy[todo])
+            for hp in holes: m &= ~hp.contains_points(xy[todo])
+            inside[np.where(todo)[0][m]] = True
+        s.loc[inside, 'iso3'] = iso
+    return s.groupby(['iso3', 'key'], as_index=False).km.sum()
+
+
+def lighten(c, f):
+    """Blend a hex colour with white (f = share of white)."""
+    import matplotlib.colors as mc
+    r = np.array(mc.to_rgb(c)); return mc.to_hex(r + (1 - r) * f)
+
+
+FOCUS_EDGE = '#B5452A'   # focus outline on road maps: red, so that it is not read as a road
+
+
+def roads_choropleth_map(values, out, bins, colours, legend_title, note_missing, view=VIEW, focus=(), labels=None,
+                         label_text=None, road_layers=(), cities=None, city_labels=None, ports=None, fade=0.35,
+                         size=None, legend_box=(0.03, 0.03, 0.36, 0.25), focus_label='FOCUS COUNTRY', data=None):
+    """Choropleth (colours lightened by `fade` so that lines on top stay legible) with road layers, cities and ports.
+    view: (lon0, lon1, lat0, lat1) window, Lambert azimuthal equal-area (centre as africa_map);
+    road_layers: list of (lines [lon/lat arrays], colour, width, legend label);
+    cities: DataFrame name, lon, lat, pop (circle area proportional to pop); city_labels: list of (text, lon, lat, tx_lon, tx_lat[, ha]);
+    ports: DataFrame name, lon, lat (drawn as anchor-like square markers);
+    labels: iso3 -> (lon, lat[, ha]) country label box with leader line; label_text: iso3 -> label text."""
+    labels, label_text, city_labels = labels or {}, label_text or {}, city_labels or []
+    cols = [lighten(c, fade) for c in colours]
+    gl, gt = np.meshgrid(np.linspace(view[0], view[1], 60), np.linspace(view[2], view[3], 60)); gx, gy = laea(gl, gt)
+    X0, X1, Y0, Y1 = gx.min(), gx.max(), gy.min(), gy.max()
+    fig, ax = plt.subplots(figsize=size or (rc.W, min(4.7, rc.W * (Y1 - Y0) / (X1 - X0))))
+    ax.set_position([0, 0, 1, 1]); ax.set_facecolor('#F3F6F7')
+
+    def colour(v):
+        if v is None or pd.isna(v): return None
+        for hi, c in zip(bins[1:], cols):
+            if v <= hi: return c
+        return cols[-1]
+    cents = {}
+    for f in ne()['features']:
+        p, g = f['properties'], f['geometry']
+        if g is None or not in_view(g): continue
+        iso = feat_iso(p); path = feat_path(g)
+        if iso in rc.AFRICA or p['ADM0_A3'] == 'SAH':
+            c = colour(values.get(iso))
+            ax.add_patch(PathPatch(path, facecolor=c or NODATA, edgecolor='white', lw=0.6, hatch=None if c else '////', zorder=2))
+            ax.add_patch(PathPatch(path, facecolor='none', edgecolor='#8D8A83', lw=0.3, zorder=2.5))
+            if iso in focus: ax.add_patch(PathPatch(path, facecolor='none', edgecolor=FOCUS_EDGE, lw=1.3, zorder=4.2))
+            if p['ADM0_A3'] != 'SOL': cents[iso] = laea(p['LABEL_X'], p['LABEL_Y'])
+        else:
+            ax.add_patch(PathPatch(path, facecolor='#E7E5E0', edgecolor='white', lw=0.4, zorder=1))
+    from matplotlib.collections import LineCollection
+    tol = 0.0015 * (X1 - X0)   # drop vertices closer than this to the last kept one (invisible at print size; keeps the PDF small)
+    for lines, c, w, _ in road_layers:
+        segs = []
+        for ln in lines:
+            x, y = laea(ln[:, 0], ln[:, 1]); keep = [0]
+            for i in range(1, len(x) - 1):
+                if np.hypot(x[i] - x[keep[-1]], y[i] - y[keep[-1]]) >= tol: keep.append(i)
+            keep.append(len(x) - 1); segs.append(np.column_stack([x[keep], y[keep]]))
+        ax.add_collection(LineCollection(segs, colors=c, linewidths=w, zorder=3 + w / 10, capstyle='round', joinstyle='round'))
+    kc = None
+    if cities is not None and len(cities):
+        kc = 160 / cities['pop'].max(); x, y = laea(cities.lon.values, cities.lat.values)
+        ax.scatter(x, y, s=cities['pop'].values * kc + 4, facecolor='white', edgecolor=rc.INK, lw=0.7, zorder=5, alpha=0.95)
+    if ports is not None and len(ports):
+        x, y = laea(ports.lon.values, ports.lat.values)
+        ax.scatter(x, y, s=26, marker='s', facecolor='#2F5F8A', edgecolor='white', lw=0.7, zorder=5.5)
+    for iso, pos in labels.items():
+        tx, ty = laea(*pos[:2]); x, y = cents[iso]; ha = pos[2] if len(pos) > 2 else ('left' if tx > x else 'right')
+        ax.annotate(label_text.get(iso, iso), (x, y), xytext=(tx, ty), textcoords='data', fontsize=7.2, fontweight='bold', color=rc.INK,
+                    ha=ha, va='center', zorder=7, linespacing=1.15, bbox=dict(facecolor='white', edgecolor='none', pad=0.9, alpha=0.92),
+                    arrowprops=dict(arrowstyle='-', color=rc.INK, lw=0.6, shrinkA=0, shrinkB=1))
+    for pl in city_labels:
+        text, lon, lat, tlon, tlat = pl[:5]; x, y = laea(lon, lat); tx, ty = laea(tlon, tlat)
+        ha = pl[5] if len(pl) > 5 else ('left' if tx > x else 'right')
+        ax.annotate(text, (x, y), xytext=(tx, ty), textcoords='data', fontsize=6.7, fontstyle='italic', color='#2B2A27', ha=ha, va='center',
+                    zorder=6.5, bbox=dict(facecolor='white', edgecolor='none', pad=0.4, alpha=0.8),
+                    arrowprops=dict(arrowstyle='-', color='#5A5852', lw=0.45, shrinkA=0, shrinkB=1.5) if (tx, ty) != (x, y) else None)
+    ax.set_xlim(X0, X1); ax.set_ylim(Y0, Y1); ax.set_aspect('equal', adjustable='datalim'); ax.set_xticks([]); ax.set_yticks([])
+    for s_ in ax.spines.values(): s_.set_visible(False)
+    # legend panel, bottom left: colour bar, then layer keys
+    lax = ax.inset_axes(list(legend_box)); lax.set_xlim(0, 1); lax.set_ylim(0, 1); lax.axis('off')
+    lax.add_patch(Rectangle((-0.03, -0.03), 1.04, 1.06, facecolor='white', edgecolor='none', alpha=0.85))
+    lax.text(0.0, 0.97, legend_title, family=rc.MONO, fontsize=6.2, color=rc.MUTE, va='top')
+    n = len(cols); w_ = 0.94 / n
+    for i, c in enumerate(cols): lax.add_patch(Rectangle((i * w_, 0.70), w_, 0.12, facecolor=c, edgecolor='white', lw=0.6))
+    for i, b in enumerate(bins): lax.text(i * w_, 0.64, f'{b:g}', ha='center', va='top', fontsize=6.4, color=rc.INK)
+    nrow = len(road_layers) + bool(focus) + (cities is not None and len(cities) > 0) + (ports is not None and len(ports) > 0) + bool(note_missing)
+    yk, st = 0.46, min(0.13, 0.46 / max(nrow, 1))
+    for _, c, w, lab in road_layers:
+        lax.plot([0.0, 0.07], [yk, yk], color=c, lw=w * 1.2); lax.text(0.10, yk, lab, fontsize=6.0, family=rc.MONO, color=rc.MUTE, va='center'); yk -= st
+    if focus:
+        lax.add_patch(Rectangle((0.0, yk - st * 0.35), 0.07, st * 0.7, facecolor='none', edgecolor=FOCUS_EDGE, lw=1.3))
+        lax.text(0.10, yk, focus_label, fontsize=6.0, family=rc.MONO, color=rc.MUTE, va='center'); yk -= st
+    if kc is not None:
+        lax.scatter([0.035], [yk], s=1e6 * kc + 4, facecolor='white', edgecolor=rc.INK, lw=0.7)
+        lax.text(0.10, yk, 'CITY, AREA BY POPULATION (1 MILLION)', fontsize=6.0, family=rc.MONO, color=rc.MUTE, va='center'); yk -= st
+    if ports is not None and len(ports):
+        lax.scatter([0.035], [yk], s=26, marker='s', facecolor='#2F5F8A', edgecolor='white', lw=0.7)
+        lax.text(0.10, yk, 'SEAPORT', fontsize=6.0, family=rc.MONO, color=rc.MUTE, va='center'); yk -= st
+    if note_missing:
+        lax.add_patch(Rectangle((0.0, yk - st * 0.35), 0.07, st * 0.7, facecolor=NODATA, hatch='////', edgecolor='white'))
+        lax.text(0.10, yk, note_missing, fontsize=6.0, family=rc.MONO, color=rc.MUTE, va='center')
+    if data is None: data = pd.DataFrame([{'iso3': k, 'value': v} for k, v in values.items()])
+    rc.save(fig, data, out)

@@ -30,6 +30,20 @@ gdp missing 2024: ['ERI', 'SSD']
 countries poorer than KEN with higher access: ['COM', 'STP', 'SEN']
 MAP access bins [0, 25, 50, 75, 90, 100]: counts [7, 7, 23, 6, 11]
 MAP renewables bins [0, 10, 25, 50, 75, 90, 100]: counts [10, 13, 10, 4, 5, 8]; missing ['CAF', 'COM', 'LSO', 'STP']
+ROADS NE10m Africa: 6761 line parts; types {'Unknown': 3973, 'Road': 2580, 'Major Highway': 208}; principal (rank<=4) 147,985 km, other (5-10) 270,530 km; outside any country outline [188.0, 258.0] km
+ROADS x ACCESS: 14 countries below 50% hold 38,792 of 147,733 km principal roads (26.3%) and 65,803 of 269,244 km other roads (24.4%); countries ['BDI', 'BFA', 'CAF', 'COD', 'GNB', 'LBR', 'MDG', 'MLI', 'MOZ', 'MWI', 'NER', 'SLE', 'SSD', 'TCD']; focus below 50: []
+ROADS ETH: principal 5,627 km, other 10,231 km (NE layer); access 56.6
+ROADS KEN: principal 5,236 km, other 7,356 km (NE layer); access 77.0
+ROADS NGA: principal 5,856 km, other 13,871 km (NE layer); access 62.5
+ROADS RWA: principal 434 km, other 548 km (NE layer); access 72.0
+ROADS TZA: principal 6,615 km, other 9,266 km (NE layer); access 52.4
+ROADS UGA: principal 2,411 km, other 3,690 km (NE layer); access 55.3
+EAST AFRICA ETH: urban 95.1 rural 44.8 gap 50.3
+EAST AFRICA KEN: urban 98.1 rural 67.1 gap 31.0
+EAST AFRICA UGA: urban 78.3 rural 44.8 gap 33.5
+EAST AFRICA RWA: urban 88.0 rural 65.2 gap 22.8
+EAST AFRICA TZA: urban 85.2 rural 33.7 gap 51.5
+EAST AFRICA cities >=200k in window: 43; largest [['Addis Ababa', 3100000], ['Nairobi', 3010000], ['Dar es Salaam', 2930000], ['Kampala', 1420000], ['Lubumbashi', 1352000], ['Mogadishu', 1100000], ['Djibouti', 923000], ['Mombasa', 882000]]; ports ['Djibouti', 'Mombasa', 'Dar es Salaam']
 renewables KEN: 91.5% ; carbon intensity 85 g/kWh
 renewables UGA: 97.1% ; carbon intensity 59 g/kWh
 renewables RWA: 49.6% ; carbon intensity 354 g/kWh
