@@ -8,6 +8,7 @@ import StudyCover from './StudyCover.astro';
 import { getCollection } from 'astro:content';
 import { load, resolveRef, PROGRAMMES, STUDY_KIND, studyNo, url, monthYear, type Study, type Code } from '../../lib/content';
 import { renderBody, wordsIn } from '../../lib/richtext';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 
 interface Props { study: Study; review?: boolean }
 const { study, review = false } = Astro.props;
@@ -28,6 +29,15 @@ const based = s.basedOn.map((r) => resolveRef(r, d)).filter((x) => x !== undefin
 const html = renderBody(s.body);
 const sections = [...s.body.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
 const minutes = Math.max(1, Math.round(wordsIn(s.body) / 230));
+// Size and page count of a PDF stored in public/, shown on the download button.
+let pdfInfo = '';
+if (s.pdf && !/^https?:/.test(s.pdf)) {
+  const f = `public${s.pdf}`;
+  if (existsSync(f)) {
+    const pages = (readFileSync(f, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    pdfInfo = ` · ${pages ? `${pages} pages, ` : ''}${(statSync(f).size / 1048576).toFixed(1)} MB`;
+  }
+}
 const surname = (n: string) => n.split(' ').slice(-1)[0];
 const citeAuthors = names.map(surname);
 const pageUrl = new URL(url.study(study.id), Astro.site).toString();
@@ -56,7 +66,7 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
         <p class="label mt-16 meta">{series} <span class="sep">·</span> {monthYear(s.date)} <span class="sep">·</span> {minutes} min read</p>
         <div class="row mt-32 actions">
           {s.pdf
-            ? <a class="btn" href={s.pdf} target="_blank" rel="noopener" data-track="pdf-download" data-track-label={study.id}>Download PDF ↗</a>
+            ? <a class="btn" href={s.pdf} {...(/^https?:/.test(s.pdf) ? { target: '_blank', rel: 'noopener' } : { download: '' })} data-track="pdf-download" data-track-label={study.id}>Download PDF{pdfInfo}</a>
             : <button class="btn" type="button" data-print data-track="pdf-download" data-track-label={study.id}>Download PDF</button>}
           <a class="btn btn-secondary" href="#full-text">Read online ↓</a>
           <a class="btn btn-secondary" href="#cite" data-open="cite" aria-haspopup="dialog">Cite</a>

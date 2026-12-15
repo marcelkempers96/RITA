@@ -1,0 +1,158 @@
+% RITA White Paper / Study house style. Usage in each paper:
+%   \documentclass[11pt,a4paper]{article}
+%   \usepackage{../shared/rita-paper}
+%   \ritasetup{kind=White Paper, number=01, programme=IND, date=December 2026,
+%     title={...}, subtitle={...}, authors={...}, affiliations={...}, slug=...}
+%   \begin{document} \ritacover \ritaabstract{...}{keywords}{JEL} ... \end{document}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{rita-paper}[2026/12/15 RITA white paper style]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{mathptmx}
+\RequirePackage[scaled=0.92]{helvet}
+\RequirePackage[a4paper,top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\RequirePackage{microtype}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.misc}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage{booktabs,threeparttable,tabularx,array,multirow}
+\RequirePackage[style=apa,backend=biber,natbib=true,uniquename=false]{biblatex}
+\RequirePackage[british]{babel}
+\DeclareLanguageMapping{british}{british-apa}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{enumitem}
+\RequirePackage[font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false]{caption}
+\RequirePackage{setspace}
+\RequirePackage{pgfkeys}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{xurl}
+
+% ---- colours (RITA brand) ----
+\definecolor{ritaink}{HTML}{111110}
+\definecolor{ritapaper}{HTML}{F6F5F2}
+\definecolor{ritasand}{HTML}{E9E1D3}
+\definecolor{ritamute}{HTML}{6B6963}
+\definecolor{ritaline}{HTML}{DCDAD4}
+\definecolor{malachite}{HTML}{1D6B55}
+\definecolor{laterite}{HTML}{C2502A}
+\definecolor{sun}{HTML}{E2A93B}
+\definecolor{chartblue}{HTML}{4A6C8C}
+\definecolor{chartgrey}{HTML}{B9B6AE}
+
+% ---- metadata ----
+\pgfkeys{/rita/.is family, /rita,
+  kind/.store in=\rita@kind, kind=White Paper,
+  number/.store in=\rita@number, number=00,
+  programme/.store in=\rita@prog, programme=IND,
+  date/.store in=\rita@date, date=December 2026,
+  title/.store in=\rita@title, title={},
+  subtitle/.store in=\rita@subtitle, subtitle={},
+  authors/.store in=\rita@authors, authors={},
+  affiliations/.store in=\rita@affil, affiliations={},
+  shorttitle/.store in=\rita@short, shorttitle={},
+  slug/.store in=\rita@slug, slug={},
+  citation/.store in=\rita@citation, citation={},
+}
+\newcommand{\ritasetup}[1]{\pgfkeys{/rita,#1}%
+  \def\rita@progname{}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}%
+  \ifnum\pdfstrcmp{\rita@prog}{IND}=0 \colorlet{ritaprog}{malachite}\def\rita@progname{Green industrialisation \& policy}\fi
+  \ifnum\pdfstrcmp{\rita@prog}{MIN}=0 \colorlet{ritaprog}{laterite}\def\rita@progname{Transition minerals \& value chains}\fi
+  \ifnum\pdfstrcmp{\rita@prog}{EN}=0  \colorlet{ritaprog}{sun}\def\rita@progname{Energy \& industry}\def\rita@coverfg{ritaink}\def\rita@logo{rita-logo-black}\fi
+  \ifnum\pdfstrcmp{\rita@prog}{INN}=0 \colorlet{ritaprog}{ritaink}\def\rita@progname{Innovation, firms \& work}\fi
+  \hypersetup{pdftitle={\rita@title}, pdfauthor={\rita@authors}, pdfsubject={RITA \rita@kind\space No. \rita@number}}%
+}
+\colorlet{ritaprog}{malachite}
+\newcommand{\ritalogopath}{../shared/}
+
+% ---- headings ----
+\renewcommand{\familydefault}{\rmdefault}
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ritaink}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ritaink}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{ritaink}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+\setlist{itemsep=0.2em,topsep=0.3em}
+
+% ---- running header/footer ----
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number}}
+\fancyhead[R]{\sffamily\scriptsize\color{ritamute}\rita@short}
+\fancyfoot[L]{\sffamily\scriptsize\color{ritamute}Research Institute for Transitions in Africa \textbar\ ritafrica.org}
+\fancyfoot[R]{\sffamily\scriptsize\color{ritaink}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\sffamily\scriptsize\thepage}}
+
+% ---- cover ----
+\newcommand{\ritacover}{%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ritaprog] (current page.south west) rectangle (current page.north east);
+    % logo
+    \node[anchor=north west,inner sep=0] at ($(current page.north west)+(22mm,-22mm)$)
+      {\includegraphics[height=15mm]{\ritalogopath\rita@logo}};
+    \node[anchor=north east,inner sep=0,text=\rita@coverfg,align=right,font=\sffamily\footnotesize]
+      at ($(current page.north east)+(-22mm,-23mm)$) {\MakeUppercase{RITA \rita@kind}\\[1mm]{\fontsize{34}{34}\selectfont\bfseries \rita@number}};
+    % motif
+    \foreach \w/\op [count=\i] in {38/0.2,62/0.2,84/0.55,54/0.2,92/0.2,70/0.2,46/0.2} {
+      \fill[\rita@coverfg,opacity=\op]
+        ($(current page.north west)+(22mm,-62mm-\i*5.2mm)$) rectangle ++(\w*1.66mm,2.2mm);
+    }
+    % title block
+    \node[anchor=north west,inner sep=0,text width=166mm,text=\rita@coverfg,align=left]
+      at ($(current page.north west)+(22mm,-118mm)$) {%
+        {\sffamily\fontsize{28}{32}\selectfont\bfseries \rita@title\par}
+        \ifx\rita@subtitle\empty\else\vspace{6mm}{\sffamily\fontsize{15}{19}\selectfont \rita@subtitle\par}\fi
+        \vspace{12mm}{\sffamily\fontsize{13}{17}\selectfont \rita@authors\par}};
+    % footer band
+    \draw[\rita@coverfg,line width=0.6pt] ($(current page.south west)+(22mm,40mm)$) -- ($(current page.south east)+(-22mm,40mm)$);
+    \node[anchor=north west,inner sep=0,text=\rita@coverfg,align=left,font=\sffamily\small]
+      at ($(current page.south west)+(22mm,36mm)$) {\MakeUppercase{\rita@progname}\\[1mm]\rita@date};
+    \node[anchor=north east,inner sep=0,text=\rita@coverfg,align=right,font=\sffamily\small]
+      at ($(current page.south east)+(-22mm,36mm)$) {Research Institute for Transitions in Africa\\[1mm]ritafrica.org};
+  \end{tikzpicture}%
+  \null\clearpage
+  % inside cover: imprint
+  \thispagestyle{empty}
+  \vspace*{\fill}
+  {\small\sffamily
+  \includegraphics[height=8mm]{\ritalogopath rita-logo-black}\par\vspace{6mm}
+  \textbf{RITA \rita@kind\ No.\ \rita@number}\par
+  \rita@title\par\vspace{3mm}
+  \rita@authors\par\vspace{2mm}
+  {\color{ritamute}\rita@affil}\par\vspace{6mm}
+  \textbf{Suggested citation}\par \rita@citation\par\vspace{6mm}
+  \textbf{About RITA}\par The Research Institute for Transitions in Africa (RITA) is an independent research institute working on green industrialisation, transition minerals, energy and industry, and innovation, firms and work in Africa. RITA white papers and studies bring the institute's research together on one question for policymakers, firms and researchers.\par\vspace{6mm}
+  \textbf{Disclaimer}\par The views expressed are those of the authors and do not necessarily represent those of the organisations with which they are affiliated or of RITA's partners and funders.\par\vspace{6mm}
+  {\color{ritamute}\textcopyright\ 2026 the authors. Published by RITA under a Creative Commons Attribution 4.0 International licence (CC BY 4.0). Online version: ritafrica.org/research/white-papers/\rita@slug}\par}
+  \clearpage
+}
+
+% ---- abstract page ----
+\newcommand{\ritaabstract}[3]{%
+  {\sffamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number\ \textbar\ \rita@date}\par}
+  \vspace{2mm}{\sffamily\LARGE\bfseries\raggedright \rita@title\par}
+  \ifx\rita@subtitle\empty\else\vspace{2mm}{\sffamily\large\raggedright \rita@subtitle\par}\fi
+  \vspace{4mm}{\sffamily \rita@authors\par}{\small\color{ritamute}\rita@affil\par}
+  \vspace{6mm}
+  \colorbox{ritapaper}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{2mm}
+    {\sffamily\bfseries\small ABSTRACT}\par\vspace{1mm}\small #1\par\vspace{2mm}
+    {\small\textbf{Keywords:} #2}\par
+    \if\relax\detokenize{#3}\relax\else{\small\textbf{JEL codes:} #3}\par\fi\vspace{1mm}}}
+  \par\vspace{4mm}
+}
+
+% key-messages box
+\newenvironment{ritakeybox}[1][Key messages]{\par\noindent\begin{tikzpicture}\node[fill=ritasand,inner sep=4mm,text width=\dimexpr\linewidth-8mm\relax,align=left]\bgroup{\sffamily\bfseries\small\MakeUppercase{#1}}\par\vspace{1mm}\small}{\egroup;\end{tikzpicture}\par}
+
+\setlength{\bibhang}{1.5em}
+\renewcommand*{\bibfont}{\small}
+\endinput

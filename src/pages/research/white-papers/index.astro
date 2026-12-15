@@ -48,7 +48,7 @@ const kinds = [...new Set(items.map((i) => i.kind))];
                   <p class="abs mt-16">{s.abstract}</p>
                   <div class="row mt-24">
                     <a class="btn btn-sm" href={s.href}>Read online →</a>
-                    <a class="btn btn-sm btn-secondary" href={s.pdf ?? `${s.href}#pdf`} {...(s.pdf ? { target: '_blank', rel: 'noopener' } : {})} data-track="pdf-download" data-track-label={s.id}>Download PDF</a>
+                    <a class="btn btn-sm btn-secondary" href={s.pdf ?? `${s.href}#pdf`} {...(s.pdf ? (/^https?:/.test(s.pdf) ? { target: '_blank', rel: 'noopener' } : { download: '' }) : {})} data-track="pdf-download" data-track-label={s.id}>Download PDF</a>
                   </div>
                 </div>
               </li>
