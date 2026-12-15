@@ -81,7 +81,7 @@
   \ifdefstring{\rita@prog}{EN}{\colorlet{ritaprog}{sun}\def\rita@progname{Energy \& industry}\def\rita@coverfg{ritaink}\def\rita@logo{rita-logo-black}}{}
   \ifdefstring{\rita@prog}{INN}{\colorlet{ritaprog}{ritaink}\def\rita@progname{Innovation, firms \& work}}{}
   \ifdefempty{\rita@colour}{}{\definecolor{ritaprog}{HTML}{\rita@colour}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}}%
-  \hypersetup{pdftitle={\rita@title}, pdfauthor={\rita@authors}, pdfsubject={RITA \rita@kind\space No. \rita@number}}%
+  \hypersetup{pdftitle={\rita@title}, pdfauthor={RITA Research Team}, pdfsubject={RITA \rita@kind\space No. \rita@number}}%
 }
 \colorlet{ritaprog}{malachite}
 
@@ -130,7 +130,7 @@
       at ($(current page.north west)+(22mm,-118mm)$) {%
         {\sffamily\fontsize{28}{32}\selectfont\bfseries \rita@title\par}
         \ifx\rita@subtitle\empty\else\vspace{6mm}{\sffamily\fontsize{15}{19}\selectfont \rita@subtitle\par}\fi
-        \vspace{12mm}{\sffamily\fontsize{13}{17}\selectfont \rita@authors\par}};
+        \vspace{12mm}{\sffamily\fontsize{13}{17}\selectfont Written by \rita@authors\par}};
     % footer band
     \draw[\rita@coverfg,line width=0.6pt] ($(current page.south west)+(22mm,40mm)$) -- ($(current page.south east)+(-22mm,40mm)$);
     \node[anchor=north west,inner sep=0,text=\rita@coverfg,align=left,font=\sffamily\small]
@@ -146,12 +146,11 @@
   \includegraphics[height=8mm]{\ritalogopath rita-logo-black}\par\vspace{6mm}
   \textbf{RITA \rita@kind\ No.\ \rita@number}\par
   \rita@title\par\vspace{3mm}
-  \rita@authors\par\vspace{2mm}
-  {\color{ritamute}\rita@affil}\par\vspace{6mm}
+  Written by \rita@authors\par\vspace{6mm}
   \textbf{Suggested citation}\par \rita@citation\par\vspace{6mm}
   \textbf{About RITA}\par The Research Institute for Transitions in Africa (RITA) is an independent research institute working on green industrialisation, transition minerals, energy and industry, and innovation, firms and work in Africa. RITA white papers and studies bring the institute's research together on one question for policymakers, firms and researchers.\par\vspace{6mm}
-  \textbf{Disclaimer}\par The views expressed are those of the authors and do not necessarily represent those of the organisations with which they are affiliated or of RITA's partners and funders.\par\vspace{6mm}
-  {\color{ritamute}\textcopyright\ 2026 the authors. Published by RITA under a Creative Commons Attribution 4.0 International licence (CC BY 4.0). Online version: ritafrica.org/research/white-papers/\rita@slug}\par}
+  \textbf{Disclaimer}\par The views expressed are those of the research team and do not necessarily represent those of RITA's partners and funders.\par\vspace{6mm}
+  {\color{ritamute}\textcopyright\ 2026 RITA. Published by RITA under a Creative Commons Attribution 4.0 International licence (CC BY 4.0). Online version: ritafrica.org/research/white-papers/\rita@slug}\par}
   \clearpage
   \ritacredits
   \ritacontents
@@ -165,11 +164,11 @@
   {\color{ritaprog}\rule{18mm}{2pt}}\par\vspace{9mm}
   {\sffamily\small
   \rita@credit{Publication}{\textbf{RITA \rita@kind\ No.\ \rita@number}, \rita@date\newline \rita@title}
-  \rita@credit{Authors}{\textbf{\rita@authors}\newline {\color{ritamute}\rita@affil}}
+  \rita@credit{Written by}{\textbf{The research team at RITA}}
   \rita@credit{Programme}{\rita@progname}
-  \rita@credit{Research and writing}{The authors}
+  \rita@credit{Research and writing}{The research team at RITA}
   \rita@credit{Data and charts}{Original RITA analysis of public data. Every chart names its source; the main sources are the World Bank World Development Indicators and Enterprise Surveys and Our World in Data. The data and code behind each chart are available from RITA on request.}
-  \rita@credit{Editing and production}{Marcel Kempers}
+  \rita@credit{Editing and production}{RITA}
   \rita@credit{Design and typesetting}{RITA house style, set in IBM Plex Sans and IBM Plex Mono}
   \ifx\rita@credits\empty\else\rita@credits\fi
   \rita@credit{Contact}{Research Institute for Transitions in Africa\newline ritafrica.org}
@@ -207,7 +206,7 @@
   {\sffamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number\ \textbar\ \rita@date}\par}
   \vspace{2mm}{\sffamily\LARGE\bfseries\raggedright \rita@title\par}
   \ifx\rita@subtitle\empty\else\vspace{2mm}{\sffamily\large\raggedright \rita@subtitle\par}\fi
-  \vspace{4mm}{\sffamily \rita@authors\par}{\small\color{ritamute}\rita@affil\par}
+  \vspace{4mm}{\sffamily Written by \rita@authors\par}
   \vspace{6mm}
   \colorbox{ritapaper}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{2mm}
     {\sffamily\bfseries\small ABSTRACT}\par\vspace{1mm}\small #1\par\vspace{2mm}
@@ -260,7 +259,7 @@
   {\ttfamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number\ \textperiodcentered\ \rita@date\ \textperiodcentered\ \rita@progname}\par}
   \vspace{5mm}{\sffamily\fontsize{24}{28}\selectfont\bfseries\raggedright \rita@title\par}
   \ifx\rita@subtitle\empty\else\vspace{3mm}{\sffamily\fontsize{14}{18}\selectfont\color{ritaink}\raggedright \rita@subtitle\par}\fi
-  \vspace{6mm}{\sffamily\large\bfseries \rita@authors\par}\vspace{1mm}{\sffamily\small\color{ritamute}\rita@affil\par}
+  \vspace{6mm}{\sffamily\large\bfseries Written by \rita@authors\par}
   \vspace{10mm}
   {\sffamily\bfseries\large Abstract\par}\vspace{1.5mm}{\color{ritaprog}\rule{18mm}{2pt}}\par\vspace{4mm}
   \setbox0=\vbox{\hsize=\linewidth\sffamily\fontsize{11.5}{17.5}\selectfont\raggedright\setlength{\parskip}{0.8em}#1\par}%

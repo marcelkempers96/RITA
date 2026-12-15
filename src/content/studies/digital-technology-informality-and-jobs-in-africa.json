@@ -3,11 +3,7 @@
   "number": 3,
   "kind": "study",
   "programme": "INN",
-  "authors": [
-    "elvis-korku-avenyo",
-    "gideon-ndubuisi",
-    "marcel-kempers"
-  ],
+  "authors": [],
   "date": "2026-12",
   "keywords": [
     "digital technology",
@@ -124,5 +120,6 @@
     "technology-capability-and-industrialization-in-africa"
   ],
   "pdf": "/white-papers/digital-technology-informality-and-jobs-in-africa.pdf",
-  "status": "draft"
+  "status": "draft",
+  "byline": "The research team at RITA"
 }

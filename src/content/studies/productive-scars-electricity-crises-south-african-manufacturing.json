@@ -3,11 +3,7 @@
   "number": 1,
   "kind": "study",
   "programme": "EN",
-  "authors": [
-    "elvis-korku-avenyo",
-    "gideon-ndubuisi",
-    "marcel-kempers"
-  ],
+  "authors": [],
   "date": "2026-12",
   "keywords": [
     "electricity crises",
@@ -100,5 +96,6 @@
     "too-big-to-be-ignored-how-energy-poverty-undermines-productive"
   ],
   "pdf": "/white-papers/productive-scars-electricity-crises-south-african-manufacturing.pdf",
-  "status": "draft"
+  "status": "draft",
+  "byline": "The research team at RITA"
 }

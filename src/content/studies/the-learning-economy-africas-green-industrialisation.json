@@ -3,11 +3,7 @@
   "number": 1,
   "kind": "white-paper",
   "programme": "IND",
-  "authors": [
-    "gideon-ndubuisi",
-    "elvis-korku-avenyo",
-    "marcel-kempers"
-  ],
+  "authors": [],
   "date": "2026-12",
   "keywords": [
     "green industrialisation",
@@ -113,5 +109,6 @@
     "learning-to-innovate-in-urban-informal-enterprises-of-ghana"
   ],
   "pdf": "/white-papers/the-learning-economy-africas-green-industrialisation.pdf",
-  "status": "draft"
+  "status": "draft",
+  "byline": "The research team at RITA"
 }

@@ -3,11 +3,7 @@
   "number": 2,
   "kind": "white-paper",
   "programme": "MIN",
-  "authors": [
-    "gideon-ndubuisi",
-    "elvis-korku-avenyo",
-    "marcel-kempers"
-  ],
+  "authors": [],
   "date": "2026-12",
   "keywords": [
     "transition minerals",
@@ -107,5 +103,6 @@
     "critical-minerals-and-routes-to-diversification-in-africa-batteries"
   ],
   "pdf": "/white-papers/from-geology-to-value-chains-africas-transition-minerals.pdf",
-  "status": "draft"
+  "status": "draft",
+  "byline": "The research team at RITA"
 }

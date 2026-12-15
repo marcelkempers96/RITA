@@ -3,11 +3,7 @@
   "number": "03",
   "kind": "study",
   "programme": "INN",
-  "authors": [
-    "elvis-korku-avenyo",
-    "gideon-ndubuisi",
-    "marcel-kempers"
-  ],
+  "authors": [],
   "date": "2026-12",
   "basedOn": [
     "determinants-of-digital-technologies-adoption-in-south-african",

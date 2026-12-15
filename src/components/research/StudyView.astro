@@ -55,13 +55,13 @@ if (s.pdf && !/^https?:/.test(s.pdf)) {
   }
 }
 const surname = (n: string) => n.split(' ').slice(-1)[0];
-const citeAuthors = names.map(surname);
+const citeAuthors = s.authors.length ? names.map(surname) : ['RITA Research Team'];
 const pageUrl = new URL(url.study(study.id), Astro.site).toString();
 ---
 <Base title={s.seoTitle ?? s.title} description={s.seoDescription ?? s.abstract.slice(0, 155).replace(/\s\S*$/, '…')} ogType="article"
   image={s.socialImage} noindex={review}
   jsonLd={{ '@context': 'https://schema.org', '@type': 'Report', name: s.title, reportNumber: series, abstract: s.abstract,
-    author: names.map((name) => ({ '@type': 'Person', name })), keywords: s.keywords.join(', '), datePublished: s.date,
+    author: s.authors.length ? names.map((name) => ({ '@type': 'Person', name })) : [{ '@type': 'Organization', name: 'RITA Research Team' }], keywords: s.keywords.join(', '), datePublished: s.date,
     publisher: { '@type': 'ResearchOrganization', name: 'Research Institute for Transitions in Africa' } }}>
   {!review && <span hidden data-pagefind-filter="type">Research</span>}
   {review && (
@@ -149,7 +149,7 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
           </nav>
         )}
         <div class="box-paper">
-          <h2 class="label">Authors</h2>
+          <h2 class="label">Written by</h2>
           <ul class="nolist people mt-8">
             {authors.map((a) => (
               <li>{a.listed ? <a href={url.person(a.id)}>{a.name}</a> : <span>{a.name}</span>}{a.role && <span class="mute small">{a.role}</span>}</li>

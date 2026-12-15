@@ -3,11 +3,7 @@
   "number": 4,
   "kind": "white-paper",
   "programme": "IND",
-  "authors": [
-    "gideon-ndubuisi",
-    "elvis-korku-avenyo",
-    "marcel-kempers"
-  ],
+  "authors": [],
   "date": "2026-12",
   "keywords": [
     "green industrialisation",
@@ -124,5 +120,6 @@
     "trust-and-r-and-d-investment-evidence-from-oecd-countries"
   ],
   "pdf": "/white-papers/who-builds-africas-green-industry-private-sector-and-finance.pdf",
-  "status": "draft"
+  "status": "draft",
+  "byline": "The research team at RITA"
 }

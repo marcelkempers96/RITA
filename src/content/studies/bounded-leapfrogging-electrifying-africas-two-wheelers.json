@@ -3,10 +3,7 @@
   "number": 2,
   "kind": "study",
   "programme": "INN",
-  "authors": [
-    "marcel-kempers",
-    "gideon-ndubuisi"
-  ],
+  "authors": [],
   "date": "2026-12",
   "keywords": [
     "electric mobility",
@@ -93,5 +90,6 @@
   ],
   "pdf": "/white-papers/bounded-leapfrogging-electrifying-africas-two-wheelers.pdf",
   "status": "draft",
-  "coverColour": "#4A6C8C"
+  "coverColour": "#4A6C8C",
+  "byline": "The research team at RITA"
 }
