@@ -143,6 +143,12 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
     </div>
   </section>
 
+  <dialog class="lightbox noprint" aria-label="Figure">
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <div class="lb-scroll"><img alt="" /></div>
+    <p class="lb-cap"></p>
+  </dialog>
+
   <CiteModal item={{ id: study.id, title: s.title, authors: citeAuthors, year: Number(s.date.slice(0, 4)), outlet: series, type: 'report', url: pageUrl }} />
 </Base>
 
@@ -152,6 +158,32 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
   document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', go));
   if (location.hash === '#pdf') setTimeout(go, 400);
   // Anchor ids for the section headings, so the contents list can link to them.
+  // Figures: click to open full screen; click the image again to zoom in; × or Esc to close.
+  const lb = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (lb) {
+    const img = lb.querySelector('img')!, cap = lb.querySelector('.lb-cap')!, sc = lb.querySelector<HTMLElement>('.lb-scroll')!;
+    const close = () => { lb.close(); lb.classList.remove('zoomed'); };
+    document.querySelectorAll<HTMLImageElement>('.study-body figure img').forEach((el) => {
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', 'Enlarge figure');
+      const open = () => {
+        img.src = el.currentSrc || el.src; img.alt = el.alt;
+        cap.textContent = el.closest('figure')?.querySelector('figcaption')?.textContent || '';
+        lb.classList.remove('zoomed'); lb.showModal(); sc.scrollTo(0, 0);
+      };
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    img.addEventListener('click', (e) => {
+      const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      lb.classList.toggle('zoomed');
+      if (lb.classList.contains('zoomed')) requestAnimationFrame(() => { sc.scrollLeft = fx * sc.scrollWidth - sc.clientWidth / 2; sc.scrollTop = fy * sc.scrollHeight - sc.clientHeight / 2; });
+    });
+    lb.querySelector('.lb-close')!.addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    lb.addEventListener('close', () => lb.classList.remove('zoomed'));
+  }
   document.querySelectorAll('.study-body h2').forEach((h) => { h.id = (h.textContent || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
 </script>
 
@@ -167,6 +199,18 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
   .findings { display: grid; gap: 14px; }
   .findings li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; border-top: 1px solid rgba(0, 0, 0, .15); padding-top: 12px; line-height: 1.45; }
   .study-body :global(h2) { scroll-margin-top: calc(var(--header-h) + 24px); }
+  .study-body :global(figure) { margin: 32px 0; }
+  .study-body :global(figure img) { display: block; width: 100%; height: auto; cursor: zoom-in; background: #fff; }
+  .study-body :global(figcaption) { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--mute); }
+  .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(17, 17, 16, .94); color: #fff; }
+  .lightbox[open] { display: flex; flex-direction: column; }
+  .lightbox::backdrop { background: rgba(17, 17, 16, .94); }
+  .lb-scroll { flex: 1; min-height: 0; overflow: auto; display: flex; padding: 56px 12px 8px; overscroll-behavior: contain; }
+  .lb-scroll img { margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; cursor: zoom-in; }
+  .lightbox.zoomed .lb-scroll img { max-width: none; max-height: none; width: max(250%, 1400px); cursor: zoom-out; }
+  .lb-cap { margin: 0; padding: 10px 16px 18px; font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, .8); max-height: 22dvh; overflow: auto; }
+  .lb-close { position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; z-index: 1; }
+  .lb-close:hover, .lb-close:focus-visible { background: rgba(255, 255, 255, .28); }
   .refs { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--line); }
   .refs ul { display: grid; gap: 10px; font-size: 15px; line-height: 1.5; }
   .refs li { padding-left: 1.5em; text-indent: -1.5em; overflow-wrap: anywhere; }
@@ -194,6 +238,8 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
     :global(.with-aside) { display: block; }
     .findings { margin-top: 16px; }
     .prose { max-width: none; font-size: 11pt; }
+    .study-body :global(figure) { break-inside: avoid; }
+    .study-body :global(figcaption) { font-size: 8.5pt; }
     .study-body :global(h2) { break-after: avoid; }
     .refs a { color: inherit; text-decoration: none; }
     .cover-wrap :global(.cover) { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none; }
