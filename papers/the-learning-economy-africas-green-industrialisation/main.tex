@@ -149,12 +149,17 @@ Cross-country data are consistent with the first case, though they cannot prove 
 
 \ritachart{Skills without industrial demand}{In 34 of 45 African countries, people with advanced education are more likely to be unemployed than people with basic education}{\ritahowto{Grey dot: unemployment rate among people with basic education. Red dot: among people with advanced education. Labels read basic | advanced. Latest year between 2015 and 2024 in which both rates exist, shown after each country.}}{figs/unemployment-education}{Advanced education is short-cycle tertiary or higher (ISCED 5 to 8); basic education is primary or lower secondary. The opposite pattern holds in 11 countries, including South Africa, Botswana and Eswatini. South Africa's basic-education rate (39.3\%) is the highest in the chart; the source does not document a cause.}{World Bank, World Development Indicators, indicators SL.UEM.ADVN.ZS and SL.UEM.BASC.ZS, from the International Labour Organization \citep{wdi2026}; accessed December 2026.}{fig:unemp}
 
-\begin{ritanumbers}
-\item \textbf{Enrolment:} median gross tertiary enrolment rose from 2.8\% (first year with data, 2000 to 2005) to 10.4\% (latest, 2018 to 2025) in 27 countries. Morocco 10.1\% to 48.2\%; Ghana 5.4\% to 21.3\%; Kenya 2.8\% to 10.4\%.
-\item \textbf{Enrolment and manufacturing together:} 23 of the 27 countries also have manufacturing data for 2000 and for 2022 to 2025 (Figure~\ref{fig:mva}). In 19 of the 23, enrolment rose while manufacturing's share of GDP fell.
-\item \textbf{Graduate unemployment:} the advanced-education rate exceeds the basic-education rate in 34 of 45 countries and is at least twice as high in 20. Medians: 10.6\% (advanced) and 4.7\% (basic).
-\item \textbf{Focus countries:} Nigeria 9.2\% vs 1.7\% (2024); Ethiopia 10.6\% vs 4.5\% (2021); Kenya 7.7\% vs 3.8\% (2022); Morocco 25.9\% vs 13.1\% (2022); Ghana 5.7\% vs 3.3\% (2024). South Africa is the exception at 12.8\% vs 39.3\% (2024), the highest basic-education rate in the chart.
-\end{ritanumbers}
+\begin{ritasums}{l r r r r r}{Per cent. Enrolment: gross tertiary, first year with data (2000 to 2005) and latest (2018 to 2025); median of 27 countries. In 19 of the 23 of them with manufacturing data (Figure~\ref{fig:mva}) enrolment rose while manufacturing's share of GDP fell. Unemp.: unemployment rate by education, median of 45 countries; advanced above basic in 34, at least twice as high in 20. Year refers to unemployment.}
+\ritasumhead{} & \ritasumhead{Enrolled, first} & \ritasumhead{Enrolled, latest} & \ritasumhead{Unemp., advanced} & \ritasumhead{Unemp., basic} & \ritasumhead{Year} \\ \midrule
+Median & 2.8 & 10.4 & 10.6 & 4.7 & \\
+\midrule
+Morocco & 10.1 & 48.2 & 25.9 & 13.1 & 2022 \\
+Ghana & 5.4 & 21.3 & 5.7 & 3.3 & 2024 \\
+Kenya & 2.8 & 10.4 & 7.7 & 3.8 & 2022 \\
+Nigeria & & & 9.2 & 1.7 & 2024 \\
+Ethiopia & & & 10.6 & 4.5 & 2021 \\
+South Africa & & & 12.8 & 39.3 & 2024 \\
+\end{ritasums}
 
 The pivotal move is to distinguish a constraint from a \textbf{learning-economy failure}. A constraint limits production at a point in time; it becomes a learning-economy failure only if its consequences reproduce it. Take two countries that each train several hundred solar technicians in the same year. In the first, the government also tenders rooftop and mini-grid projects with phased requirements for local installation, maintenance and component assembly. Domestic firms hire the technicians, meet recurring inverter failures and dust, adapt mounting systems and maintenance routines, and the fixes are written into the next tenders and curricula. Skill shortages are real but temporary, because production absorbs the skills and generates the experience the next cohort learns from. In the second country, projects are negotiated one by one with foreign contractors who bring their own crews and import complete systems. The technicians find little work, firms see no reason to invest in training or adaptation, and training institutions get no feedback from production. The next cohort learns the same curriculum for a market that still does not exist. Skills without a productive home are reproduced by their own consequences.
 
@@ -339,12 +344,18 @@ Most African economies remain far from that technology-intensive end of manufact
 
 \ritachart{Capability content of manufacturing}{Medium- and high-tech industries make up a median 9.4\% of manufacturing value added in 34 African countries, against 39.8\% in seven Asian economies}{\ritahowto{Each bar is the share of medium- and high-technology industries (such as chemicals, machinery, electrical equipment and vehicles) in manufacturing value added, latest year. Focus countries and Asian comparators in full colour; other African countries in pale tints of their region.}}{figs/mht-share}{Latest year 2024, except Libya (2021). * Value unchanged in the source since 2015, so probably carried forward rather than newly measured: 15 African countries, including Nigeria, Ethiopia and Ghana, and China. South Africa's series stays at 24.4\% from 2015 to 2019 (carried forward) and then falls to 11.3\% in 2020, which suggests a break in the source series. Madagascar's 0.9\% is the lowest value; cause not documented.}{UNIDO Competitive Industrial Performance data via the World Bank's World Development Indicators, indicator NV.MNF.TECH.ZS.UN \citep{unidocip2026, wdi2026}; accessed December 2026.}{fig:mht}
 
-\begin{ritanumbers}
-\item \textbf{Medians:} 9.4\% across 34 African countries; 39.8\% across seven Asian economies (India 45.4\%, Malaysia 44.8\%, China 41.5\%, Vietnam 39.8\%, Thailand 33.7\%, Indonesia 32.2\%, Bangladesh 8.1\%).
-\item \textbf{African countries above 30\%:} Morocco 36.5\%, Tunisia 34.5\% and Nigeria 33.4\% (the last unchanged since 2015).
-\item \textbf{Other focus countries:} Kenya 16.4\%, Ethiopia 16.1\%*, South Africa 12.9\%, Ghana 10.8\%* (2024).
-\item \textbf{Why we do not plot emissions against these shares:} for the 32 African countries with both values in 2022, the rank correlation between the medium- and high-tech share and CO\textsubscript{2} per unit of GDP \citep{owidco22026} is 0.26. That is weak and not negative. Raw cross-country comparisons mix differences in energy mix, income and resource rents, so the relationship is better judged from studies that model it, such as \citet{avenyotregenna2022}.
-\end{ritanumbers}
+\begin{ritasums}{l r l r}{Per cent of manufacturing value added; African focus countries 2024. * Unchanged in the source since 2015. Rank correlation with CO\textsubscript{2} per unit of GDP (32 African countries, 2022; \citealp{owidco22026}): 0.26, weak and not negative; for modelled evidence see \citet{avenyotregenna2022}.}
+\ritasumhead{Africa} & \ritasumhead{Share} & \ritasumhead{Asia} & \ritasumhead{Share} \\ \midrule
+Median (34) & 9.4 & Median (7) & 39.8 \\
+\midrule
+Morocco & 36.5 & India & 45.4 \\
+Tunisia & 34.5 & Malaysia & 44.8 \\
+Nigeria & 33.4* & China & 41.5 \\
+Kenya & 16.4 & Vietnam & 39.8 \\
+Ethiopia & 16.1* & Thailand & 33.7 \\
+South Africa & 12.9 & Indonesia & 32.2 \\
+Ghana & 10.8* & Bangladesh & 8.1 \\
+\end{ritasums}
 
 \ritachart[p]{Map: income}{GDP per person is below US\$2,000 in 28 of 52 African countries; only Mauritius and Seychelles exceed US\$10,000}{\ritahowto{Each country is shaded by GDP per person in 2025, in current US dollars; classes double or more from one to the next (a logarithmic scale), and darker blue means higher income. The six focus countries are outlined in black and labelled with their value. Hatched countries have no value for 2025; circles mark small island states (Cabo Verde, S\~ao Tom\'e and Pr\'incipe, Comoros, Seychelles and Mauritius) whose territory is too small to see at this scale.}}{figs/map-gdp-per-capita}{52 African countries, all for 2025. Classes: 1 country below US\$500 (Burundi, US\$234), 11 from US\$500 to 1,000, 16 from 1,000 to 2,000, 15 from 2,000 to 5,000, 7 from 5,000 to 10,000 and 2 above 10,000 (Mauritius US\$12,991 and Seychelles US\$19,449); median US\$1,916. Focus countries: South Africa US\$6,598, Morocco 4,672, Ghana 3,257, Kenya 2,363, Nigeria 1,224 and Ethiopia 933. Eritrea and South Sudan have no value for 2025, and Western Sahara has none; Somaliland is shown with Somalia, as in the World Bank data. Current US dollars at market exchange rates, so the values move with exchange rates and are not adjusted for price levels. Lambert azimuthal equal-area projection. Borders are shown as drawn by Natural Earth and imply no judgement on their legal status.}{World Bank, World Development Indicators, indicator NY.GDP.PCAP.CD \citep{wdi2026}; country boundaries from Natural Earth, 1:50m \citep{naturalearth2026}; accessed December 2026.}{fig:mapgdp}
 
@@ -364,11 +375,20 @@ Manufacturing's share of GDP is lower than in 2000 in 26 of 38 African countries
 
 \ritachart[p]{Map: manufacturing share}{Manufacturing exceeds 15\% of GDP in only four African countries; across the Sahel from Mauritania to Chad, and in Ethiopia, it is 7.5\% or less}{\ritahowto{Each country is shaded by manufacturing value added as a share of GDP in its latest year (2022 to 2025); darker purple means a larger share. The six focus countries are outlined in black and labelled with their value. Hatched countries have no value for 2022 to 2025; circles mark small island states (Cabo Verde, S\~ao Tom\'e and Pr\'incipe, Comoros, Seychelles and Mauritius) whose territory is too small to see at this scale.}}{figs/map-mva}{47 African countries with a value for 2022 to 2025 (Figure~\ref{fig:mva} shows the 38 of them that also have a value for 2000); latest year 2025 for 33 countries, 2024 for 11 and 2022 or 2023 for 3. Classes: 4 countries below 5\%, 13 from 5 to 7.5\%, 7 from 7.5 to 10\%, 9 from 10 to 12.5\%, 10 from 12.5 to 15\% and 4 above 15\% (highest Eswatini, 28.1\%). Congo, Eritrea, Liberia, Libya, Somalia, South Sudan and Sudan have no value for 2022 to 2025, and Western Sahara has none; Somaliland is shown with Somalia, as in the World Bank data. Lambert azimuthal equal-area projection, so country areas are comparable. Borders are shown as drawn by Natural Earth and imply no judgement on their legal status.}{World Bank, World Development Indicators, indicator NV.IND.MANF.ZS \citep{wdi2026}; country boundaries from Natural Earth, 1:50m \citep{naturalearth2026}; accessed December 2026.}{fig:mapmva}
 
-\begin{ritanumbers}
-\item \textbf{Manufacturing share:} lower than in 2000 in 26 of 38 countries; median 10.1\% (2000) and 9.1\% (latest). Sub-Saharan Africa aggregate 17.5\% (1995) and 9.9\% (2024); Vietnam 18.8\% (2005) and 24.3\%; Bangladesh 15.9\% (1995) and 21.9\% (2024).
-\item \textbf{Imports against exports:} manufactures are a larger share of imports than of exports in 37 of 44 countries; medians 55.6\% and 10.9\%.
-\item \textbf{Focus countries (imports / exports):} Ethiopia 69.2\% / 9.2\% (2023); Ghana 58.0\% / 5.8\%; Nigeria 52.5\% / 6.1\%; Kenya 58.3\% / 29.7\%; South Africa 62.1\% / 38.3\%; Morocco 68.8\% / 82.7\% (all 2025 unless shown).
-\end{ritanumbers}
+\begin{ritasums}{l r r r r}{Per cent. GDP start: 2000 for the median (38 countries, 26 now lower), 1995 for Sub-Saharan Africa and Bangladesh, 2005 for Vietnam; latest 2024 where stated. Trade: 44 countries, imports above exports in 37; 2025 except Ethiopia (2023).}
+\ritasumhead{} & \ritasumhead{\% GDP, start} & \ritasumhead{\% GDP, latest} & \ritasumhead{\% of imports} & \ritasumhead{\% of exports} \\ \midrule
+Median & 10.1 & 9.1 & 55.6 & 10.9 \\
+Sub-Saharan Africa & 17.5 & 9.9 & & \\
+Vietnam & 18.8 & 24.3 & & \\
+Bangladesh & 15.9 & 21.9 & & \\
+\midrule
+Ethiopia & & & 69.2 & 9.2 \\
+Ghana & & & 58.0 & 5.8 \\
+Nigeria & & & 52.5 & 6.1 \\
+Kenya & & & 58.3 & 29.7 \\
+South Africa & & & 62.1 & 38.3 \\
+Morocco & & & 68.8 & 82.7 \\
+\end{ritasums}
 
 \subsection{Firm learning through markets and value chains}
 
@@ -403,11 +423,11 @@ That market is growing fast from a low base. Solar and wind generation in Africa
 
 \ritachart{Green demand}{Africa's solar and wind generation rose five-fold between 2015 and 2024, to 64 TWh, yet still supplies 6.7\% of its electricity}{Annual electricity generation from solar and wind in Africa, TWh, 2010 to 2024. South Africa (29.4 TWh), Egypt (12.2 TWh) and Morocco (9.5 TWh) produced 80\% of the 2024 total.}{figs/solar-wind-africa}{Africa is the Our World in Data continental aggregate. The data measure generation, not where the equipment was made. South Africa alone produced 46\% of the 2024 total.}{Our World in Data energy dataset, based on Ember and the Energy Institute Statistical Review of World Energy \citep{owidenergy2026}; accessed December 2026.}{fig:solarwind}
 
-\begin{ritanumbers}
-\item \textbf{2015:} 12.2 TWh (solar 3.25 + wind 8.98), 1.5\% of Africa's electricity generation.
-\item \textbf{2024:} 64.0 TWh (solar 35.65 + wind 28.31), 6.7\% of 961.8 TWh generated. Growth: 64.0 / 12.2 = 5.2 times.
-\item \textbf{Concentration in 2024:} South Africa 29.4 + Egypt 12.2 + Morocco 9.5 = 51.1 TWh, or about 80\% of the 64.0 TWh summed over countries. Kenya is next with 2.8 TWh.
-\end{ritanumbers}
+\begin{ritasums}{l r r r r}{Share = per cent of Africa's electricity generation (961.8 TWh in 2024). Growth 2015 to 2024: 64.0 $\div$ 12.2 = 5.2 times. In 2024 South Africa 29.4 + Egypt 12.2 + Morocco 9.5 = 51.1 TWh, about 80\% of the 64.0 TWh summed over countries; Kenya next with 2.8 TWh.}
+\ritasumhead{Africa} & \ritasumhead{Solar, TWh} & \ritasumhead{Wind, TWh} & \ritasumhead{Total, TWh} & \ritasumhead{Share, \%} \\ \midrule
+2015 & 3.25 & 8.98 & 12.2 & 1.5 \\
+2024 & 35.65 & 28.31 & 64.0 & 6.7 \\
+\end{ritasums}
 
 \begin{table}[htbp]
 \centering
