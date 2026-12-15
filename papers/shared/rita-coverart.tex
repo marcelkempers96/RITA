@@ -1,0 +1,150 @@
+% RITA cover line art: one quiet scene per paper, thin lines in the cover foreground colour,
+% one filled accent shape, a few small dots. Drawn in millimetres in a 166 x 92 mm box whose
+% origin is the left end of the ground line. Selected with \ritasetup{coverart=<name>}.
+\tikzset{
+  ra/.style={draw=\rita@coverfg, line width=0.55pt, line cap=round, line join=round},
+  rafaint/.style={draw=\rita@coverfg, line width=0.4pt, draw opacity=0.45, line cap=round},
+  raacc/.style={fill=ritaaccent, draw=none},
+}
+\newcommand{\rita@stars}[1]{\foreach \sx/\sy in {#1}{\fill[\rita@coverfg, opacity=0.7] (\sx,\sy) circle (0.35);}}
+\newcommand{\rita@ground}{\draw[ra] (0,0) -- (166,0);}
+
+% ---- White Paper 01: the learning economy (steps of capability, a learning curve, a sapling) ----
+\newcommand{\rita@art@learning}{%
+  \rita@ground
+  \foreach \r in {26,36,46}{\draw[rafaint] (118,0) ++(180:\r) arc (180:0:\r);}
+  % five rising steps
+  \draw[ra] (36,0) -- (36,8) -- (52,8) -- (52,16) -- (68,16) -- (68,24) -- (84,24) -- (84,32) -- (100,32) -- (100,40) -- (118,40) -- (118,0);
+  % learning curve with nodes
+  \draw[ra, dash pattern=on 1.2pt off 1.6pt] (8,4) .. controls (40,6) and (60,30) .. (102,62) .. controls (116,72) and (130,78) .. (150,80);
+  \foreach \px/\py in {28/6.6, 66/31, 102/62, 150/80}{\draw[ra, fill=ritaprog] (\px,\py) circle (1.3);}
+  % sapling on the top step
+  \draw[ra] (109,40) -- (109,54);
+  \fill[raacc] (109,50) .. controls (101,52) and (99,59) .. (100,62) .. controls (106,61) and (109,56) .. (109,50);
+  \fill[raacc] (109,46) .. controls (117,47) and (120,53) .. (119,57) .. controls (113,56) and (109,52) .. (109,46);
+  \rita@stars{14/60, 30/80, 58/86, 140/52, 160/34, 86/74}
+}
+
+% ---- White Paper 02: transition minerals (mountains with strata, a crystal, a rail line to the coast) ----
+\newcommand{\rita@art@minerals}{%
+  \rita@ground
+  \draw[ra] (6,0) -- (38,44) -- (58,22) -- (80,58) -- (112,0);
+  \draw[ra] (46,0) -- (58,22);
+  \foreach \yy/\a/\b in {12/71.5/101.2, 24/63.5/92.4, 36/72.5/84.5}{\draw[rafaint] (\a,\yy) -- (\b,\yy);}
+  \foreach \yy/\a/\b in {10/13.3/50.6, 22/22/42.5}{\draw[rafaint] (\a,\yy) -- (\b,\yy);}
+  % crystal (accent)
+  \begin{scope}[shift={(132,58)}]
+    \fill[raacc] (0,9) -- (6,4) -- (6,-5) -- (0,-10) -- (-6,-5) -- (-6,4) -- cycle;
+    \draw[draw=ritaprog, line width=0.5pt] (0,9) -- (0,-10) (-6,4) -- (0,0) -- (6,4) (-6,-5) -- (0,0) -- (6,-5);
+    \foreach \a in {30,90,150,210,270,330}{\draw[rafaint] (\a:14) -- (\a:18);}
+  \end{scope}
+  % rail line towards the right edge
+  \draw[ra] (112,3) -- (166,3) (112,6.5) -- (166,6.5);
+  \foreach \tx in {115,121,...,163}{\draw[ra] (\tx,1.8) -- (\tx,7.7);}
+  \draw[ra] (150,9) rectangle (164,17); \draw[ra] (152,17) -- (152,9) (162,17) -- (162,9);
+  \rita@stars{20/70, 50/84, 98/80, 116/34, 158/40, 8/56}
+}
+
+% ---- White Paper 03: sun, wind and hydrogen (turbines, panels, a molecule, the sun) ----
+\newcommand{\rita@art@energy}{%
+  \rita@ground
+  \fill[raacc] (138,66) circle (9);
+  \foreach \r in {14,20}{\draw[rafaint] (138,66) circle (\r);}
+  % two turbines
+  \foreach \tx/\th/\rot in {22/54/10, 46/38/55}{%
+    \draw[ra] (\tx-1.1,0) -- (\tx-0.4,\th) -- (\tx+0.4,\th) -- (\tx+1.1,0);
+    \draw[ra] (\tx,\th) circle (1.4);
+    \foreach \b in {0,120,240}{\draw[ra] (\tx,\th) ++(\rot+\b:1.4) -- ++(\rot+\b:0.30*\th) -- ++(\rot+\b+165:3) -- (\tx,\th);}
+  }
+  % solar panels
+  \foreach \px in {70,92}{%
+    \draw[ra] (\px,9) -- (\px+18,9) -- (\px+14,19) -- (\px-4,19) -- cycle;
+    \draw[ra] (\px+2,9) -- (\px-2,19) (\px+6,9) -- (\px+2,19) (\px+10,9) -- (\px+6,19) (\px+14,9) -- (\px+10,19);
+    \draw[ra] (\px+1,14) -- (\px+16,14);
+    \draw[ra] (\px+9,9) -- (\px+9,0);
+  }
+  % hydrogen molecule
+  \draw[ra] (128,22) -- (148,30);
+  \draw[ra, fill=ritaprog] (128,22) circle (4.5); \draw[ra, fill=ritaprog] (148,30) circle (4.5);
+  \node[text=\rita@coverfg, font=\sffamily\scriptsize] at (128,22) {H}; \node[text=\rita@coverfg, font=\sffamily\scriptsize] at (148,30) {H};
+  \rita@stars{10/80, 36/86, 66/70, 100/84, 160/54, 112/46}
+}
+
+% ---- White Paper 04: who builds (a crane lifting a block, a factory, stacks of capital) ----
+\newcommand{\rita@art@builds}{%
+  \rita@ground
+  % crane
+  \draw[ra] (28,0) -- (28,74) (34,0) -- (34,74);
+  \foreach \yy in {0,8,...,64}{\draw[ra] (28,\yy) -- (34,\yy+8);}
+  \draw[ra] (10,74) -- (104,74) (10,78) -- (104,78) (31,78) -- (31,86) -- (10,78) (31,86) -- (104,78);
+  \draw[ra] (10,74) rectangle (18,68);
+  \draw[ra] (88,74) -- (88,48);
+  \fill[raacc] (80,48) rectangle (96,36);
+  % factory with sawtooth roof
+  \draw[ra] (100,0) -- (100,18) -- (110,26) -- (110,18) -- (120,26) -- (120,18) -- (130,26) -- (130,18) -- (130,0);
+  \draw[ra] (124,26) -- (124,40) -- (128,40) -- (128,23);
+  \foreach \wx in {104,114}{\draw[ra] (\wx,6) rectangle ++(6,6);}
+  % stacks of coins
+  \foreach \cx/\n in {142/3, 152/5, 162/7}{\foreach \k in {1,...,\n}{\draw[ra] (\cx,\k*2.4) ellipse (3.6 and 1.1);}}
+  \rita@stars{50/86, 66/62, 120/70, 140/84, 158/60, 16/52}
+}
+
+% ---- Study 01: productive scars (a pylon and lines, a factory, an interrupted signal, a bolt) ----
+\newcommand{\rita@art@scars}{%
+  \rita@ground
+  % pylon
+  \draw[ra] (26,0) -- (34,62) -- (42,0) (29,22) -- (39,22) (31,40) -- (37,40) (26,0) -- (39,22) -- (31,40) -- (36,54);
+  \draw[ra] (42,0) -- (29,22) -- (37,40) -- (32,54);
+  \draw[ra] (22,54) -- (46,54) (25,62) -- (43,62);
+  % sagging wires to the right
+  \foreach \yy in {54,62}{\draw[ra] (46,\yy) .. controls (80,\yy-14) and (110,\yy-14) .. (150,\yy-4);}
+  % interrupted signal (load shedding)
+  \draw[ra] (6,80) -- (40,80) -- (40,70) -- (56,70) -- (56,80) -- (84,80) -- (84,66) -- (94,66) -- (94,80) -- (114,80) -- (114,72) -- (132,72) -- (132,80) -- (160,80);
+  % factory
+  \draw[ra] (112,0) -- (112,20) -- (150,20) -- (150,0) (120,20) -- (120,34) -- (126,34) -- (126,20);
+  \foreach \wx in {116,128,140}{\draw[ra] (\wx,6) rectangle ++(6,7);}
+  % bolt (accent)
+  \fill[raacc] (72,46) -- (64,30) -- (70,30) -- (66,16) -- (79,36) -- (72,36) -- (77,46) -- cycle;
+  \rita@stars{14/68, 60/88, 100/88, 156/36, 142/90, 98/30}
+}
+
+% ---- Study 02: bounded leapfrogging (a road to the horizon, a motorcycle, a charger) ----
+\newcommand{\rita@art@twowheel}{%
+  \draw[ra] (0,40) -- (166,40);
+  \draw[ra] (64,0) -- (100,40) (136,0) -- (104,40);
+  \foreach \t in {0.05,0.3,0.55}{\draw[ra] ($(100,0)!\t!(102,40)$) -- ($(100,0)!\t+0.14!(102,40)$);}
+  \foreach \r in {10,16}{\draw[rafaint] (102,40) ++(180:\r) arc (180:0:\r);}
+  % motorcycle (side view)
+  \begin{scope}[shift={(14,0)}]
+    \draw[ra] (8,7) circle (7) (46,7) circle (7) (8,7) circle (1.2) (46,7) circle (1.2);
+    \draw[ra] (8,7) -- (20,16) -- (34,16) -- (40,24) (46,7) -- (40,24) -- (44,28) -- (39,30);
+    \draw[ra] (16,18) -- (32,18) -- (30,21) -- (18,21) -- cycle;
+    \draw[ra] (20,16) -- (26,7) -- (34,16);
+    \draw[ra] (22,9) rectangle (31,14);
+  \end{scope}
+  % charging post with battery (accent)
+  \draw[ra] (148,0) -- (148,30) -- (160,30) -- (160,0);
+  \fill[raacc] (151,13) rectangle (157,24); \fill[raacc] (153,24) rectangle (155,25.6);
+  \draw[ra] (148,20) .. controls (143,19) and (145,6) .. (142,6);
+  \draw[ra] (142,4) rectangle (138,8);
+  \rita@stars{20/70, 46/84, 80/62, 128/80, 160/64, 150/48}
+}
+
+% ---- Study 03: connected but informal (a phone, signal rings, a network of nodes) ----
+\newcommand{\rita@art@digital}{%
+  \rita@ground
+  % phone
+  \draw[ra, rounded corners=3] (30,4) rectangle (56,52);
+  \draw[ra] (40,48) -- (46,48);
+  \foreach \yy/\ww in {38/16, 33/12, 28/16, 23/9}{\draw[rafaint] (35,\yy) -- (35+\ww,\yy);}
+  \draw[ra] (43,9) circle (1.5);
+  \foreach \r in {10,16,22}{\draw[rafaint] (43,56) ++(40:\r) arc (40:140:\r);}
+  % network
+  \coordinate (n1) at (84,30); \coordinate (n2) at (104,58); \coordinate (n3) at (122,26);
+  \coordinate (n4) at (142,62); \coordinate (n5) at (158,34); \coordinate (n6) at (98,10); \coordinate (n7) at (136,8);
+  \draw[ra] (n1) -- (n2) -- (n4) -- (n5) -- (n3) -- (n1) (n2) -- (n3) -- (n7) (n1) -- (n6) -- (n3) (n4) -- (n3);
+  \draw[ra, dash pattern=on 1.2pt off 1.6pt] (58,40) -- (n1);
+  \foreach \n in {n1,n2,n4,n5,n6,n7}{\draw[ra, fill=ritaprog] (\n) circle (2);}
+  \fill[raacc] (n3) circle (4.2);
+  \rita@stars{14/66, 70/80, 90/76, 118/86, 160/80, 20/30}
+}

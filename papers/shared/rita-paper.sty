@@ -67,6 +67,7 @@
   title/.store in=\rita@title, title={},
   subtitle/.store in=\rita@subtitle, subtitle={},
   authors/.store in=\rita@authors, authors={},
+  coverart/.store in=\rita@coverart, coverart={},
   affiliations/.store in=\rita@affil, affiliations={},
   shorttitle/.store in=\rita@short, shorttitle={},
   slug/.store in=\rita@slug, slug={},
@@ -76,11 +77,12 @@
 }
 \newcommand{\ritasetup}[1]{\pgfkeys{/rita,#1}%
   \def\rita@progname{}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}%
+  \definecolor{ritaaccent}{HTML}{F2A33A}%
   \ifdefstring{\rita@prog}{IND}{\colorlet{ritaprog}{malachite}\def\rita@progname{Green industrialisation \& policy}}{}
-  \ifdefstring{\rita@prog}{MIN}{\colorlet{ritaprog}{laterite}\def\rita@progname{Transition minerals \& value chains}}{}
-  \ifdefstring{\rita@prog}{EN}{\colorlet{ritaprog}{sun}\def\rita@progname{Energy \& industry}\def\rita@coverfg{ritaink}\def\rita@logo{rita-logo-black}}{}
+  \ifdefstring{\rita@prog}{MIN}{\definecolor{ritaaccent}{HTML}{F7DDB0}\colorlet{ritaprog}{laterite}\def\rita@progname{Transition minerals \& value chains}}{}
+  \ifdefstring{\rita@prog}{EN}{\colorlet{ritaaccent}{white}\colorlet{ritaprog}{sun}\def\rita@progname{Energy \& industry}\def\rita@coverfg{ritaink}\def\rita@logo{rita-logo-black}}{}
   \ifdefstring{\rita@prog}{INN}{\colorlet{ritaprog}{ritaink}\def\rita@progname{Innovation, firms \& work}}{}
-  \ifdefempty{\rita@colour}{}{\definecolor{ritaprog}{HTML}{\rita@colour}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}}%
+  \ifdefempty{\rita@colour}{}{\definecolor{ritaaccent}{HTML}{F2A33A}\definecolor{ritaprog}{HTML}{\rita@colour}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}}%
   \hypersetup{pdftitle={\rita@title}, pdfauthor={RITA Research Team}, pdfsubject={RITA \rita@kind\space No. \rita@number}}%
 }
 \colorlet{ritaprog}{malachite}
@@ -120,14 +122,14 @@
       {\includegraphics[height=15mm]{\ritalogopath\rita@logo}};
     \node[anchor=north east,inner sep=0,text=\rita@coverfg,align=right,font=\sffamily\footnotesize]
       at ($(current page.north east)+(-22mm,-23mm)$) {\MakeUppercase{RITA \rita@kind}\\[1mm]{\fontsize{34}{34}\selectfont\bfseries \rita@number}};
-    % motif
-    \foreach \w/\op [count=\i] in {38/0.2,62/0.2,84/0.55,54/0.2,92/0.2,70/0.2,46/0.2} {
-      \fill[\rita@coverfg,opacity=\op]
-        ($(current page.north west)+(22mm,-62mm-\i*5.2mm)$) rectangle ++(\w*1.66mm,2.2mm);
-    }
+    % line-art illustration (shared/rita-coverart.tex)
+    \ifdefempty{\rita@coverart}{}{%
+      \begin{scope}[shift={($(current page.south west)+(22mm,50mm)$)}, x=1mm, y=1mm]
+        \csname rita@art@\rita@coverart\endcsname
+      \end{scope}}
     % title block
     \node[anchor=north west,inner sep=0,text width=166mm,text=\rita@coverfg,align=left]
-      at ($(current page.north west)+(22mm,-118mm)$) {%
+      at ($(current page.north west)+(22mm,-62mm)$) {%
         {\sffamily\fontsize{28}{32}\selectfont\bfseries \rita@title\par}
         \ifx\rita@subtitle\empty\else\vspace{6mm}{\sffamily\fontsize{15}{19}\selectfont \rita@subtitle\par}\fi
         \vspace{12mm}{\sffamily\fontsize{13}{17}\selectfont Written by \rita@authors\par}};
@@ -324,4 +326,5 @@
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 % smaller italic captions for ordinary figures (diagrams, framework figures); \ritachart sets its own headline style
 \captionsetup{font={footnotesize,it},labelfont={bf,up},labelsep=period,justification=justified}
+\input{\ritalogopath rita-coverart.tex}
 \endinput
