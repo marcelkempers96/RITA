@@ -6,8 +6,8 @@ import { createHash } from 'node:crypto';
 import { execSync } from 'node:child_process';
 
 const root = new URL('../src/content/', import.meta.url);
-const sort = { insights: 'number', opeds: 'date', publications: 'year', briefs: 'number', people: 'name', projects: 'startYear', events: 'datetime', jobs: 'deadline', partners: 'order', programmes: 'number' };
-const PEOPLE_FIELDS = { insights: ['authors'], events: ['speakers'], projects: ['team'], programmes: ['lead'] };
+const sort = { insights: 'number', opeds: 'date', publications: 'year', briefs: 'number', studies: 'number', people: 'name', projects: 'startYear', events: 'datetime', jobs: 'deadline', partners: 'order', programmes: 'number' };
+const PEOPLE_FIELDS = { insights: ['authors'], studies: ['authors'], events: ['speakers'], projects: ['team'], programmes: ['lead'] };
 const gitSha = (buf) => createHash('sha1').update(`blob ${buf.length}\0`).update(buf).digest('hex');
 
 // Date and people shown under each title in the admin list (phone layout).

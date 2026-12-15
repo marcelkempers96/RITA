@@ -38,6 +38,7 @@ export const NAV = [
     { href: '/research/transition-minerals', label: '02 Transition minerals & value chains' },
     { href: '/research/energy-and-industry', label: '03 Energy & industry' },
     { href: '/research/innovation-firms-work', label: '04 Innovation, firms & work' },
+    { href: '/research/white-papers', label: 'White papers & studies' },
     { href: '/research/projects', label: 'Projects' },
   ] },
   { href: '/policy', label: 'Policy', children: [
@@ -65,7 +66,7 @@ export const NAV = [
 ];
 
 export const FOOTER = [
-  { title: 'Work', links: [['/research', 'Research'], ['/policy', 'Policy'], ['/insights', 'Insights'], ['/research/projects', 'Projects']] },
+  { title: 'Work', links: [['/research', 'Research'], ['/research/white-papers', 'White papers'], ['/policy', 'Policy'], ['/insights', 'Insights'], ['/research/projects', 'Projects']] },
   { title: 'Institute', links: [['/fellows', 'Fellows'], ['/about', 'About'], ['/about/opportunities', 'Opportunities'], ['/about/media', 'Media']] },
   { title: 'Contribute', links: [['/conference', 'Conference 2028'], ['/submit', 'Submit an article'], ['/contact', 'Contact us'], ['/subscribe', 'Newsletter']] },
 ] as const;

@@ -1,0 +1,191 @@
+---
+// Full page for one RITA white paper or study. Used for published papers and for draft review links.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../Crumbs.astro';
+import ShareBar from '../ShareBar.astro';
+import CiteModal from '../CiteModal.astro';
+import StudyCover from './StudyCover.astro';
+import { getCollection } from 'astro:content';
+import { load, resolveRef, PROGRAMMES, STUDY_KIND, studyNo, url, monthYear, type Study, type Code } from '../../lib/content';
+import { renderBody, wordsIn } from '../../lib/richtext';
+
+interface Props { study: Study; review?: boolean }
+const { study, review = false } = Astro.props;
+const d = await load();
+const s = study.data;
+const code = s.programme as Code;
+const prog = PROGRAMMES[code];
+const allPeople = await getCollection('people');
+const authors = s.authors.map((id) => {
+  const p = allPeople.find((x) => x.id === id);
+  return { id, name: p?.data.name ?? id, role: p?.data.role, portrait: p?.data.portrait, listed: Boolean(p?.data.consentToList) };
+});
+const names = [...authors.map((a) => a.name), ...(s.byline ? [s.byline] : [])];
+const no = studyNo(s.number);
+const kind = STUDY_KIND[s.kind] ?? 'White paper';
+const series = `RITA ${kind} No. ${no}`;
+const based = s.basedOn.map((r) => resolveRef(r, d)).filter((x) => x !== undefined);
+const html = renderBody(s.body);
+const sections = [...s.body.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
+const minutes = Math.max(1, Math.round(wordsIn(s.body) / 230));
+const surname = (n: string) => n.split(' ').slice(-1)[0];
+const citeAuthors = names.map(surname);
+const pageUrl = new URL(url.study(study.id), Astro.site).toString();
+---
+<Base title={s.seoTitle ?? s.title} description={s.seoDescription ?? s.abstract.slice(0, 155).replace(/\s\S*$/, '…')} ogType="article"
+  image={s.socialImage} noindex={review}
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'Report', name: s.title, reportNumber: series, abstract: s.abstract,
+    author: names.map((name) => ({ '@type': 'Person', name })), keywords: s.keywords.join(', '), datePublished: s.date,
+    publisher: { '@type': 'ResearchOrganization', name: 'Research Institute for Transitions in Africa' } }}>
+  {!review && <span hidden data-pagefind-filter="type">Research</span>}
+  {review && (
+    <div class="review-bar" role="note">
+      <div class="wrap"><strong>Draft for author review.</strong> This page is not listed on the website or in search. It goes live when an admin sets it to Published.</div>
+    </div>
+  )}
+  <section class="wrap">
+    <Crumbs items={[['Research', '/research'], ['White papers & studies', '/research/white-papers'], [`No. ${no}`]]} />
+    <div class="head">
+      <div class="page-head" data-pagefind-meta={`type:${kind}`}>
+        <p class="row tags">
+          <span class="tag tag-ink">{kind} · No. {no}</span>
+          <a class:list={['tag', 'tag-prog', `c-${code}`]} href={url.programme(code)}>{prog.name}</a>
+        </p>
+        <h1 class="h1 mt-16">{s.title}</h1>
+        <p class="lead mt-16">{names.join(' · ')}</p>
+        <p class="label mt-16 meta">{series} <span class="sep">·</span> {monthYear(s.date)} <span class="sep">·</span> {minutes} min read</p>
+        <div class="row mt-32 actions">
+          {s.pdf
+            ? <a class="btn" href={s.pdf} target="_blank" rel="noopener" data-track="pdf-download" data-track-label={study.id}>Download PDF ↗</a>
+            : <button class="btn" type="button" data-print data-track="pdf-download" data-track-label={study.id}>Download PDF</button>}
+          <a class="btn btn-secondary" href="#full-text">Read online ↓</a>
+          <a class="btn btn-secondary" href="#cite" data-open="cite" aria-haspopup="dialog">Cite</a>
+        </div>
+      </div>
+      <div class="cover-wrap"><StudyCover title={s.title} number={s.number} kind={s.kind} programme={code} date={s.date} authors={names} size="lg" /></div>
+    </div>
+  </section>
+
+  <section class="section bg-sand abstract-band">
+    <div class="wrap with-aside">
+      <div>
+        <h2 class="label">Abstract</h2>
+        <p class="abstract mt-16">{s.abstract}</p>
+        {s.keywords.length > 0 && <p class="small mute mt-24"><strong>Keywords:</strong> {s.keywords.join(' · ')}</p>}
+      </div>
+      {s.keyFindings.length > 0 && (
+        <div>
+          <h2 class="label">Key findings</h2>
+          <ol class="nolist findings mt-16">
+            {s.keyFindings.map((f, i) => <li><span class="mono mute">{String(i + 1).padStart(2, '0')}</span><span>{f}</span></li>)}
+          </ol>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="full-text">
+    <div class="wrap with-aside">
+      <article>
+        <div class="prose study-body" set:html={html} />
+        {s.references.length > 0 && (
+          <div class="prose refs">
+            <h2>References</h2>
+            <ul class="nolist">
+              {s.references.map((r) => <li set:html={r.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/(https?:\/\/\S+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')} />)}
+            </ul>
+          </div>
+        )}
+      </article>
+      <aside class="stack sticky side" style="--stack:24px" aria-label="About this paper">
+        {sections.length > 1 && (
+          <nav class="box-paper toc" aria-label="Contents">
+            <h2 class="label">Contents</h2>
+            <ol class="nolist mt-8">{sections.map((t) => <li><a href={`#${t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`}>{t}</a></li>)}</ol>
+          </nav>
+        )}
+        <div class="box-paper">
+          <h2 class="label">Authors</h2>
+          <ul class="nolist people mt-8">
+            {authors.map((a) => (
+              <li>{a.listed ? <a href={url.person(a.id)}>{a.name}</a> : <span>{a.name}</span>}{a.role && <span class="mute small">{a.role}</span>}</li>
+            ))}
+            {s.byline && <li><span>{s.byline}</span></li>}
+          </ul>
+        </div>
+        {based.length > 0 && (
+          <div class="box-paper">
+            <h2 class="label">Based on</h2>
+            <ul class="nolist based">
+              {based.map((x) => <li><a href={x.href} {...(x.external ? { target: '_blank', rel: 'noopener' } : {})}>{x.title}</a><span class="mute small">{x.meta}</span></li>)}
+            </ul>
+          </div>
+        )}
+        <div class="box-paper"><ShareBar title={s.title} /></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section ruled noprint">
+    <div class="wrap between">
+      <p class="h3">More white papers and studies from RITA</p>
+      <a class="btn btn-secondary" href="/research/white-papers">All white papers & studies →</a>
+    </div>
+  </section>
+
+  <CiteModal item={{ id: study.id, title: s.title, authors: citeAuthors, year: Number(s.date.slice(0, 4)), outlet: series, type: 'report', url: pageUrl }} />
+</Base>
+
+<script>
+  // "Download PDF": the browser's print dialog, which saves the page as a clean PDF (print styles below).
+  const go = () => window.print();
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', go));
+  if (location.hash === '#pdf') setTimeout(go, 400);
+  // Anchor ids for the section headings, so the contents list can link to them.
+  document.querySelectorAll('.study-body h2').forEach((h) => { h.id = (h.textContent || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
+</script>
+
+<style>
+  .review-bar { background: var(--sun); color: var(--ink); padding: 12px 0; font-size: 15px; }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 64px; align-items: end; padding-bottom: 48px; }
+  .head .page-head { padding-bottom: 0; }
+  .meta { color: var(--mute); }
+  .tag-ink { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .tag-prog { background: var(--c); color: var(--white); border-color: var(--c); }
+  .tag-prog.c-EN { color: var(--ink); }
+  .abstract { font-size: 19px; line-height: 1.6; max-width: var(--read); }
+  .findings { display: grid; gap: 14px; }
+  .findings li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; border-top: 1px solid rgba(0, 0, 0, .15); padding-top: 12px; line-height: 1.45; }
+  .study-body :global(h2) { scroll-margin-top: calc(var(--header-h) + 24px); }
+  .refs { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .refs ul { display: grid; gap: 10px; font-size: 15px; line-height: 1.5; }
+  .refs li { padding-left: 1.5em; text-indent: -1.5em; overflow-wrap: anywhere; }
+  .box-paper { background: var(--paper); padding: 24px; }
+  .toc ol { display: grid; gap: 8px; font-size: 15px; }
+  .toc a, .people a, .based a { text-decoration: none; font-weight: 500; }
+  .toc a:hover, .people a:hover, .based a:hover { text-decoration: underline; }
+  .people, .based { display: grid; gap: 12px; }
+  .people li, .based li { display: grid; gap: 2px; }
+  .based { margin-top: 12px; }
+  @media (max-width: 900px) {
+    .head { grid-template-columns: 1fr; gap: 32px; align-items: start; }
+    .cover-wrap { max-width: 200px; order: -1; }
+    .side { position: static; }
+  }
+  @media print {
+    :global(.site-header), :global(.site-footer), :global([aria-labelledby="nl-band-title"]), :global(.cookie), :global([data-cookie-banner]), :global(.announce),
+    .actions, .side, .noprint, .review-bar, :global(.crumbs), :global(.to-top), :global(.back-to-top) { display: none !important; }
+    .head { grid-template-columns: minmax(0, 1fr) 120px !important; gap: 28px !important; align-items: start !important; padding-bottom: 16px; }
+    .cover-wrap { order: 0 !important; max-width: none !important; }
+    .head .h1 { font-size: 24pt; }
+    .head .lead { font-size: 13pt; }
+    .abstract-band { background: none; padding-block: 16px; border-top: 1px solid #999; border-bottom: 1px solid #999; }
+    .section { padding-block: 16px; }
+    :global(.with-aside) { display: block; }
+    .findings { margin-top: 16px; }
+    .prose { max-width: none; font-size: 11pt; }
+    .study-body :global(h2) { break-after: avoid; }
+    .refs a { color: inherit; text-decoration: none; }
+    .cover-wrap :global(.cover) { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none; }
+  }
+</style>

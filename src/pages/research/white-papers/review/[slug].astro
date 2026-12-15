@@ -1,0 +1,14 @@
+---
+// Draft papers get an unlisted, noindex review link so authors can read them before an admin publishes them.
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import StudyView from '../../../../components/research/StudyView.astro';
+import type { Study } from '../../../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const drafts = await getCollection('studies', (s) => s.data.status === 'draft');
+  return drafts.map((s) => ({ params: { slug: s.id }, props: { study: s } }));
+}) satisfies GetStaticPaths;
+const { study } = Astro.props as { study: Study };
+---
+<StudyView study={study} review />

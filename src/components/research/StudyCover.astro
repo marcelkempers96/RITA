@@ -1,0 +1,40 @@
+---
+// Printed-report style cover for a RITA white paper or study, drawn in CSS (no image needed).
+import { PROGRAMMES, STUDY_KIND, studyNo, type Code } from '../../lib/content';
+interface Props { title: string; number: number; kind: string; programme: Code; date: string; authors: string[]; size?: 'sm' | 'lg' }
+const { title, number, kind, programme, date, authors, size = 'sm' } = Astro.props;
+const year = date.slice(0, 4);
+---
+<div class:list={['cover', `c-${programme}`, size]} aria-hidden="true">
+  <div class="top">
+    <span>RITA {STUDY_KIND[kind] ?? 'White paper'}</span>
+    <span class="no">{studyNo(number)}</span>
+  </div>
+  <div class="motif">
+    {Array.from({ length: 7 }, (_, i) => <span style={`--w:${[38, 62, 84, 54, 92, 70, 46][i]}%`}></span>)}
+  </div>
+  <p class="ttl">{title}</p>
+  <div class="foot">
+    <span>{authors.join(' · ')}</span>
+    <span>{PROGRAMMES[programme].short} · {year}</span>
+  </div>
+</div>
+
+<style>
+  .cover {
+    --fg: var(--white);
+    position: relative; aspect-ratio: 3 / 4.1; width: 100%; background: var(--c); color: var(--fg);
+    display: flex; flex-direction: column; padding: 8%; overflow: hidden; container-type: inline-size;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .06), 0 14px 30px -18px rgba(0, 0, 0, .45);
+  }
+  .cover.c-EN { --fg: var(--ink); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; font: 500 max(9px, 5.2cqi)/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .top .no { font-size: max(14px, 11cqi); font-weight: 600; letter-spacing: -.02em; }
+  .motif { display: grid; gap: 3.2cqi; margin: 10cqi 0 8cqi; }
+  .motif span { display: block; height: 2.4cqi; width: var(--w); background: currentColor; opacity: .22; }
+  .motif span:nth-child(3) { opacity: .55; }
+  .ttl { font-weight: 600; font-size: max(12px, 8.6cqi); line-height: 1.12; letter-spacing: -.01em; margin: 0; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .foot { margin-top: auto; display: grid; gap: 1.5cqi; padding-top: 4cqi; border-top: 1px solid currentColor; font: 500 max(8px, 4.4cqi)/1.35 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .foot span:first-child { opacity: .85; }
+  @media (max-width: 700px) { .cover.sm .motif { display: none; } .cover.sm .ttl { margin-top: 8cqi; -webkit-line-clamp: 5; } }
+</style>

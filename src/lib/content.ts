@@ -6,6 +6,7 @@ export type Publication = CollectionEntry<'publications'>;
 export type Insight = CollectionEntry<'insights'>;
 export type OpEd = CollectionEntry<'opeds'>;
 export type Brief = CollectionEntry<'briefs'>;
+export type Study = CollectionEntry<'studies'>;
 export type Project = CollectionEntry<'projects'>;
 export type Person = CollectionEntry<'people'>;
 export type Programme = CollectionEntry<'programmes'>;
@@ -78,6 +79,8 @@ export const url = {
   publication: (id: string) => `/research/publications/${id}`,
   insight: (id: string) => `/insights/${id}`,
   brief: (id: string) => `/policy/briefs/${id}`,
+  study: (id: string) => `/research/white-papers/${id}`,
+  studyReview: (id: string) => `/research/white-papers/review/${id}`,
   project: (id: string) => `/research/projects/${id}`,
   person: (id: string) => `/fellows/${id}`,
   event: (id: string) => `/insights/events/${id}`,
@@ -87,9 +90,9 @@ export const url = {
 const isLive = <T extends { data: { status?: string } }>(e: T) => e.data.status !== 'draft';
 
 export async function load() {
-  const [programmes, people, publications, insights, opeds, briefs, projects, partners, events, jobs] = await Promise.all([
+  const [programmes, people, publications, insights, opeds, briefs, studies, projects, partners, events, jobs] = await Promise.all([
     getCollection('programmes'), getCollection('people'), getCollection('publications', isLive), getCollection('insights', isLive),
-    getCollection('opeds', isLive), getCollection('briefs', isLive), getCollection('projects', isLive), getCollection('partners'),
+    getCollection('opeds', isLive), getCollection('briefs', isLive), getCollection('studies', isLive), getCollection('projects', isLive), getCollection('partners'),
     getCollection('events', isLive), getCollection('jobs', isLive),
   ]);
   programmes.sort((a, b) => a.data.number.localeCompare(b.data.number));
@@ -97,8 +100,9 @@ export async function load() {
   insights.sort((a, b) => b.data.number - a.data.number);
   opeds.sort((a, b) => b.data.date.localeCompare(a.data.date));
   briefs.sort((a, b) => a.data.number - b.data.number);
+  studies.sort((a, b) => b.data.number - a.data.number);
   partners.sort((a, b) => a.data.order - b.data.order);
-  return { programmes, people: people.filter((p) => p.data.consentToList), publications, insights, opeds, briefs, projects, partners, events, jobs };
+  return { programmes, people: people.filter((p) => p.data.consentToList), publications, insights, opeds, briefs, studies, projects, partners, events, jobs };
 }
 const byYearDesc = (a: Publication, b: Publication) => (b.data.year ?? 0) - (a.data.year ?? 0) || a.data.title.localeCompare(b.data.title);
 
@@ -152,3 +156,6 @@ export function resolveRef(ref: string, d: Awaited<ReturnType<typeof load>>) {
 }
 
 export const programmeOf = (codes: string[] | undefined): Code | undefined => (codes?.[0] as Code | undefined);
+
+export const STUDY_KIND: Record<string, string> = { 'white-paper': 'White paper', study: 'Study' };
+export const studyNo = (n: number) => String(n).padStart(2, '0');

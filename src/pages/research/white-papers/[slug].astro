@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from 'astro';
+import StudyView from '../../../components/research/StudyView.astro';
+import { load, type Study } from '../../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const d = await load();
+  return d.studies.map((s) => ({ params: { slug: s.id }, props: { study: s } }));
+}) satisfies GetStaticPaths;
+const { study } = Astro.props as { study: Study };
+---
+<StudyView study={study} />

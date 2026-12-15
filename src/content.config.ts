@@ -153,6 +153,26 @@ const briefs = defineCollection({
   }),
 });
 
+const studies = defineCollection({
+  loader: json('studies'),
+  schema: z.object({
+    ...base,
+    number: z.number(),
+    kind: z.enum(['white-paper', 'study']).default('white-paper'),
+    programme: programmeCode,
+    authors: z.array(z.string()), // people ids
+    byline: z.string().optional(), // co-authors not on the site
+    date: z.string(), // YYYY-MM
+    abstract: z.string(),
+    keyFindings: z.array(z.string()).default([]),
+    keywords: z.array(z.string()).default([]),
+    body: z.string(),
+    references: z.array(z.string()).default([]),
+    basedOn: z.array(z.string()).default([]), // publication ids
+    pdf: z.string().optional(),
+  }),
+});
+
 const projects = defineCollection({
   loader: json('projects'),
   schema: z.object({
@@ -230,4 +250,4 @@ const jobs = defineCollection({
   }),
 });
 
-export const collections = { programmes, people, publications, insights, opeds, briefs, projects, partners, events, jobs };
+export const collections = { programmes, people, publications, insights, opeds, briefs, studies, projects, partners, events, jobs };

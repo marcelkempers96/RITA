@@ -1,0 +1,91 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import StudyCover from '../../../components/research/StudyCover.astro';
+import CtaBand from '../../../components/insights/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { load, url, PROGRAMMES, STUDY_KIND, studyNo, monthYear, type Code } from '../../../lib/content';
+
+const d = await load();
+const people = await getCollection('people');
+const nameOf = (id: string) => people.find((p) => p.id === id)?.data.name ?? id;
+const items = d.studies.map((s) => ({
+  id: s.id, href: url.study(s.id), ...s.data, code: s.data.programme as Code,
+  names: [...s.data.authors.map(nameOf), ...(s.data.byline ? [s.data.byline] : [])],
+}));
+const kinds = [...new Set(items.map((i) => i.kind))];
+---
+<Base title="White papers & studies" description="RITA white papers and studies: longer analyses of Africa's green industrialisation, transition minerals, energy and innovation, free to read and download.">
+  <span hidden data-pagefind-filter="type">Page</span>
+  <PageHead title="White papers & studies" crumbs={[['Research', '/research'], ['White papers & studies']]}
+    lead="Longer analyses by RITA's researchers that bring our evidence together on one question: what it shows, what it does not, and what decision-makers can do with it. Free to read online and download as PDF." />
+
+  <section class="section ruled">
+    <div class="wrap">
+      {items.length === 0 ? (
+        <div class="empty">
+          <p class="h3">The first RITA white papers are in author review.</p>
+          <p class="mute mt-8">Four papers on green industrialisation, transition minerals, electricity and industry, and electric two-wheelers will appear here soon. <a href="/subscribe">Subscribe to the newsletter</a> to hear when they are out.</p>
+        </div>
+      ) : (
+        <>
+          {kinds.length > 1 && (
+            <div class="chips mb-32" role="group" aria-label="Filter by type" data-filter>
+              <button class="chip" type="button" aria-pressed="true" data-kind="">All</button>
+              {kinds.map((k) => <button class="chip" type="button" aria-pressed="false" data-kind={k}>{k === 'study' ? 'Studies' : 'White papers'}</button>)}
+            </div>
+          )}
+          <ul class="nolist papers">
+            {items.map((s) => (
+              <li class="paper" data-kind={s.kind}>
+                <a class="cov" href={s.href} tabindex="-1" aria-hidden="true">
+                  <StudyCover title={s.title} number={s.number} kind={s.kind} programme={s.code} date={s.date} authors={s.names} />
+                </a>
+                <div class="txt">
+                  <p class="label"><span class:list={['sq', `c-${s.code}`]} aria-hidden="true"></span> {STUDY_KIND[s.kind]} {studyNo(s.number)} <span class="sep">·</span> {PROGRAMMES[s.code].name}</p>
+                  <h2 class="h3 mt-8"><a href={s.href}>{s.title}</a></h2>
+                  <p class="mute mt-8">{s.names.join(', ')} · {monthYear(s.date)}</p>
+                  <p class="abs mt-16">{s.abstract}</p>
+                  <div class="row mt-24">
+                    <a class="btn btn-sm" href={s.href}>Read online →</a>
+                    <a class="btn btn-sm btn-secondary" href={s.pdf ?? `${s.href}#pdf`} {...(s.pdf ? { target: '_blank', rel: 'noopener' } : {})} data-track="pdf-download" data-track-label={s.id}>Download PDF</a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </section>
+
+  <CtaBand title="Commission a study." text="Work with RITA's researchers on a white paper or study for your organisation." href="/contact?type=policy" cta="Get in touch →" />
+</Base>
+
+<script>
+  const bar = document.querySelector('[data-filter]');
+  bar?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.paper').forEach((p) => { p.hidden = Boolean(b.dataset.kind) && p.dataset.kind !== b.dataset.kind; });
+  });
+</script>
+
+<style>
+  .papers { display: grid; gap: 0; }
+  .paper { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; padding-block: 40px; border-top: 1px solid var(--line); }
+  .paper:first-child { border-top: 0; padding-top: 0; }
+  .cov { display: block; transition: transform .2s ease; text-decoration: none; color: inherit; }
+  .cov :global(*) { text-decoration: none; }
+  .paper .txt h2 a { text-decoration: none; }
+  .cov:hover { transform: translateY(-3px); }
+  .txt h2 a { text-decoration: none; color: inherit; }
+  .txt h2 a:hover { text-decoration: underline; }
+  .abs { max-width: var(--read); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6; }
+  .empty { padding: 32px; background: var(--paper); max-width: 760px; }
+  @media (max-width: 700px) {
+    .paper { grid-template-columns: 110px minmax(0, 1fr); gap: 20px; padding-block: 28px; }
+    .abs { -webkit-line-clamp: 3; font-size: 15px; }
+  }
+</style>

@@ -102,6 +102,26 @@ export const COLLECTIONS = {
       ...seo,
     ],
   },
+  studies: {
+    label: 'White papers & studies', url: (s) => `/research/white-papers/${s}/`, sort: 'number',
+    fields: [
+      { k: 'title', label: 'Title', type: 'text', req: true },
+      { k: 'number', label: 'Number', type: 'num', req: true, help: 'RITA White Paper No.' },
+      { k: 'kind', label: 'Type', type: 'enum', options: ['white-paper', 'study'], req: true },
+      { k: 'programme', label: 'Programme', type: 'enum', options: CODES, req: true, help: PROGRAMME_HELP },
+      { k: 'authors', label: 'Authors', type: 'people', req: true },
+      { k: 'byline', label: 'Co-authors not on the site', type: 'text' },
+      { k: 'date', label: 'Date', type: 'text', req: true, help: 'YYYY-MM' },
+      { k: 'abstract', label: 'Abstract', type: 'long', req: true },
+      { k: 'keyFindings', label: 'Key findings', type: 'list' },
+      { k: 'keywords', label: 'Keywords', type: 'list' },
+      { k: 'body', label: 'Full text', type: 'md', req: true, help: '## for section headings, a blank line between paragraphs.' },
+      { k: 'references', label: 'References (one per line)', type: 'list' },
+      { k: 'basedOn', label: 'Based on (publication IDs)', type: 'list' },
+      { k: 'pdf', label: 'PDF link (optional)', type: 'text', help: 'Leave empty: readers can save the page as a PDF.' },
+      ...seo,
+    ],
+  },
   people: {
     label: 'People', url: (s) => `/fellows/${s}/`, sort: 'name',
     fields: [
