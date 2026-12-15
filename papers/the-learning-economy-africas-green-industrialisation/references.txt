@@ -60,6 +60,8 @@ Ndubuisi, G., Avenyo, E. K., Owusu, S., & Kassa, W. (2025). Regionalizing green 
 Ndubuisi, G., Mensah, E., Avenyo, E. K., & Sakyi, D. (2025). Global value chains and the innovativeness of firms in Africa. Technovation, 146, 103276. https://doi.org/10.1016/j.technovation.2025.103276
 Ndubuisi, G., Owusu, S., & Kassa, W. (2026). Structural change in Africa: The role of North–South and South–South trade. The World Economy, 49(3), 539–569. https://doi.org/10.1111/twec.70049
 Newman, C., Page, J., Rand, J., Shimeles, A., Söderbom, M., & Tarp, F. (2016). Made in Africa: Learning to compete in industry. Brookings Institution Press. https://doi.org/10.5040/9780815750215
+Our World in Data. (2026a). CO₂ and greenhouse gas emissions dataset [dataset]. Our World in Data, based on the Global Carbon Project. https://github.com/owid/co2-data
+Our World in Data. (2026b). Energy dataset [dataset]. Our World in Data, based on Ember; the Energy Institute Statistical Review of World Energy. https://github.com/owid/energy-data
 Owusu, S., Tang, K., & Ndubuisi, G. (2025). Chinese ties and low carbon industrialization in Africa. Energy Economics, 144, 108352. https://doi.org/10.1016/j.eneco.2025.108352
 Pegels, A., & Altenburg, T. (2020). Latecomer development in a “greening” world: Introduction to the special issue. World Development, 135, 105084. https://doi.org/10.1016/j.worlddev.2020.105084
 Perez, C., & Soete, L. (1988). Catching up in technology: Entry barriers and windows of opportunity. In G. Dosi, C. Freeman, R. Nelson, G. Silverberg, & L. Soete (Eds.), Technical change and economic theory. Pinter.
@@ -68,5 +70,8 @@ Rodrik, D. (2014). Green industrial policy. Oxford Review of Economic Policy, 30
 Rodrik, D. (2016). Premature deindustrialization. Journal of Economic Growth, 21(1), 1–33. https://doi.org/10.1007/s10887-015-9122-3
 Sabel, C. F., & Zeitlin, J. (2012). Experimentalist governance. In D. Levi-Faur (Ed.), The Oxford handbook of governance (pp. 169–183). Oxford University Press. https://doi.org/10.1093/oxfordhb/9780199560530.013.0012
 Tregenna, F. (2009). Characterising deindustrialisation: An analysis of changes in manufacturing employment and output internationally. Cambridge Journal of Economics, 33(3), 433–466. https://doi.org/10.1093/cje/ben032
+United Nations Industrial Development Organization. (2026). Competitive Industrial Performance database: Medium and high-tech manufacturing value added share [dataset]. UNIDO. https://data.worldbank.org/indicator/NV.MNF.TECH.ZS.UN
 Whitfield, L., & Buur, L. (2014). The politics of industrial policy: Ruling elites and their alliances. Third World Quarterly, 35(1), 126–144. https://doi.org/10.1080/01436597.2014.868991
 Whitfield, L., Therkildsen, O., Buur, L., & Kjær, A. M. (2015). The politics of African industrial policy: A comparative perspective. Cambridge University Press. https://doi.org/10.1017/CBO9781316225509
+World Bank. (2026a). Enterprise Surveys: Firm-level indicators [dataset]. World Bank. https://www.enterprisesurveys.org
+World Bank. (2026b). World Development Indicators [dataset]. World Bank. https://databank.worldbank.org/source/world-development-indicators
