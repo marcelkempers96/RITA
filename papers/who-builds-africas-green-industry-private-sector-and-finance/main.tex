@@ -121,20 +121,20 @@ We define the industrial finance compact as the set of arrangements through whic
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=6mm]
-  \node[box, text width=3.5cm] (struct) {\textbf{Patient structure}\\{\scriptsize\color{ritamute}tenor, currency, cost matched to learning}};
-  \node[box, text width=3.5cm, right=12mm of struct] (demand) {\textbf{Demand anchors}\\{\scriptsize\color{ritamute}offtake, procurement, regional markets}};
-  \node[box, text width=3.5cm, below=16mm of struct] (recip) {\textbf{Reciprocity}\\{\scriptsize\color{ritamute}support exchanged for performance}};
-  \node[box, text width=3.5cm, below=16mm of demand] (base) {\textbf{Absorptive firm base}\\{\scriptsize\color{ritamute}SMEs, suppliers, informal producers}};
-  \node[pbox, text width=3.3cm, right=14mm of $(demand)!0.5!(base)$] (out) {\textbf{Green producers}\\{\scriptsize capability, supplier ecosystems, domestic value added}};
-  \draw[arr] (struct) -- node[lab, above]{bankable}(demand);
-  \draw[arr] (demand) -- node[lab, right]{learning\\at scale}(base);
-  \draw[arr] (recip) -- node[lab, below]{disciplined\\support}(base);
-  \draw[arr] (struct) -- node[lab, left]{conditions}(recip);
+\begin{tikzpicture}
+  \node[box, text width=3.3cm] (struct) at (0,0) {\textbf{Patient structure}\\{\scriptsize\color{ritamute}tenor, currency, cost matched to learning}};
+  \node[box, text width=3.3cm] (demand) at (5.4,0) {\textbf{Demand anchors}\\{\scriptsize\color{ritamute}offtake, procurement, regional markets}};
+  \node[box, text width=3.3cm] (recip) at (0,-2.8) {\textbf{Reciprocity}\\{\scriptsize\color{ritamute}support exchanged for performance}};
+  \node[box, text width=3.3cm] (base) at (5.4,-2.8) {\textbf{Absorptive firm base}\\{\scriptsize\color{ritamute}SMEs, suppliers, informal producers}};
+  \node[pbox, text width=3.0cm] (out) at (10.9,-1.4) {\textbf{Green producers}\\{\scriptsize capability, supplier ecosystems, domestic value added}};
+  \draw[arr] (struct) -- node[lab, above]{bankable} (demand);
+  \draw[arr] (demand) -- node[lab, left]{learning\\at scale} (base);
+  \draw[arr] (recip) -- node[lab, below]{disciplined\\support} (base);
+  \draw[arr] (struct) -- node[lab, left]{conditions} (recip);
   \draw[arr] (base.east) -- (out.south west);
   \draw[arr] (demand.east) -- (out.north west);
-  \draw[darr] (out.south) |- node[lab, pos=0.75, below]{track record lowers risk and cost of capital} ($(recip.south)+(0,-0.6)$) -- (recip.south);
-  \node[draw=laterite, dashed, line width=0.6pt, rounded corners=3pt, fit=(struct)(demand)(recip)(base), inner sep=4mm, label={[font=\sffamily\scriptsize\bfseries, text=laterite, anchor=south west]north west:Political settlement: productive or distributive coalition}] {};
+  \node[draw=laterite, dashed, line width=0.6pt, rounded corners=3pt, fit=(struct)(demand)(recip)(base), inner sep=3.5mm, label={[font=\sffamily\scriptsize\bfseries, text=laterite, anchor=south west, inner sep=1pt]north west:Political settlement: productive or distributive coalition}] (frame) {};
+  \draw[darr] (out.south) -- ++(0,-2.35) -| node[lab, pos=0.25, below]{track record lowers risk and the cost of capital} ($(recip.south)+(0,-0.35)$);
 \end{tikzpicture}
 \caption{The industrial finance compact. Patient structure makes demand-anchored production bankable; reciprocity disciplines support to the firm base; firms that learn become green producers whose track record lowers risk and the cost of capital (dashed feedback). The political settlement (dashed frame) decides whether the components discipline rents or distribute them. \textit{Source:} the authors, drawing on \citet{pi10, pi22, pi28, pi43}.}\label{fig:framework}
 \end{figure}
@@ -195,17 +195,17 @@ We organise the evidence in five domains: the depth and price of domestic financ
 \begin{figure}[tbp]
 {\ttfamily\scriptsize\color{ritamute}SIX FOCUS ECONOMIES AT A GLANCE\par}\vspace{1mm}
 {\small\textbf{South Africa}}
-\begin{ritafacts}\ritafact{Private credit/GDP}{89\%}\ritafact{Lending rate}{10.7\%}\ritafact{Firms with loan}{5\%}\ritafact{Fixed invest./GDP}{13.9\%}\ritafact{FDI/GDP 2020--24}{2.9\%}\ritafact{Manufact./GDP}{12.3\%}\end{ritafacts}
+\begin{ritafacts}\ritafact{Credit/GDP}{89\%}\ritafact{Lending rate}{10.7\%}\ritafact{Firms with loan}{5\%}\ritafact{Investment/GDP}{13.9\%}\ritafact{FDI/GDP 2020--24}{2.9\%}\ritafact{Manufact./GDP}{12.3\%}\end{ritafacts}
 {\small\textbf{Nigeria}}
-\begin{ritafacts}\ritafact{Private credit/GDP}{13\%}\ritafact{Lending rate}{18.5\%}\ritafact{Firms with loan}{21\%}\ritafact{Fixed invest./GDP}{n.a.}\ritafact{FDI/GDP 2020--24}{0.4\%}\ritafact{Manufact./GDP}{8.3\%}\end{ritafacts}
+\begin{ritafacts}\ritafact{Credit/GDP}{13\%}\ritafact{Lending rate}{18.5\%}\ritafact{Firms with loan}{21\%}\ritafact{Investment/GDP}{n.a.}\ritafact{FDI/GDP 2020--24}{0.4\%}\ritafact{Manufact./GDP}{8.3\%}\end{ritafacts}
 {\small\textbf{Kenya}}
-\begin{ritafacts}\ritafact{Private credit/GDP}{29\%}\ritafact{Lending rate}{16.6\%}\ritafact{Firms with loan}{47\%}\ritafact{Fixed invest./GDP}{17.9\%}\ritafact{FDI/GDP 2020--24}{0.5\%}\ritafact{Manufact./GDP}{7.1\%}\end{ritafacts}
+\begin{ritafacts}\ritafact{Credit/GDP}{29\%}\ritafact{Lending rate}{16.6\%}\ritafact{Firms with loan}{47\%}\ritafact{Investment/GDP}{17.9\%}\ritafact{FDI/GDP 2020--24}{0.5\%}\ritafact{Manufact./GDP}{7.1\%}\end{ritafacts}
 {\small\textbf{Ghana}}
-\begin{ritafacts}\ritafact{Private credit/GDP}{8\%}\ritafact{Lending rate}{n.a.}\ritafact{Firms with loan}{22\%}\ritafact{Fixed invest./GDP}{9.7\%}\ritafact{FDI/GDP 2020--24}{2.3\%}\ritafact{Manufact./GDP}{10.1\%}\end{ritafacts}
+\begin{ritafacts}\ritafact{Credit/GDP}{8\%}\ritafact{Lending rate}{n.a.}\ritafact{Firms with loan}{22\%}\ritafact{Investment/GDP}{9.7\%}\ritafact{FDI/GDP 2020--24}{2.3\%}\ritafact{Manufact./GDP}{10.1\%}\end{ritafacts}
 {\small\textbf{Ethiopia}}
-\begin{ritafacts}\ritafact{Private credit/GDP}{n.a.}\ritafact{Lending rate}{n.a.}\ritafact{Firms with loan}{23\%}\ritafact{Fixed invest./GDP}{20.1\%}\ritafact{FDI/GDP 2020--24}{2.9\%}\ritafact{Manufact./GDP}{4.2\%}\end{ritafacts}
+\begin{ritafacts}\ritafact{Credit/GDP}{n.a.}\ritafact{Lending rate}{n.a.}\ritafact{Firms with loan}{23\%}\ritafact{Investment/GDP}{20.1\%}\ritafact{FDI/GDP 2020--24}{2.9\%}\ritafact{Manufact./GDP}{4.2\%}\end{ritafacts}
 {\small\textbf{Morocco}}
-\begin{ritafacts}\ritafact{Private credit/GDP}{79\%}\ritafact{Lending rate}{n.a.}\ritafact{Firms with loan}{22\%}\ritafact{Fixed invest./GDP}{26.8\%}\ritafact{FDI/GDP 2020--24}{1.3\%}\ritafact{Manufact./GDP}{14.9\%}\end{ritafacts}
+\begin{ritafacts}\ritafact{Credit/GDP}{79\%}\ritafact{Lending rate}{n.a.}\ritafact{Firms with loan}{22\%}\ritafact{Investment/GDP}{26.8\%}\ritafact{FDI/GDP 2020--24}{1.3\%}\ritafact{Manufact./GDP}{14.9\%}\end{ritafacts}
 {\sffamily\scriptsize\color{ritamute}Latest available year per indicator: private credit 2023--2025; lending rate 2024--2025; firms with a bank loan or line of credit from Enterprise Surveys 2020--2025 (South Africa 2020); gross fixed capital formation 2024--2025; manufacturing value added 2025; FDI net inflows averaged over 2020--2024. n.a.: no value since 2018. Source: \citet{wdi2026, wbes2026}.}
 \vspace{1mm}{\color{ritaline}\rule{\linewidth}{0.4pt}}
 \end{figure}

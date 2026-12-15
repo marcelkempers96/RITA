@@ -1,59 +1,59 @@
 iso3,country,year,per_capita_electricity,region
-TCD,Chad,2024,18.227,Central Africa
-SOM,Somalia,2024,22.621,East Africa
-SLE,Sierra Leone,2024,24.3,West Africa
-CAF,CAR,2023,27.172,Central Africa
-BDI,Burundi,2024,34.881,East Africa
-NER,Niger,2024,35.143,West Africa
-GNB,Guinea-Bissau,2024,36.341,West Africa
-SSD,South Sudan,2024,46.888,East Africa
-BEN,Benin,2024,69.835,West Africa
-BFA,Burkina Faso,2024,71.766,West Africa
-MDG,Madagascar,2024,76.021,East Africa
-RWA,Rwanda,2024,79.262,East Africa
-TGO,Togo,2024,84.458,West Africa
-MWI,Malawi,2024,84.506,Southern Africa
-LBR,Liberia,2024,101.553,West Africa
-UGA,Uganda,2024,116.165,East Africa
-ERI,Eritrea,2024,127.276,East Africa
-TZA,Tanzania,2024,128.938,East Africa
-COD,DR Congo,2024,145.686,Central Africa
-NGA,Nigeria,2024,161.424,West Africa
-COM,Comoros,2023,164.63,East Africa
-DJI,Djibouti,2024,171.127,East Africa
-GMB,Gambia,2024,184.783,West Africa
-ETH,Ethiopia,2024,190.823,East Africa
-KEN,Kenya,2024,234.969,East Africa
-MLI,Mali,2024,243.478,West Africa
-CMR,Cameroon,2024,249.281,Central Africa
-GIN,Guinea,2024,273.132,West Africa
-SDN,Sudan,2024,292.771,East Africa
-CIV,Côte d'Ivoire,2024,337.882,West Africa
-STP,São Tomé & Príncipe,2023,389.81,Central Africa
-MRT,Mauritania,2024,400.433,West Africa
-AGO,Angola,2024,411.499,Southern Africa
-SEN,Senegal,2024,412.388,West Africa
-SWZ,Eswatini,2024,490.816,Southern Africa
-NAM,Namibia,2024,541.231,Southern Africa
-MOZ,Mozambique,2024,571.441,Southern Africa
-ZWE,Zimbabwe,2024,616.795,Southern Africa
-GHA,Ghana,2024,704.961,West Africa
-GNQ,Eq. Guinea,2024,787.309,Central Africa
-COG,Congo,2024,862.155,Central Africa
-ZMB,Zambia,2024,925.172,Southern Africa
-CPV,Cabo Verde,2024,990.706,West Africa
-GAB,Gabon,2024,1024.044,Central Africa
-MAR,Morocco,2024,1113.411,North Africa
-BWA,Botswana,2024,1360.493,Southern Africa
-IND,India,2024,1403.591,Asia
-TUN,Tunisia,2024,1740.639,North Africa
-EGY,Egypt,2024,2037.013,North Africa
-DZA,Algeria,2024,2058.345,North Africa
-MUS,Mauritius,2024,2682.566,East Africa
-VNM,Vietnam,2024,3006.109,Asia
-BRA,Brazil,2024,3517.571,Latin America
-WLD,World,2024,3789.553,World
-ZAF,South Africa,2024,3867.066,Southern Africa
-LBY,Libya,2024,4686.338,North Africa
-SYC,Seychelles,2024,4829.955,East Africa
 CHN,China,2024,7106.833,Asia
+SYC,Seychelles,2024,4829.955,East Africa
+LBY,Libya,2024,4686.338,North Africa
+ZAF,South Africa,2024,3867.066,Southern Africa
+WLD,World,2024,3789.553,World
+BRA,Brazil,2024,3517.571,Latin America
+VNM,Vietnam,2024,3006.109,Asia
+MUS,Mauritius,2024,2682.566,East Africa
+DZA,Algeria,2024,2058.345,North Africa
+EGY,Egypt,2024,2037.013,North Africa
+TUN,Tunisia,2024,1740.639,North Africa
+IND,India,2024,1403.591,Asia
+BWA,Botswana,2024,1360.493,Southern Africa
+MAR,Morocco,2024,1113.411,North Africa
+GAB,Gabon,2024,1024.044,Central Africa
+CPV,Cabo Verde,2024,990.706,West Africa
+ZMB,Zambia,2024,925.172,Southern Africa
+COG,Congo,2024,862.155,Central Africa
+GNQ,Eq. Guinea,2024,787.309,Central Africa
+GHA,Ghana,2024,704.961,West Africa
+ZWE,Zimbabwe,2024,616.795,Southern Africa
+MOZ,Mozambique,2024,571.441,Southern Africa
+NAM,Namibia,2024,541.231,Southern Africa
+SWZ,Eswatini,2024,490.816,Southern Africa
+SEN,Senegal,2024,412.388,West Africa
+AGO,Angola,2024,411.499,Southern Africa
+MRT,Mauritania,2024,400.433,West Africa
+STP,São Tomé & Príncipe,2023,389.81,Central Africa
+CIV,Côte d'Ivoire,2024,337.882,West Africa
+SDN,Sudan,2024,292.771,East Africa
+GIN,Guinea,2024,273.132,West Africa
+CMR,Cameroon,2024,249.281,Central Africa
+MLI,Mali,2024,243.478,West Africa
+KEN,Kenya,2024,234.969,East Africa
+ETH,Ethiopia,2024,190.823,East Africa
+GMB,Gambia,2024,184.783,West Africa
+DJI,Djibouti,2024,171.127,East Africa
+COM,Comoros,2023,164.63,East Africa
+NGA,Nigeria,2024,161.424,West Africa
+COD,DR Congo,2024,145.686,Central Africa
+TZA,Tanzania,2024,128.938,East Africa
+ERI,Eritrea,2024,127.276,East Africa
+UGA,Uganda,2024,116.165,East Africa
+LBR,Liberia,2024,101.553,West Africa
+MWI,Malawi,2024,84.506,Southern Africa
+TGO,Togo,2024,84.458,West Africa
+RWA,Rwanda,2024,79.262,East Africa
+MDG,Madagascar,2024,76.021,East Africa
+BFA,Burkina Faso,2024,71.766,West Africa
+BEN,Benin,2024,69.835,West Africa
+SSD,South Sudan,2024,46.888,East Africa
+GNB,Guinea-Bissau,2024,36.341,West Africa
+NER,Niger,2024,35.143,West Africa
+BDI,Burundi,2024,34.881,East Africa
+CAF,CAR,2023,27.172,Central Africa
+SLE,Sierra Leone,2024,24.3,West Africa
+SOM,Somalia,2024,22.621,East Africa
+TCD,Chad,2024,18.227,Central Africa

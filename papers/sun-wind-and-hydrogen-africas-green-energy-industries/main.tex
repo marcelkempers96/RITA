@@ -122,15 +122,15 @@ The framework has two parts. The first, the capture map, classifies value-chain 
 \centering
 \begin{tikzpicture}[node distance=4mm]
   \node[sbox, text width=2.6cm, minimum height=1.3cm] (dep) {\textbf{Deployment}\\{\scriptsize\color{ritamute} MW, TWh, connections, kg of H\textsubscript{2}}};
-  \node[box, text width=3.1cm, minimum height=1.3cm, right=9mm of dep] (seg) {\textbf{Segment filter}\\{\scriptsize\color{ritamute} entry barrier $\times$ proximity premium}};
-  \node[pbox, text width=3.6cm, right=9mm of seg, yshift=0mm] (cond) {\textbf{Five conversion conditions}\\[1pt]{\scriptsize Demand $\cdot$ Finance $\cdot$ Grid\\Skills $\cdot$ Regional markets}};
+  \node[box, text width=3.1cm, minimum height=1.3cm, right=15mm of dep] (seg) {\textbf{Segment filter}\\{\scriptsize\color{ritamute} entry barrier $\times$ proximity premium}};
+  \node[pbox, text width=3.6cm, right=15mm of seg, yshift=0mm] (cond) {\textbf{Five conversion conditions}\\[1pt]{\scriptsize Demand $\cdot$ Finance $\cdot$ Grid\\Skills $\cdot$ Regional markets}};
   \node[sbox, text width=2.4cm, minimum height=1.3cm, below=14mm of cond] (cap) {\textbf{Capture}\\{\scriptsize\color{ritamute} value, jobs, learning retained}};
   \node[box, text width=3.1cm, below=14mm of seg] (leak) {\textbf{Leakage}\\{\scriptsize\color{ritamute} imports, foreign EPC and O\&M, one-off projects}};
   \draw[arr] (dep) -- (seg);
   \draw[arr] (seg) -- node[lab, above]{feasible\\segments} (cond);
   \draw[arr] (cond) -- node[lab, right]{conditions\\hold} (cap);
   \draw[arr] (seg) -- node[lab, left]{frontier\\segments} (leak);
-  \draw[darr] (cond.south west) -- node[lab, above, sloped]{conditions fail} (leak.north east);
+  \draw[darr] (cond.south west) -- node[lab, below, sloped, pos=0.55]{conditions fail} (leak.north east);
   \draw[darr] (cap.south) -- ++(0,-6mm) -| node[lab, below, pos=0.25]{pipeline: experience feeds the next tender} (dep.south);
 \end{tikzpicture}
 \caption{From deployment to capture. Deployment passes through a segment filter: frontier segments with high entry barriers and low proximity premium leak abroad in the near term, while feasible segments are captured only if the five conversion conditions hold. Capture becomes cumulative when experience feeds the next round of projects. Source: authors, building on \citet{morris2012}, \citet{lema2020}, \citet{pi27} and \citet{pi29}.}\label{fig:framework}
@@ -156,7 +156,7 @@ Figure~\ref{fig:map} places stylised segments of the four technologies on these 
   \node[anchor=north east, font=\ttfamily\scriptsize, color=sun!70!black] at (13.7,6.15) {CONDITIONAL ZONE};
   \node[anchor=south west, font=\ttfamily\scriptsize, color=sun!70!black] at (0.1,0.05) {CONDITIONAL ZONE};
   \node[anchor=south east, font=\ttfamily\scriptsize, color=laterite] at (13.7,0.05) {FRONTIER ZONE};
-  \tikzset{seg/.style={font=\sffamily\scriptsize, align=center, inner sep=1.5pt, text width=2.5cm}}
+  \tikzset{seg/.style={execute at begin node={\hyphenpenalty=10000}, font=\sffamily\scriptsize, align=center, inner sep=1.5pt, text width=2.8cm}}
   % near-term
   \node[seg] at (1.6,5.2) {Installation, EPC sub-contracts, O\&M (all four)};
   \node[seg] at (4.6,5.25) {Solar mounting structures, cabling, enclosures};
@@ -199,11 +199,11 @@ The conditions are complements rather than items on a checklist. Demand without 
 
 This section presents original charts built from two public sources, the Our World in Data energy dataset, which compiles Ember and Energy Institute electricity statistics \citep{owid2026energy}, and the World Bank's World Development Indicators \citep{wdi2026}. Each chart covers as many of Africa's 54 countries as the source allows and states coverage and years in its note. The charts do not measure capture directly, because no comparable cross-country data on local value added in clean-energy value chains exist. They measure instead how much has been deployed and how strongly the five conversion conditions hold. The evidence is descriptive and does not identify causal effects; we read it as establishing the terrain on which capture must be built.
 
-\begin{ritastats}{4}
-\ritastat{11$\times$}{Solar generation, 2015--2024}{Africa's solar output rose from 3.3 to 35.7 TWh.}{sun}
-\ritastat{1.7\%}{Africa's share of world solar power}{35.7 of 2,143 TWh generated worldwide in 2024.}{laterite}
-\ritastat{80\%}{Wind and solar from three countries}{South Africa, Egypt and Morocco, 2024.}{chartblue}
-\ritastat{635}{kWh generated per person}{Africa in 2024, against a world average of 3,790 kWh.}{ritaink}
+\begin{ritastats}{4}%
+\ritastat{11$\times$}{Solar generation, 2015--2024}{Africa's solar output rose from 3.3 to 35.7 TWh.}{sun}%
+\ritastat{1.7\%}{Africa's share of world solar power}{35.7 of 2,143 TWh generated worldwide in 2024.}{laterite}%
+\ritastat{80\%}{Wind and solar from three countries}{South Africa, Egypt and Morocco, 2024.}{chartblue}%
+\ritastat{635}{kWh generated per person}{Africa in 2024, against a world average of 3,790 kWh.}{ritaink}%
 \end{ritastats}
 
 \subsection{Deployment: fast, recent and concentrated}
@@ -316,16 +316,17 @@ The evidence does show two realistic prizes, and RITA's five-part series on reca
 
 \ritachart[tbp]{Offtake for green ammonia}{The median African country uses 17 kg of fertiliser per hectare, one-eighth of the world average: domestic demand for green ammonia has room to grow}{\ritahowto{Each bar is fertiliser consumption (nitrogen, phosphate and potash nutrients) per hectare of arable land, latest year (2024 for 52 countries). Focus countries and comparators are in full colour.}}{figs/fig-10-fertiliser-use}{Kilograms of nutrients per hectare of arable land. Green ammonia substitutes only for the nitrogen part. 54 African countries plus Brazil, China, India, Vietnam and the world.}{World Bank, World Development Indicators, from FAO (AG.CON.FERT.ZS), accessed December 2026 \citep{wdi2026}.}{fig:fert}
 
-The fuel import bill provides a second, macroeconomic reason to keep part of the molecule at home (Figure~\ref{fig:fuel}). In the latest year since 2020, fuel accounted for a median of 19.4\% of merchandise imports across 44 African countries and for at least a fifth in 21 of them, including oil-producing Nigeria (33.2\%), Kenya (21.2\%) and Egypt (21.4\%) \citep{wdi2026}. Hydrogen-based fuels and fertilisers that replace imports save foreign exchange that exported molecules would earn only after shipping, conversion and price risk. RITA's Policy Insights therefore propose a hybrid sequence in which export contracts crowd in capital and infrastructure in a first phase, domestic value chains in fertiliser, steel, chemicals and fuels follow in a second, and regional markets scale them in a third, with downstream investment commitments and supplier development written into export contracts from the start \citep{pi24, pi25}.
-
-\ritachart[tbp]{Import dependence}{Fuel absorbs a fifth or more of the import bill in 21 African countries, including oil-producing Nigeria}{\ritahowto{Each bar is the share of fuels in merchandise imports, latest year from 2020 onwards. Focus countries are in full colour.}}{figs/fig-11-fuel-imports}{Fuels (SITC section 3) as a share of merchandise imports. Survey of 44 African countries with data from 2022 to 2025.}{World Bank, World Development Indicators, from UN Comtrade (TM.VAL.FUEL.ZS.UN), accessed December 2026 \citep{wdi2026}.}{fig:fuel}
-
 \begin{ritanumbers}
 \item \textbf{Fertiliser use:} median 17.0~kg per hectare across 54 African countries (2024 for 52); world 136.5~kg: $17.0 / 136.5 = 0.12$, about one-eighth. 30 countries use less than 20~kg \citep{wdi2026}.
 \item \textbf{Consumption against production} (fertiliser consumption as \% of production, latest year): Morocco 5\%, Algeria 14\%, Nigeria 34\%, Egypt 57\% (net producers); South Africa 274\%, Senegal 345\%, Tanzania 1,551\% (2023), where consumption far exceeds domestic production \citep{wdi2026}.
 \item \textbf{Fuel imports:} median 19.4\% of merchandise imports across 44 countries; 21 at or above 20\% \citep{wdi2026}.
 \item \textbf{Hydrogen costs from the literature:} exports to Europe as ammonia €4.2--4.9/kg by 2030 without policy support, €3.2/kg in Mauritania under optimal conditions \citep{egli2025}; Kenya €3.7--9.9/kg by location \citep{muller2023} and US\$2.7--3.7/kg in a capacity-expansion model \citep{lubello2025}. These are model estimates under stated assumptions, not observed prices.
 \end{ritanumbers}
+
+The fuel import bill provides a second, macroeconomic reason to keep part of the molecule at home (Figure~\ref{fig:fuel}). In the latest year since 2020, fuel accounted for a median of 19.4\% of merchandise imports across 44 African countries and for at least a fifth in 21 of them, including oil-producing Nigeria (33.2\%), Kenya (21.2\%) and Egypt (21.4\%) \citep{wdi2026}. Hydrogen-based fuels and fertilisers that replace imports save foreign exchange that exported molecules would earn only after shipping, conversion and price risk. RITA's Policy Insights therefore propose a hybrid sequence in which export contracts crowd in capital and infrastructure in a first phase, domestic value chains in fertiliser, steel, chemicals and fuels follow in a second, and regional markets scale them in a third, with downstream investment commitments and supplier development written into export contracts from the start \citep{pi24, pi25}.
+
+\ritachart[tbp]{Import dependence}{Fuel absorbs a fifth or more of the import bill in 21 African countries, including oil-producing Nigeria}{\ritahowto{Each bar is the share of fuels in merchandise imports, latest year from 2020 onwards. Focus countries are in full colour.}}{figs/fig-11-fuel-imports}{Fuels (SITC section 3) as a share of merchandise imports. Survey of 44 African countries with data from 2022 to 2025.}{World Bank, World Development Indicators, from UN Comtrade (TM.VAL.FUEL.ZS.UN), accessed December 2026 \citep{wdi2026}.}{fig:fuel}
+
 
 \subsection{Batteries and electric vehicles: packs, two-wheelers and services}
 
@@ -379,11 +380,11 @@ Fourth, the findings bear on the critique of hydrogen colonialism. The concern t
 
 This paper asked which segments of the solar, wind, green hydrogen and battery value chains African economies can realistically capture, and under which conditions deployment turns into capture. Its answer begins with a distinction. Deployment, the installation and operation of clean-energy capacity, has accelerated since 2015; capture, the value, jobs and learning that domestic firms retain and carry into the next project, has not kept pace. The two diverge because technologies are bundles of segments with different entry barriers and proximity premiums, and because capture requires five conditions that most African countries do not yet meet together.
 
-\begin{ritastats}{4}
-\ritastat{74\%}{Median share of firms with outages}{50 African countries, latest surveys 2020--2025.}{laterite}
-\ritastat{13.6\%}{Median lending rate}{30 countries since 2020; China 4.3\%.}{chartblue}
-\ritastat{9.4\%}{Median medium/high-tech share}{of manufacturing value added, 34 countries, 2024.}{malachite}
-\ritastat{17 kg}{Median fertiliser use per hectare}{54 countries, against a world average of 137 kg.}{sun}
+\begin{ritastats}{4}%
+\ritastat{74\%}{Median share of firms with outages}{50 African countries, latest surveys 2020--2025.}{laterite}%
+\ritastat{13.6\%}{Median lending rate}{30 countries since 2020; China 4.3\%.}{chartblue}%
+\ritastat{9.4\%}{Median medium/high-tech share}{Of manufacturing value added; 34 countries, 2024.}{malachite}%
+\ritastat{17 kg}{Median fertiliser use per hectare}{54 countries, against a world average of 137 kg.}{sun}%
 \end{ritastats}
 
 The data show deployment that is fast but concentrated and conditions that lag. The realistic near-term prizes are the segments where being close to the project pays: installation, operation and maintenance, structures and balance of system, wind towers, off-grid distribution and after-sales services, hydrogen balance-of-plant, battery pack assembly and swapping services. Green ammonia for domestic fertiliser, module and pack assembly, inverters and electrolyser system integration are conditional on larger, regional markets and cheaper capital. Cells, wafers, electrolyser stacks and turbines remain out of reach for most countries acting alone in the near term. Capture should therefore be built from the near-term zone outwards, with each project feeding the next.

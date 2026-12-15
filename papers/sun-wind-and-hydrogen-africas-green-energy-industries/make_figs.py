@@ -23,6 +23,32 @@ OWID_URL = 'https://github.com/owid/energy-data'
 SHEETS, SOURCES = {}, []
 SUMMARY = []
 
+def hbar2(df, value, out, label='country', highlight=(), xmax=None, unit='', fmt='{:.0f}', ref=None):
+    """Ranked horizontal bars split into two side-by-side panels (ranks 1..k left, k+1..n right),
+    same x scale, so that long country lists stay legible at half height."""
+    d = df.dropna(subset=[value]).sort_values(value, ascending=False).copy()
+    d['region'] = d['iso3'].map(rc.region); n = len(d); k = (n + 1) // 2
+    xm = xmax or d[value].max() * 1.15; hl = set(highlight)
+    rowh = 0.135; fig_h = 0.75 + k * rowh
+    fig, axes = plt.subplots(1, 2, figsize=(rc.W, fig_h))
+    for ax, part in zip(axes, [d.iloc[:k], d.iloc[k:]]):
+        m = len(part); y = [k - 1 - i for i in range(m)]
+        cols = [rc.REGION_COLOURS[r] if (not hl or i in hl) else rc.tint(rc.REGION_COLOURS[r]) for r, i in zip(part['region'], part['iso3'])]
+        ax.barh(y, part[value], color=cols, height=0.72)
+        ax.set_yticks(y); ax.set_yticklabels(part[label], fontsize=6.9)
+        for t, i in zip(ax.get_yticklabels(), part['iso3']):
+            if i in hl: t.set_fontweight('bold')
+        for yi, v in zip(y, part[value]):
+            ax.text(v + xm * 0.012, yi, fmt.format(v) + unit, va='center', ha='left', fontsize=6.5, color=rc.INK)
+        ax.set_xlim(0, xm); ax.set_ylim(-0.6, k - 0.4); ax.spines['left'].set_visible(False)
+        ax.tick_params(axis='x', labelsize=6.6)
+        if ref:
+            ax.axvline(ref[0], color=rc.MUTE, lw=0.7, ls=(0, (3, 2)))
+    if ref: axes[0].text(ref[0], k - 0.35, ' ' + ref[1], fontsize=6.4, color=rc.MUTE, va='bottom', family=rc.MONO)
+    rc._legend(fig, [r for r in rc.REGION_COLOURS if r in set(d['region'])], y=1.0)
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.42 / fig_h), w_pad=1.2)
+    rc.save(fig, d, out)
+
 def note(s):
     SUMMARY.append(s); print(s)
 
@@ -75,7 +101,7 @@ register('fig-01', "Africa's solar and wind electricity generation, 2005-2024", 
 sw = latest(af, 'sw_share')
 comp = e[e.country.isin(COMP_OWID) & (e.year == 2024)][['iso3', 'country', 'year', 'sw_share']]
 d2 = pd.concat([sw, comp])
-rc.hbar(d2, 'sw_share', 'figs/fig-02-wind-solar-share', highlight=FOCUS | set(COMP_WB), unit='%', fmt='{:.1f}', xmax=42,
+hbar2(d2, 'sw_share', 'figs/fig-02-wind-solar-share', highlight=FOCUS | set(COMP_WB), unit='%', fmt='{:.1f}', xmax=42,
         ref=(float(comp[comp.iso3 == 'WLD'].sw_share.iloc[0]), 'WORLD'))
 note(f'F2 n_africa={len(sw)} years={sw.year.value_counts().to_dict()}; >10%: {int((sw.sw_share>10).sum())}; <1%: {int((sw.sw_share<1).sum())}; median {sw.sw_share.median():.2f}')
 note('F2 top: ' + ', '.join(f'{r.country} {r.sw_share:.1f}' for r in sw.sort_values('sw_share', ascending=False).head(12).itertuples()))
@@ -112,7 +138,7 @@ def wbl(ind, comps=True, since=None):
 WB = 'World Bank, World Development Indicators'
 # Fig 5: access to electricity
 d5 = wbl('EG.ELC.ACCS.ZS', comps=False)
-rc.hbar(d5, 'value', 'figs/fig-05-electricity-access', highlight=FOCUS, xmax=112, unit='%')
+hbar2(d5, 'value', 'figs/fig-05-electricity-access', highlight=FOCUS, xmax=112, unit='%')
 note(f'F5 access n={len(d5)} years={d5.year.value_counts().to_dict()} median {d5.value.median():.1f}; <50%: {int((d5.value<50).sum())}; min {d5.loc[d5.value.idxmin(),"country"]} {d5.value.min():.1f}')
 note('F5 focus: ' + ', '.join(f'{r.country} {r.value:.1f}' for r in d5[d5.iso3.isin(FOCUS)].itertuples()))
 register('fig-05', 'Access to electricity', 'EG.ELC.ACCS.ZS', '% of population', ', '.join(map(str, sorted(d5.year.unique()))),
@@ -122,7 +148,7 @@ register('fig-05', 'Access to electricity', 'EG.ELC.ACCS.ZS', '% of population',
 pc = latest(af, 'per_capita_electricity'); pc = pc[pc.per_capita_electricity > 0]
 pcc = e[e.country.isin(COMP_OWID) & (e.year == 2024)][['iso3', 'country', 'year', 'per_capita_electricity']]
 d6 = pd.concat([pc, pcc])
-rc.hbar(d6, 'per_capita_electricity', 'figs/fig-06-electricity-per-person', highlight=FOCUS | set(COMP_WB), fmt='{:,.0f}', xmax=8000)
+hbar2(d6, 'per_capita_electricity', 'figs/fig-06-electricity-per-person', highlight=FOCUS | set(COMP_WB), fmt='{:,.0f}', xmax=8000)
 note(f'F6 n_af={len(pc)} median {pc.per_capita_electricity.median():.0f}; <500: {int((pc.per_capita_electricity<500).sum())}; Africa agg 2024 {A.loc[2024,"per_capita_electricity"]:.0f} (2015 {A.loc[2015,"per_capita_electricity"]:.0f}); world {W.loc[2024,"per_capita_electricity"]:.0f}')
 note('F6 comps: ' + ', '.join(f'{r.country} {r.per_capita_electricity:.0f}' for r in pcc.itertuples()))
 register('fig-06', 'Electricity generation per person, latest year', 'per_capita_electricity', 'kWh per person', 'latest year to 2024',
@@ -130,7 +156,7 @@ register('fig-06', 'Electricity generation per person, latest year', 'per_capita
 
 # Fig 7: share of firms experiencing electrical outages (enterprise surveys since 2015)
 d7 = wbl('IC.ELC.OUTG.ZS', comps=False, since=2015)
-rc.hbar(d7, 'value', 'figs/fig-07-firms-facing-outages', highlight=FOCUS, unit='%', fmt='{:.0f}', xmax=110)
+hbar2(d7, 'value', 'figs/fig-07-firms-facing-outages', highlight=FOCUS, unit='%', fmt='{:.0f}', xmax=110)
 note(f'F7 n={len(d7)} years={d7.year.value_counts().sort_index().to_dict()} median {d7.value.median():.1f}; >=75%: {int((d7.value>=75).sum())}; >=50%: {int((d7.value>=50).sum())}; min {d7.loc[d7.value.idxmin(),"country"]} {d7.value.min():.1f}; max {d7.loc[d7.value.idxmax(),"country"]} {d7.value.max():.1f}')
 note('F7 focus: ' + ', '.join(f'{r.country} {r.value:.1f} ({r.year})' for r in d7[d7.iso3.isin(FOCUS)].itertuples()))
 register('fig-07', 'Firms experiencing electrical outages', 'IC.ELC.OUTG.ZS', '% of firms', 'latest survey 2015 or later',
@@ -139,7 +165,7 @@ register('fig-07', 'Firms experiencing electrical outages', 'IC.ELC.OUTG.ZS', '%
 # Fig 8: lending interest rates (latest since 2020)
 d8 = wbl('FR.INR.LEND', since=2020)
 d8 = d8[d8.iso3 != 'WLD']
-rc.hbar(d8, 'value', 'figs/fig-08-lending-rates', highlight=FOCUS | set(COMP_WB), unit='%', fmt='{:.1f}')
+hbar2(d8, 'value', 'figs/fig-08-lending-rates', highlight=FOCUS | set(COMP_WB), unit='%', fmt='{:.1f}')
 afr8 = d8[d8.iso3.isin(rc.AFRICA)]
 note(f'F8 n_af={len(afr8)} years={afr8.year.value_counts().sort_index().to_dict()} median {afr8.value.median():.1f}; >15%: {int((afr8.value>15).sum())}')
 note('F8 comps/focus: ' + ', '.join(f'{r.country} {r.value:.1f} ({r.year})' for r in d8[d8.iso3.isin(FOCUS | set(COMP_WB))].itertuples()))
@@ -148,7 +174,7 @@ register('fig-08', 'Lending interest rate', 'FR.INR.LEND', '% per year', 'latest
 
 # Fig 9: medium- and high-tech share of manufacturing value added
 d9 = wbl('NV.MNF.TECH.ZS.UN')
-rc.hbar(d9, 'value', 'figs/fig-09-medium-high-tech-manufacturing', highlight=FOCUS | set(COMP_WB), unit='%', fmt='{:.0f}', xmax=62)
+hbar2(d9, 'value', 'figs/fig-09-medium-high-tech-manufacturing', highlight=FOCUS | set(COMP_WB), unit='%', fmt='{:.0f}', xmax=62)
 afr9 = d9[d9.iso3.isin(rc.AFRICA)]
 note(f'F9 n_af={len(afr9)} years={afr9.year.value_counts().to_dict()} median {afr9.value.median():.1f}; >=30: {int((afr9.value>=30).sum())}')
 note('F9 comps/focus/top: ' + ', '.join(f'{r.country} {r.value:.1f}' for r in d9.sort_values('value', ascending=False).head(8).itertuples()) + ' | ' +
@@ -158,7 +184,7 @@ register('fig-09', 'Medium- and high-tech share of manufacturing value added', '
 
 # Fig 10: fertiliser use per hectare
 d10 = wbl('AG.CON.FERT.ZS')
-rc.hbar(d10, 'value', 'figs/fig-10-fertiliser-use', highlight=FOCUS | set(COMP_WB), fmt='{:.0f}', xmax=680)
+hbar2(d10, 'value', 'figs/fig-10-fertiliser-use', highlight=FOCUS | set(COMP_WB), fmt='{:.0f}', xmax=680)
 afr10 = d10[d10.iso3.isin(rc.AFRICA)]
 note(f'F10 n_af={len(afr10)} years={afr10.year.value_counts().to_dict()} median {afr10.value.median():.1f}; <20: {int((afr10.value<20).sum())}')
 note('F10 comps/focus: ' + ', '.join(f'{r.country} {r.value:.1f}' for r in d10[d10.iso3.isin(FOCUS | set(COMP_WB))].itertuples()))
@@ -173,7 +199,7 @@ SOURCES.append(dict(figure='fig-10b (key numbers box)', title='Fertiliser consum
 
 # Fig 11: fuel imports as share of merchandise imports (latest since 2020)
 d11 = wbl('TM.VAL.FUEL.ZS.UN', comps=False, since=2020)
-rc.hbar(d11, 'value', 'figs/fig-11-fuel-imports', highlight=FOCUS, unit='%', fmt='{:.0f}', xmax=48)
+hbar2(d11, 'value', 'figs/fig-11-fuel-imports', highlight=FOCUS, unit='%', fmt='{:.0f}', xmax=48)
 note(f'F11 n={len(d11)} years={d11.year.value_counts().sort_index().to_dict()} median {d11.value.median():.1f}; >=20: {int((d11.value>=20).sum())}')
 note('F11 focus/top: ' + ', '.join(f'{r.country} {r.value:.1f} ({r.year})' for r in d11[d11.iso3.isin(FOCUS)].itertuples()) + ' | top ' +
      ', '.join(f'{r.country} {r.value:.1f}' for r in d11.sort_values('value', ascending=False).head(6).itertuples()))

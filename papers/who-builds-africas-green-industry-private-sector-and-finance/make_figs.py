@@ -38,7 +38,7 @@ def series(ind, start, countries):
     return d
 
 
-def scat(d, x, y, out, highlight=(), xlabel='', ylabel='', logx=False, diag=False, fit_on=None):
+def scat(d, x, y, out, highlight=(), xlabel='', ylabel='', logx=False, diag=False, fit_on=None, offsets=None):
     """Region-coloured scatter (local variant of rc.scatter): plain log tick labels, optional 45-degree line,
     optional dashed fit computed on the subset fit_on (iso3 set)."""
     from matplotlib.ticker import FuncFormatter
@@ -48,7 +48,7 @@ def scat(d, x, y, out, highlight=(), xlabel='', ylabel='', logx=False, diag=Fals
         ax.scatter(s[x], s[y], s=22, color=rc.REGION_COLOURS[reg], alpha=0.85, lw=0)
     for _, r in d.iterrows():
         if r['iso3'] in highlight:
-            ax.annotate(r['country'], (r[x], r[y]), xytext=(4, 2), textcoords='offset points', fontsize=6.8, fontweight='bold')
+            ax.annotate(r['country'], (r[x], r[y]), xytext=(offsets or {}).get(r['iso3'], (4, 2)), textcoords='offset points', fontsize=6.8, fontweight='bold')
     if logx:
         ax.set_xscale('log'); ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:g}'))
     if diag:
@@ -216,7 +216,8 @@ d11 = d1[['iso3', 'country', 'year', 'value']].rename(columns={'value': 'credit'
     mv[['iso3', 'year', 'value']].rename(columns={'value': 'mva', 'year': 'year_mva'}), on='iso3')
 d11 = d11[d11.credit > 0]
 scat(d11, 'credit', 'mva', 'figs/fig-09-credit-manufacturing', highlight=HL, xlabel='Domestic credit to private sector, % of GDP (log scale)',
-     ylabel='Manufacturing value added, % of GDP', logx=True, fit_on=set(rc.AFRICA))
+     ylabel='Manufacturing value added, % of GDP', logx=True, fit_on=set(rc.AFRICA),
+     offsets={'VNM': (-36, 4), 'CHN': (-10, 6), 'THA': (4, -9), 'MYS': (-38, -8)})
 a11 = d11[d11.iso3.isin(rc.AFRICA)]
 print(f"[credit-MVA] n Africa={len(a11)} corr(log credit, mva) Africa={np.corrcoef(np.log10(a11.credit), a11.mva)[0,1]:.2f} all={np.corrcoef(np.log10(d11.credit), d11.mva)[0,1]:.2f}; median MVA Africa {a11.mva.median():.1f}")
 print('    Asia MVA:', {r.iso3: round(r.mva, 1) for r in d11[d11.iso3.isin(ASIA)].itertuples()})
