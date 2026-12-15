@@ -1,7 +1,7 @@
 """Data charts for RITA White Paper No. 02, From geology to value chains (Ndubuisi & Avenyo).
 
 Rebuild all charts and the data package with:  python3 make_figs.py
-Outputs: figs/<name>.pdf|png|csv, data/from-geology-to-value-chains-data.xlsx, figs/numbers.json (numbers quoted in the text).
+Outputs: figs/<name>.pdf|png|csv, data/{SLUG}-data.xlsx, figs/numbers.json (numbers quoted in the text).
 All data come from the World Bank World Development Indicators (api.worldbank.org) or from sources cited in the paper.
 """
 import os, sys, json, time
@@ -191,7 +191,7 @@ def lines_custom(d, y, out, ylabel, fmt='{:,.0f}', unit='', ylim=None, annotate=
         fig.tight_layout(rect=(0, 0, 0.86, 1)); rc.save(fig, d, out)
 
 lines_custom(pt, 'value', 'figs/fig-power-indonesia', 'kWh per person per year', ylim=(0, 1800),
-             annotate=[(2014, 'IDN ore\nexport ban'), (2020, 'IDN nickel\nore ban')], height=3.0,
+             annotate=[(2014, 'IDN ore\nexport ban'), (2020, 'IDN nickel\nore ban')], height=2.7,
              nudge={'Zambia': -40, 'Zimbabwe': 40})
 keep('F power over time', pt, ['iso3', 'country', 'year', 'value'])
 src('Power use over time', 'Electric power consumption', 'kWh per capita', '2000-2024', 'Indonesia, DRC, Zambia, Zimbabwe, Morocco', 'EG.USE.ELEC.KH.PC')
@@ -207,7 +207,7 @@ w = tr.pivot_table(index=['iso3', 'country', 'year'], columns='measure', values=
 NUM['tr'] = {c: {int(r.year): {'ores': round(float(r.ores), 1) if pd.notna(r.ores) else None, 'manuf': round(float(r.manuf), 1) if pd.notna(r.manuf) else None}
                  for r in w[w.iso3 == c].itertuples() if r.year in (2000, 2010, 2013, 2014, 2019, 2020, 2023, 2024, 2025)} for c in w.iso3.unique()}
 LC['South Africa'] = '#C2502A'
-fig, axs = plt.subplots(1, 2, figsize=(rc.W, 2.9))
+fig, axs = plt.subplots(1, 2, figsize=(rc.W, 2.7))
 lines_custom(w, 'ores', None, '% of merchandise exports', fmt='{:.0f}', unit='%', ylim=(0, 100), ax=axs[0], fig=fig,
              annotate=[(2014, 'ban'), (2020, 'ban')], title='Ores and metals', nudge={'DR Congo': 4, 'Zambia': -4})
 lines_custom(w, 'manuf', None, '', fmt='{:.0f}', unit='%', ylim=(0, 100), ax=axs[1], fig=fig,
@@ -253,7 +253,7 @@ src('Exports to Sub-Saharan Africa', 'Merchandise exports to low- and middle-inc
 # Fig J: cobalt value step (restyled from the paper; Ndubuisi et al. 2025)
 # ======================================================================
 cob = pd.DataFrame({'stage': ['At extraction', 'After local refining'], 'usd_per_kg': [5.80, 16.20]})
-fig, ax = plt.subplots(figsize=(rc.W, 2.0))
+fig, ax = plt.subplots(figsize=(rc.W, 1.7))
 ax.barh([1, 0], cob.usd_per_kg, color=['#B9B6AE', '#C2502A'], height=0.55)
 for yv, v in zip([1, 0], cob.usd_per_kg):
     ax.text(v + 0.25, yv, f'US${v:.2f}', va='center', fontsize=9, fontweight='bold', color=rc.INK)
@@ -270,7 +270,7 @@ src('Cobalt value step', 'Unit value of Congolese cobalt', 'US$ per kg', 'as rep
 # Fig K: projected battery material demand growth (restyled; Xu et al. 2020)
 # ======================================================================
 xu = pd.DataFrame({'material': ['Nickel', 'Lithium', 'Cobalt', 'Most other materials'], 'low': [28, 18, 17, 15], 'high': [31, 20, 19, 20]})
-fig, ax = plt.subplots(figsize=(rc.W, 2.3))
+fig, ax = plt.subplots(figsize=(rc.W, 1.95))
 yy = np.arange(len(xu))[::-1]
 for yv, r in zip(yy, xu.itertuples()):
     ax.barh(yv, r.low, color=rc.tint('#4A6C8C', 0.7), height=0.5)
@@ -314,7 +314,7 @@ readme = pd.DataFrame({'RITA White Paper No. 02: From geology to value chains (N
     'Ores and metals = SITC 27, 28 and 68; manufactures = SITC 5-8 excluding 68 (World Bank definitions). Non-monetary gold is in neither.',
     'Cobalt and battery demand figures are taken from the cited studies, not computed by RITA.',
     f'Built by make_figs.py on {ACCESS}. No values are estimated or interpolated.']})
-with pd.ExcelWriter('data/from-geology-to-value-chains-data.xlsx') as xw:
+with pd.ExcelWriter(f'data/{SLUG}-data.xlsx') as xw:
     readme.to_excel(xw, sheet_name='README', index=False)
     pd.DataFrame(SOURCES).to_excel(xw, sheet_name='Sources', index=False)
     for k, v in SHEETS.items(): v.to_excel(xw, sheet_name=k[:31], index=False)
