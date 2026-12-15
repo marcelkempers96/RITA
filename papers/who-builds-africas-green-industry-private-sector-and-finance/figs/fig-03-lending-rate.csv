@@ -1,0 +1,39 @@
+iso3,country,year,value,indicator,source,url,region
+CHN,China,2024,4.35,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Asia
+MYS,Malaysia,2025,4.82472886111111,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Asia
+THA,Thailand,2025,4.9875,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Asia
+BFA,Burkina Faso,2021,6.25,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,West Africa
+BEN,Benin,2021,6.25,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,West Africa
+BWA,Botswana,2024,6.26,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Southern Africa
+CPV,Cabo Verde,2025,7.74712195998855,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,West Africa
+DZA,Algeria,2025,8.0,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,North Africa
+COM,Comoros,2022,8.03375,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,East Africa
+IDN,Indonesia,2025,8.50158323159016,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Asia
+IND,India,2022,8.56714285714286,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Asia
+BGD,Bangladesh,2025,8.62333333333333,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Asia
+MUS,Mauritius,2025,9.0,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,East Africa
+VNM,Vietnam,2023,9.323,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Asia
+ZMB,Zambia,2020,9.47916666666667,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Southern Africa
+SYC,Seychelles,2025,9.85217092419297,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,East Africa
+ZAF,South Africa,2025,10.6875,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Southern Africa
+SWZ,Eswatini,2024,10.875,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Southern Africa
+NAM,Namibia,2024,10.9566133964356,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Southern Africa
+LSO,Lesotho,2024,11.2083333333333,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Southern Africa
+BDI,Burundi,2025,12.3743112233375,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,East Africa
+LBR,Liberia,2025,12.9942129629629,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,West Africa
+SSD,South Sudan,2025,14.2916350675821,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,East Africa
+RWA,Rwanda,2024,16.0166666666666,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,East Africa
+KEN,Kenya,2024,16.5931072517573,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,East Africa
+TZA,Tanzania,2020,16.6795341089585,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,East Africa
+MOZ,Mozambique,2025,17.5333333333333,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Southern Africa
+STP,São Tomé & Príncipe,2025,17.7439197530864,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Central Africa
+NGA,Nigeria,2025,18.4535508694791,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,West Africa
+AGO,Angola,2025,19.3721026206228,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Southern Africa
+UGA,Uganda,2018,19.8465587059191,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,East Africa
+SLE,Sierra Leone,2025,21.4352243589743,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,West Africa
+GMB,Gambia,2025,22.0,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,West Africa
+COD,DR Congo,2025,24.1060877826195,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Central Africa
+EGY,Egypt,2024,24.2916666666666,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,North Africa
+MWI,Malawi,2024,37.0641666666666,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Southern Africa
+ZWE,Zimbabwe,2025,46.363185964308,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,Southern Africa
+MDG,Madagascar,2025,60.0,Lending interest rate (%),"World Bank, World Development Indicators (FR.INR.LEND), accessed December 2026",https://data.worldbank.org/indicator/FR.INR.LEND,East Africa
