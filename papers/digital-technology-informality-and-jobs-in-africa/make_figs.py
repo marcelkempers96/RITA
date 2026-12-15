@@ -215,7 +215,7 @@ accl = latest(acc, since=2021)
 am = a11.merge(accl[['iso3', 'value', 'year']].rename(columns={'value': 'latest', 'year': 'latest_year'}), on='iso3')
 mm = latest(load('mobileaccount.t.d'), since=2021)
 am = am.merge(mm[['iso3', 'value']].rename(columns={'value': 'mobile_money'}), on='iso3', how='left')
-rc.dumbbell(am, 'v2011', 'latest', 'figs/f07-account-ownership', a_name='2011', b_name='Latest (2021–2024)', unit='%',
+rc.dumbbell(am, 'v2011', 'latest', 'figs/f07-account-ownership', a_name='2011', b_name='Latest (2024)', unit='%',
             highlight=FOCUS, xlabel='Adults with an account at a financial institution or mobile money provider (% of ages 15+)')
 am['change'] = am.latest - am.v2011
 note('Accounts: countries', len(am)); note('Accounts: years latest', yrange(am.rename(columns={'latest_year': 'year'})))
@@ -304,7 +304,7 @@ open('figs/numbers.txt', 'w').write('\n'.join(f'{a}: {b}' for a, b in NUM) + '\n
 # ---------------------------------------------------------------- data package
 os.makedirs('data', exist_ok=True)
 readme = pd.DataFrame({'README': [
-    'Data package for RITA Study No. 06: Connected but informal. Digital technology, firm capabilities and jobs in Africa (Avenyo and Ndubuisi, 2026).',
+    'Data package for RITA Study No. 06: Connected but informal. Digital technology, firm capabilities and jobs in Africa (Avenyo, Ndubuisi and Kempers, 2026).',
     'One sheet per chart with the exact data plotted; the Sources sheet lists variable, unit, years, geography, source, URL and access date.',
     'All series were downloaded from the World Bank API (api.worldbank.org) in December 2026 by fetch_data.py and charted by make_figs.py.',
     'Latest available year differs by country; the year is given in each row. Countries without data are omitted, never imputed.',

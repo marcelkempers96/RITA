@@ -39,7 +39,7 @@ def hbar2(df, value, out, label='country', highlight=(), xmax=None, unit='', fmt
         for t, i in zip(ax.get_yticklabels(), part['iso3']):
             if i in hl: t.set_fontweight('bold')
         for yi, v in zip(y, part[value]):
-            ax.text(v + xm * 0.012, yi, fmt.format(v) + unit, va='center', ha='left', fontsize=6.5, color=rc.INK)
+            ax.text(v + xm * 0.012, yi, fmt.format(v + 1e-9) + unit, va='center', ha='left', fontsize=6.5, color=rc.INK)
         ax.set_xlim(0, xm); ax.set_ylim(-0.6, k - 0.4); ax.spines['left'].set_visible(False)
         ax.tick_params(axis='x', labelsize=6.6)
         if ref:
@@ -81,7 +81,7 @@ fig, ax = plt.subplots(figsize=(rc.W, 2.7))
 cols = {'Solar': rc.REGION_COLOURS['Southern Africa'], 'Wind': rc.REGION_COLOURS['East Africa']}
 for s, d in ts.groupby('series'):
     ax.plot(d.year, d.twh, color=cols[s], lw=1.8)
-    ax.text(2024.3, d.twh.iloc[-1], f'{s} {d.twh.iloc[-1]:.1f} TWh', color=cols[s], fontsize=7.4, va='center', fontweight='bold')
+    ax.text(2024.3, d.twh.iloc[-1], f'{s} {d.twh.iloc[-1] + 1e-9:.1f} TWh', color=cols[s], fontsize=7.4, va='center', fontweight='bold')
 ax.axvline(2015, color=rc.MUTE, lw=0.6, ls=(0, (3, 2)))
 ax.text(2015.2, 37, '2015', fontsize=6.6, color=rc.MUTE, family=rc.MONO, va='top')
 ax.set_xlim(2005, 2027.8); ax.set_xticks([2005, 2010, 2015, 2020, 2024]); ax.spines['bottom'].set_bounds(2005, 2024); ax.set_ylim(0, 40); ax.set_ylabel('TWh per year', color=rc.MUTE, fontsize=7.5)
@@ -222,7 +222,7 @@ SHEETS['fact-strips'] = ff.astype(str)
 with pd.ExcelWriter(f'data/{SLUG}-data.xlsx') as xw:
     pd.DataFrame({'README': [
         "RITA White Paper No. 05: Sun, wind and hydrogen: which green energy industries can Africa build? (December 2026)",
-        'Authors: Gideon Ndubuisi and Elvis Korku Avenyo. Research Institute for Transitions in Africa (ritafrica.org).',
+        'Authors: Gideon Ndubuisi, Elvis Korku Avenyo and Marcel Kempers. Research Institute for Transitions in Africa (ritafrica.org).',
         'This workbook holds the data behind every chart, stat tile, fact strip and key-numbers box in the paper.',
         'Sheet "Sources" lists each figure with variable, unit, years, geography, source, URL and access date.',
         'One sheet per figure holds the exact values plotted. Values are as published by the source; nothing is estimated or interpolated.',
