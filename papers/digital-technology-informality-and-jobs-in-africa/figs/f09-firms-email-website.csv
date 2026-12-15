@@ -1,0 +1,29 @@
+iso3,country,year,website,email
+NGA,Nigeria (2014),2014,22.3,23.5
+TCD,Chad (2018),2018,9.5,24.9
+SLE,Sierra Leone (2017),2017,7.0,29.1
+TZA,Tanzania (2013),2013,22.6,30.0
+COD,DR Congo (2013),2013,17.0,31.4
+UGA,Uganda (2013),2013,19.2,39.7
+LSO,Lesotho (2016),2016,14.9,44.6
+LBR,Liberia (2017),2017,13.3,47.3
+SSD,South Sudan (2014),2014,25.6,51.2
+CIV,Côte d'Ivoire (2016),2016,18.1,53.7
+CMR,Cameroon (2016),2016,22.6,54.4
+NER,Niger (2017),2017,33.0,56.5
+GIN,Guinea (2016),2016,19.0,58.5
+MDG,Madagascar (2013),2013,29.5,62.0
+SEN,Senegal (2014),2014,34.6,64.7
+GHA,Ghana (2013),2013,33.2,64.9
+BDI,Burundi (2014),2014,25.6,67.0
+SDN,Sudan (2014),2014,64.7,67.0
+MLI,Mali (2016),2016,42.2,69.6
+BEN,Benin (2016),2016,38.3,70.2
+DJI,Djibouti (2013),2013,40.7,71.6
+SWZ,Eswatini (2016),2016,62.5,73.1
+ETH,Ethiopia (2015),2015,34.8,74.0
+ZWE,Zimbabwe (2016),2016,38.7,75.1
+NAM,Namibia (2014),2014,39.4,78.1
+MWI,Malawi (2014),2014,44.9,79.6
+MRT,Mauritania (2014),2014,40.6,82.3
+TGO,Togo (2016),2016,29.8,82.6

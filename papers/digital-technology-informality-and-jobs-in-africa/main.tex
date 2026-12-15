@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../shared/rita-paper}
+\addbibresource{refs.bib}
+\ritasetup{kind=Study, number=06, programme=INN, date=December 2026,
+  title={Connected but informal},
+  subtitle={Digital technology, firm capabilities and jobs in Africa},
+  authors={Elvis Korku Avenyo and Gideon Ndubuisi},
+  affiliations={University of Johannesburg; Delft University of Technology},
+  shorttitle={Connected but informal},
+  slug=digital-technology-informality-and-jobs-in-africa,
+  citation={Avenyo, E. K., \& Ndubuisi, G. (2026). Connected but informal: Digital technology, firm capabilities and jobs in Africa. RITA Study No. 06. Research Institute for Transitions in Africa.}}
+
+\newcommand{\figsource}[1]{\textit{Source:} #1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+\ritacover
+
+%%ABSTRACT%%
+
+\begin{ritakeybox}[Key messages]
+%%KEYMESSAGES%%
+\end{ritakeybox}
+
+\clearpage
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\clearpage
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+For most African workers, the question of what digital technology does for jobs is not about robots or artificial intelligence. It is about whether the mobile phone in a tailor's pocket brings in more orders, whether a metal fabricator with an email address and a website wins a contract with a formal buyer, whether a mobile money wallet keeps a market trader in business when a shock hits, and whether a manufacturer that digitises its supplier relations hires more people or fewer. These are firm-level decisions taken under tight constraints, and most of them are taken in the informal economy, where the majority of Africa's non-agricultural workers earn their living (Section~\ref{sec:landscape}). The material stake is therefore large. Africa's labour force is growing faster than that of any other region, and the jobs available to it are mostly small, informal and of low productivity \citep{choi2019future,sumberg2021missing}. If digital technology is to help, it must do so through these firms and not around them.
+
+Connectivity has spread fast. Mobile subscriptions now exceed one per adult in many African countries and internet use has risen several-fold since 2010 (Section~\ref{sec:landscape}). Yet the jobs that this connectivity was expected to bring have been uneven, and the share of workers in vulnerable and informal employment has fallen only slowly. The World Bank's \emph{Digital Africa} report puts the gap starkly: areas with at least 3G mobile internet cover 84 per cent of Africa's population, but only 22 per cent use such services \citep{begazo2023digital}. Among microenterprises in seven sub-Saharan African countries, fewer than 7 per cent use a smartphone and fewer than 6 per cent use a computer for their business \citep{atiyas2023microenterprises}. The central puzzle is thus not simply whether Africa is connected, but why connection so often fails to change what firms do and how many people they employ, and why the gap appears widest for the informal enterprises that employ most workers.
+
+This study asks one question: \emph{under what firm and country conditions does digital technology adoption translate into more and better jobs in Africa, and why do those conditions hold so rarely for informal enterprises?} We answer it by bringing together a decade of research by the authors and their collaborators, now part of RITA's programme on innovation, firms and work. That body of work includes a firm-level survey of 516 South African manufacturers on digital technology adoption and capabilities \citep{avenyo2024determinants,avenyo2023capabilities,avenyo2022disruptive}, repeated cross-sections of 483 Ghanaian manufacturing enterprises that span the formal and informal sectors \citep{fu2024icts}, an original survey of 513 informal enterprises in urban Ghana \citep{avenyo2018informal,avenyo2023learning,avenyo2021gender}, a panel of 45 sub-Saharan African countries on digital infrastructure and services employment \citep{ndubuisi2021digital}, cross-country evidence on internet quality and technical efficiency \citep{ndubuisi2022quality}, firm-level evidence on innovation and employment in sub-Saharan Africa \citep{avenyo2019employment,avenyo2021competition}, a survey of the literature on digital platforms and development \citep{fu2021platforms} and real-time evidence on how informal workers fared during COVID-19 \citep{balde2021covid}. We read this evidence alongside the wider literature and new descriptive data for all African countries with available statistics.
+
+The study makes three contributions. The first is conceptual: we distinguish \emph{connectivity}, a household's or firm's access to digital infrastructure and devices, from \emph{digital capability}, the firm's ability to put digital tools to productive use across its business functions and to absorb the organisational changes that use requires. The distinction explains why access can rise without a corresponding change in jobs. The second contribution is a framework that links connectivity, depth of use, absorptive complements and four employment channels, with formality treated as a gradient that bundles the complements rather than as a binary status. The third is an honest accounting of the evidence. RITA's firm-level studies show that digital adoption is shaped by innovation, skills, ownership, export links and finance, and that the employment returns to internet use are larger in more formal enterprises. They do not yet show causal effects with the precision that policy would like, and several of the most cited continental estimates have been contested \citep{roodman2024comment}. We are explicit about where the evidence is strong, where it is suggestive and where it is missing.
+
+The remainder of the study is organised as follows. Section~\ref{sec:lit} traces the literatures on which the argument builds. Section~\ref{sec:concept} defines connectivity and digital capability and sets out the framework. Section~\ref{sec:landscape} documents Africa's digital and labour-market landscape with new data for up to 54 countries. Section~\ref{sec:evidence} presents the evidence by domain. Section~\ref{sec:discussion} discusses what the evidence means for the literatures. Sections~\ref{sec:conclusion} to \ref{sec:further} conclude, set out policy implications and identify the research still needed.
+
+%======================================================================
+\section{From diffusion to capability: a short genealogy}\label{sec:lit}
+
+The argument of this study draws on three literatures that have developed largely in parallel: the economics of technology diffusion and the productivity of information and communication technologies (ICTs); the growing body of work on connectivity and jobs in Africa; and the economics of informality. Each answers part of our question, and the analytical problem we address lies where they meet.
+
+\subsection{Diffusion, general-purpose technologies and the intensive margin}
+
+ICTs are the archetypal general-purpose technology: pervasive, improving over time and capable of spawning complementary innovations in the sectors that use them \citep{bresnahan1995gpt}. The defining feature of such technologies is that their returns depend on what users build around them. Firm-level work in advanced economies showed that the productivity gains from computers depended on organisational investments in work practices, decision rights and skills, and that many of the benefits were intangible and hard to measure \citep{brynjolfsson2000beyond}. Differences in management practices help to explain why the same information technology yields larger productivity gains in some firms than in others \citep{bloom2012americans}. Digital technologies also change the economics of transactions by lowering the costs of search, replication, transport, tracking and verification \citep{goldfarb2019digital}, which is why their first effects in poor economies often appear in markets rather than in factories.
+
+The diffusion literature adds a crucial distinction between the extensive and the intensive margin of adoption. Using data on technologies over two centuries, \citet{comin2018technology} show that the lags with which new technologies reach poor countries have converged towards those of rich countries, while the intensity with which they are used once they arrive has diverged, and that this pattern accounts for about 80 per cent of the income divergence between rich and poor countries since 1820. The implication for Africa is direct. Counting connections measures the extensive margin; development depends on the intensive margin, which is governed by the capabilities of the firms and workers who use the technology. The firm-level evidence for developing countries points the same way. \citet{commander2011ict} find a strong association between ICT capital and productivity among manufacturers in Brazil and India, but poorer infrastructure is associated with both lower adoption and lower returns. \citet{cirera2022bridging} document that access to technology is not enough: firms in developing countries lag most in how intensively they use technologies for core business functions.
+
+This literature connects to an older tradition on technological capability. \citet{lall1992capabilities} and \citet{bell1993accumulation} argued that capabilities are accumulated through deliberate effort and are firm-specific, so that two firms with the same equipment may achieve very different results. \citet{cohen1990absorptive} showed that a firm's ability to recognise, assimilate and apply external knowledge depends on its prior related knowledge. Digital tools are external knowledge embodied in devices and software; their returns therefore depend on absorptive capacity, which is unevenly distributed across firms.
+
+\subsection{Technology, tasks and jobs}
+
+The labour-market literature explains why the employment effects of a technology are ambiguous in sign. Computerisation substitutes for workers in routine tasks that follow explicit rules and complements workers in non-routine problem-solving and communication \citep{autor2003skill}. Automation displaces labour from some tasks, while new technologies can reinstate labour by creating new tasks, and the net effect on employment depends on the balance between the two \citep{acemoglu2019automation}. For Africa, the concern has been less about displacement within firms than about the narrowing of the manufacturing route to development: countries are reaching their peak manufacturing employment at lower levels of income than earlier industrialisers did \citep{rodrik2016premature}, and the digitalisation and automation of global production may change the competitiveness of low-wage locations \citep{hallward2017trouble}. RITA's own estimates show that robotisation raises exports along both the extensive and the intensive margin \citep{ndubuisi2018robotization}, which implies that frontier technologies used elsewhere reshape the markets in which African producers compete, even where those producers use none of them.
+
+\subsection{Connectivity and jobs in Africa}
+
+A large body of evidence on Africa shows that mobile phones lowered communication costs and improved the functioning of markets. Mobile phone coverage in Niger reduced grain price dispersion across markets by 10 to 16 per cent \citep{aker2010niger}, mirroring earlier evidence from fisheries in South India \citep{jensen2007digital}, and the wider evidence on mobile phones and development in Africa points to gains in market efficiency and producer and consumer welfare in specific settings \citep{aker2010mobile}. Mobile money lowered the cost of transfers. In Kenya, households using M-PESA maintained consumption after negative shocks, whereas consumption fell by 7 per cent for non-users \citep{jack2014risk}, and access to mobile money lifted an estimated 194,000 households out of poverty, with effects that ran partly through occupational choice as women moved from agriculture into business \citep{suri2016mobile}. A review of the wider evidence concludes that the case for risk sharing is convincing, while direct evidence on welfare and saving is less firm \citep{aron2018mobile}.
+
+The evidence on internet connectivity and jobs is more recent and more contested. \citet{hjort2019arrival} exploit the staggered arrival of submarine cables in 12 African countries and report large positive effects on employment, driven by higher-skill occupations and supported by firm entry, productivity and exporting. A reanalysis argues that these results are largely not robust to alternative geocoding of survey locations, to correcting for a satellite changeover and to alternative definitions of the treated zone \citep{roodman2024comment}. District-level evidence for Rwanda finds that mobile internet coverage raised employment opportunities and changed the composition of employment between 2002 and 2019 \citep{caldarola2023rwanda}, whereas evidence from Uganda finds no positive association between mobile internet use and employment, but a positive one for basic mobile phones \citep{balgobin2022uganda}. A review of 153 studies concludes that estimates vary widely with the context, the outcome and the form of internet studied, with sizable impacts in many but not all settings \citep{hjort2025connectivity}. The broad policy literature reaches a similar conclusion in different language: digital dividends depend on analogue complements such as competition, skills and accountable institutions \citep{worldbank2016wdr}, and Africa's future of work depends on combining inclusive digital technologies with human capital, the productivity of informal enterprises and social protection \citep{choi2019future}.
+
+\subsection{Informality and the dual economy}
+
+The third literature concerns the firms in which most African workers are employed. In the dual view, informal firms are small, run by managers with little education, rarely access external finance, sell largely to informal customers for cash and seldom become formal, so that growth comes mainly from the expansion of the formal sector \citep{laporta2014informality}. Other work stresses heterogeneity within informality, including large informal firms whose sales rival those of formal firms \citep{benjamin2012informal}, the costs that informality imposes on productivity and public finances \citep{ohnsorge2022shadow,ulyssea2020informality} and the innovation that takes place in informal enterprises \citep{kraemermbula2016informal,fu2018innovation}. RITA's own research is firmly in the heterogeneity camp. Informal enterprises in urban Ghana innovate, mostly incrementally and over several years, and these innovations matter for their survival \citep{avenyo2018informal}; they learn through apprenticeship and through competitive interaction with formal firms \citep{avenyo2023learning}.
+
+The analytical problem that follows from these literatures is specific. The diffusion literature shows that returns depend on the intensive margin but rarely examines informal firms. The connectivity literature estimates average effects of access at the level of places, which cannot reveal which firms convert access into jobs. The informality literature describes the constraints of informal firms but has only recently asked how digital tools interact with them \citep{atiyas2021senegal,girollet2024divides,girollet2025coverage}. What is missing is a framework that separates access from capability, traces how capability turns into employment through distinct channels, and explains why formality conditions the result. The next section develops such a framework.
+
+%======================================================================
+\section{Connectivity and digital capability: concept and framework}\label{sec:concept}
+
+\subsection{Two things that are often counted as one}
+
+We define \emph{connectivity} as access to digital infrastructure, devices and services: network coverage, a phone or computer, a data plan or a mobile money account. It is a property of a place or a user and is what most aggregate statistics measure. We define \emph{digital capability} as a firm's ability to use digital tools productively across its business functions (dealing with suppliers and customers, managing production and inventory, handling payments and finance, developing products) and to make the organisational, skill and financial changes that such use requires. Capability is a property of the firm, accumulated through effort and conditioned by its other resources, in the sense of \citet{lall1992capabilities}. The two are related, since capability cannot be exercised without access, but they are not the same thing, and the gap between them is the subject of this study. Table~\ref{tab:distinction} sets out the contrast.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Connectivity and digital capability compared.}\label{tab:distinction}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}LL@{}}
+\toprule
+\textbf{Dimension} & \textbf{Connectivity} & \textbf{Digital capability} \\
+\midrule
+Unit & Place, household or individual user & Firm (or self-employed worker as a firm) \\
+\addlinespace
+Typical measure & Coverage, subscriptions, internet users, account ownership & Use by business function; intensity and sophistication of use; complementary investments \\
+\addlinespace
+Margin of adoption & Extensive: is the technology available and owned? & Intensive: for which tasks, how often and with what organisational change? \\
+\addlinespace
+Main constraints & Infrastructure, affordability of devices and data, electricity & Skills, finance, management, market links, perceived need \\
+\addlinespace
+Link to jobs & Indirect, through lower transaction costs and market access & Direct, through scale, task substitution, entry and job quality \\
+\addlinespace
+What raises it & Network investment, competition, lower prices & Learning, complementary investment, formal links, demand \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\footnotesize
+\item \figsource{authors' elaboration, building on \citet{comin2018technology}, \citet{cirera2022bridging} and \citet{avenyo2024determinants}.}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+A stylised example shows why the distinction matters for jobs. Consider two furniture workshops in the same Accra neighbourhood, each with three workers and each owner with a smartphone and a mobile money account. Both are equally connected. The first owner uses the phone to call suppliers instead of sending an apprentice to the timber market, and to receive payment from regular customers. The workshop saves time and travel, and over a year it no longer needs the extra pair of hands it used to hire for errands: connectivity has substituted for a task without changing the scale of the business. The second owner, who learned bookkeeping during an apprenticeship and has sold to a formal hotel, uses the same phone to post designs on social media, takes deposits by mobile money to finance timber purchases, and keeps a simple record of orders that a microfinance lender accepts as evidence of turnover. Within a year the workshop serves customers across the city and hires two more workers. The two workshops have the same connectivity and different digital capabilities, and the jobs outcome differs in sign. The example is hypothetical, but each element maps onto patterns in the evidence: basic mobile phone use is associated with fewer workers in Ghanaian enterprises while internet use is associated with employment growth \citep{fu2024icts}; mobile money used to pay suppliers and receive payments is a significant correlate of productivity and sales among informal micro-firms in Senegal \citep{atiyas2021senegal}; and apprenticeship and competitive links with formal firms raise the innovativeness of informal enterprises in Ghana \citep{avenyo2023learning}.
+
+The distinction matters because it changes what policy must do. If the binding constraint were connectivity, network investment and lower data prices would be sufficient, and digital policy would be infrastructure policy. If the binding constraint is capability, connectivity is necessary but not sufficient, and digital policy must also address the skills, finance, management and market links that let firms convert access into scale.
+
+\subsection{A framework with four components}
+
+Figure~\ref{fig:framework} sets out the framework. It has four components linked in sequence, a cross-cutting gradient and a set of country conditions. Each component is defined below by its job in the framework and by what it is not.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  box/.style={draw=ritaink, line width=0.5pt, fill=white, align=center, inner sep=3pt, text width=27mm, minimum height=15mm, execute at begin node={\hyphenpenalty=10000}},
+  ch/.style={draw=chartblue, line width=0.6pt, fill=chartblue!8, align=left, text width=33mm, inner sep=3pt, minimum height=8.5mm, execute at begin node={\hyphenpenalty=10000}},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.6pt, ritaink},
+  darr/.style={-{Stealth[length=2.2mm]}, line width=0.5pt, ritamute, dashed}]
+\node[box] (con) at (0,0) {\textbf{Connectivity}\\coverage, devices, data, accounts};
+\node[box] (use) at (3.6,0) {\textbf{Depth of use}\\by business function};
+\node[box] (comp) at (3.6,-2.9) {\textbf{Absorptive complements}\\skills, finance, innovation, market links};
+\node[ch] (c1) at (8.4,1.55) {\textbf{Scale} (+)\\new markets, more sales};
+\node[ch] (c2) at (8.4,0.35) {\textbf{Task substitution} ($-$)\\fewer coordination tasks};
+\node[ch] (c3) at (8.4,-0.85) {\textbf{Entry and reallocation} (+/$-$)\\new firms, exit, competition};
+\node[ch] (c4) at (8.4,-2.05) {\textbf{Job quality} (?)\\temporary, skilled, safer};
+\draw[arr] (con) -- (use);
+\draw[arr] (use.east) -- ++(0.45,0) |- (c1.west);
+\draw[arr] (use.east) -- ++(0.45,0) |- (c2.west);
+\draw[arr] (use.east) -- ++(0.45,0) |- (c3.west);
+\draw[arr] (use.east) -- ++(0.45,0) |- (c4.west);
+\draw[arr] (comp) -- node[right, font=\sffamily\scriptsize, align=left]{converts access\\into use} (use);
+\draw[darr] (comp.east) -| node[pos=0.25, below, font=\sffamily\scriptsize]{tilts the balance} ($(c4.south)+(-0.4,0)$);
+\node[draw=ritamute, dashed, line width=0.5pt, rounded corners=3pt, fill=ritapaper, align=center, text width=27mm, inner sep=3pt, minimum height=15mm] (form) at (0,-2.9) {\textbf{Formality gradient}\\bundles the complements};
+\draw[darr] (form) -- (comp);
+\node[draw=laterite!80, dashed, line width=0.6pt, rounded corners=3pt, fill=laterite!6, minimum width=13.4cm, minimum height=0.9cm, align=center, font=\sffamily\footnotesize] (ctry) at (4.4,-4.55) {\textbf{Country conditions (moderators):} internet quality and network size, institutions, macroeconomic stability, education, electricity};
+\draw[darr, color=laterite!80] (0,-4.1) -- (form.south);
+\draw[darr, color=laterite!80] (3.6,-4.1) -- (comp.south);
+\draw[darr, color=laterite!80] (8.4,-4.1) -- (c4.south);
+\end{tikzpicture}
+\caption{The connectivity--capability--jobs framework. Connectivity is converted into depth of use by absorptive complements, which formality bundles; depth of use acts on employment through four channels whose balance differs across firms. Solid arrows show primary relationships; dashed arrows show conditioning influences. Source: authors, building on \citet{fu2024icts}, \citet{avenyo2024determinants}, \citet{ndubuisi2021digital,ndubuisi2022quality} and \citet{acemoglu2019automation}.}\label{fig:framework}
+\end{figure}
+
+The first component is \emph{connectivity}. Its job is to make digital use possible by providing coverage, devices, affordable data, electricity to charge them and accounts through which to pay and be paid. It is not adoption: a firm owner may own a smartphone and use it only for personal calls. Connectivity is measured well in aggregate statistics, and Section~\ref{sec:landscape} shows how far it has spread.
+
+The second component is \emph{depth of use}. Its job is to capture which business functions a firm has digitised and how intensively: supplier relations, customer relations, payments, production planning, product development or accounting. Depth of use is where the intensive margin of \citet{comin2018technology} becomes visible at the firm level, and it is what RITA's South African survey measures by distinguishing adoption across business functions \citep{avenyo2024determinants}. It is not the number of devices: a firm with one internet-connected computer running inventory software may use digital technology more deeply than one with several phones used only for calls.
+
+The third component is \emph{absorptive complements}. Their job is to convert connectivity into depth of use, and they include skills, finance, innovation and learning routines, management practices, and links to export markets, foreign owners and formal buyers. These complements are what \citet{cohen1990absorptive} call absorptive capacity and what the \citet{worldbank2016wdr} calls analogue complements. They are not general firm quality. Each complement opens a specific route: finance pays for devices and software, skills make sophisticated use possible, and market links create a reason to use digital tools to coordinate with demanding buyers.
+
+The fourth component is the set of \emph{employment channels}. Their job is to show how depth of use changes the number and quality of jobs. The \emph{scale} channel raises employment when digital tools open new markets or lower costs enough for output to expand. The \emph{task substitution} channel reduces employment when digital tools replace coordination, errand, clerical or routine production tasks without an expansion in output \citep{autor2003skill}. The \emph{entry and reallocation} channel works at the level of markets, as lower costs encourage new firms and shift sales between incumbents. The \emph{job quality} channel concerns whether new jobs are permanent or temporary, skilled or unskilled, and protected or exposed. The channels are not alternatives: they operate together, and the net employment effect for a given firm depends on which dominates. This is the firm-level analogue of the displacement and reinstatement effects of \citet{acemoglu2019automation}.
+
+Two further elements condition the whole. The \emph{formality gradient} bundles the absorptive complements. Formal registration in itself does not make a firm more capable, but formality is correlated with access to credit, contracts with formal buyers, larger scale, more educated managers and exporting, all of which are complements to digital use \citep{laporta2014informality,benjamin2012informal}. We therefore treat formality as a gradient rather than a binary, following the measurement of enterprise formality in \citet{fu2024icts}. \emph{Country conditions} moderate the returns to every component: the quality of internet services and the size of the network of users, institutional quality, macroeconomic stability, education and the reliability of electricity \citep{ndubuisi2021digital,ndubuisi2022quality}. Table~\ref{tab:framework} summarises the components.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Framework components: their job, what they are not and how they are measured.}\label{tab:framework}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}P{2.4cm}LLL@{}}
+\toprule
+\textbf{Component} & \textbf{Job in the framework} & \textbf{What it is not} & \textbf{Measured in RITA's work by} \\
+\midrule
+Connectivity & Makes digital use possible & Adoption or use & Internet users, digital infrastructure index \citep{ndubuisi2021digital} \\
+\addlinespace
+Depth of use & Records which functions are digitised and how intensively & A count of devices & Adoption by business function, 516 South African firms \citep{avenyo2024determinants} \\
+\addlinespace
+Absorptive complements & Convert access into use & General firm quality & Innovation, skills, ownership, exporting, capital \citep{avenyo2024determinants} \\
+\addlinespace
+Employment channels & Translate use into jobs and job quality & A single net effect & Employment growth by ICT type \citep{fu2024icts}; job types \citep{avenyo2019employment} \\
+\addlinespace
+Formality gradient & Bundles the complements & A legal status alone & Degree of enterprise formality \citep{fu2024icts} \\
+\addlinespace
+Country conditions & Moderate returns & Fixed background & Institutions, inflation, education, internet quality \citep{ndubuisi2021digital,ndubuisi2022quality} \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\footnotesize
+\item \figsource{authors.}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Hypotheses}
+
+The framework yields four hypotheses that guide the reading of the evidence in Section~\ref{sec:evidence}. They are hypotheses, not findings, and we assess each against the available evidence.
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{H1 (depth before access).} Employment gains rise with the depth of digital use across business functions rather than with access alone; basic connectivity used for coordination may be neutral or labour-saving for small firms.
+\item \textbf{H2 (complements).} The returns to digital use depend on absorptive complements, and formality matters for jobs largely because it bundles them.
+\item \textbf{H3 (substitution in small informal firms).} In informal micro-enterprises that cannot expand output, digital tools are more likely to substitute for coordination labour than to create jobs.
+\item \textbf{H4 (country conditions).} The employment and efficiency returns to digital infrastructure rise with internet quality and network size, institutional quality, macroeconomic stability and skills.
+\end{itemize}
+
+%%LANDSCAPE%%
+
+%%EVIDENCE%%
+
+%%DISCUSSION%%
+
+\printbibliography[heading=bibintoc,title={References}]
+
+%%APPENDIX%%
+\end{document}

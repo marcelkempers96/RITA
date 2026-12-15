@@ -1,0 +1,49 @@
+iso3,country,measure,value,year
+ZAF,South Africa,mva,12.2545108718651,2025.0
+ZAF,South Africa,mht,12.9338003362684,2024.0
+ZAF,South Africa,htx,5.70923344153222,2024.0
+ZAF,South Africa,train,7.896438122,2020.0
+ZAF,South Africa,ter,23.493768799339,2023.0
+ZAF,South Africa,rd,0.61479,2022.0
+ZAF,South Africa,researchers,444.16298,2022.0
+ZAF,South Africa,unemp_adv,12.771,2024.0
+NGA,Nigeria,mva,8.25747939801458,2025.0
+NGA,Nigeria,mht,33.4362610463041,2024.0
+NGA,Nigeria,htx,2.71167186435579,2024.0
+NGA,Nigeria,train,36.22211456,2025.0
+NGA,Nigeria,ter,,
+NGA,Nigeria,rd,0.28444,2019.0
+NGA,Nigeria,researchers,22.12011,2019.0
+NGA,Nigeria,unemp_adv,9.197,2024.0
+KEN,Kenya,mva,7.1226109521363,2025.0
+KEN,Kenya,mht,16.3697960197759,2024.0
+KEN,Kenya,htx,3.15003013612034,2024.0
+KEN,Kenya,train,36.01265717,2025.0
+KEN,Kenya,ter,10.4185962462804,2024.0
+KEN,Kenya,rd,0.81069,2024.0
+KEN,Kenya,researchers,384.02423,2024.0
+KEN,Kenya,unemp_adv,7.675,2022.0
+ETH,Ethiopia,mva,4.20246448198783,2025.0
+ETH,Ethiopia,mht,16.0735929373477,2024.0
+ETH,Ethiopia,htx,3.75062055802087,2023.0
+ETH,Ethiopia,train,8.838932991,2025.0
+ETH,Ethiopia,ter,,
+ETH,Ethiopia,rd,0.27437,2017.0
+ETH,Ethiopia,researchers,89.03843,2017.0
+ETH,Ethiopia,unemp_adv,10.561,2021.0
+GHA,Ghana,mva,10.106538477089,2025.0
+GHA,Ghana,mht,10.8410417212656,2024.0
+GHA,Ghana,htx,1.57637061422477,2023.0
+GHA,Ghana,train,49.84194565,2023.0
+GHA,Ghana,ter,21.330810546875,2024.0
+GHA,Ghana,rd,0.37655,2010.0
+GHA,Ghana,researchers,87.47972,2015.0
+GHA,Ghana,unemp_adv,5.729,2024.0
+MAR,Morocco,mva,14.931928471929,2025.0
+MAR,Morocco,mht,36.4997251372263,2024.0
+MAR,Morocco,htx,5.43070567261144,2023.0
+MAR,Morocco,train,8.815607071,2023.0
+MAR,Morocco,ter,48.1839617510572,2024.0
+MAR,Morocco,rd,0.66036,2010.0
+MAR,Morocco,researchers,1083.42555,2016.0
+MAR,Morocco,unemp_adv,25.85,2022.0

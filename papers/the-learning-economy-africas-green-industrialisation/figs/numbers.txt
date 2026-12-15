@@ -1,0 +1,114 @@
+MVA countries covered: 38
+MVA countries where share fell since 2000: 26
+MVA median 2000: 10.1
+MVA median latest: 9.1
+MVA ZAF: 19.0 (2000) -> 12.3 (2025)
+MVA NGA: 13.9 (2000) -> 8.3 (2025)
+MVA KEN: 10.3 (2000) -> 7.1 (2025)
+MVA ETH: 5.6 (2000) -> 4.2 (2025)
+MVA GHA: 9.0 (2000) -> 10.1 (2025)
+MVA MAR: 18.1 (2000) -> 14.9 (2025)
+MVA trend SSF: 17.5 (1995) -> 9.9 (2024)
+MVA trend WLD: 19.2 (1997) -> 14.9 (2024)
+MVA trend VNM: 18.8 (2005) -> 24.3 (2024)
+MVA trend BGD: 15.9 (1995) -> 21.9 (2024)
+MVA trend ZAF: 21.2 (1995) -> 12.8 (2024)
+MVA trend NGA: 20.0 (1995) -> 8.7 (2024)
+MHT African countries: 34
+MHT African median: 9.4
+MHT Asian comparators: Indonesia 32.2, Bangladesh 8.1, India 45.4, China 41.5, Thailand 33.7, Vietnam 39.8, Malaysia 44.8
+MHT Asian median: 39.8
+MHT African countries >= 30%: Morocco 36.5, Nigeria 33.4, Tunisia 34.5
+MHT flat since 2015 (marked *): Algeria, Burundi, CAR, Cabo Verde, Congo, Eswatini, Ethiopia, Gabon, Gambia, Ghana, Libya, Mozambique, Niger, Nigeria, Uganda
+MHT years: 2021-2024
+MHT ZAF: 12.9 (2024)
+MHT NGA: 33.4 (2024)
+MHT KEN: 16.4 (2024)
+MHT ETH: 16.1 (2024)
+MHT GHA: 10.8 (2024)
+MHT MAR: 36.5 (2024)
+MHT ZAF 2020 vs 2021 vs latest: 11.3, 8.9, 12.9
+HTX African countries: 46
+HTX African median: 2.8
+HTX African countries below 5%: 35
+HTX top African: Benin 30.5, São Tomé & Príncipe 29.3, Angola 16.7, Mauritania 9.4
+HTX Asia: Bangladesh 0.5, Vietnam 44.3, Thailand 28.3, Malaysia 58.6, China 26.3, India 18.6, Indonesia 8.7
+HTX ZAF: 5.7 (2024)
+HTX NGA: 2.7 (2024)
+HTX KEN: 3.2 (2024)
+HTX ETH: 3.8 (2023)
+HTX GHA: 1.6 (2023)
+HTX MAR: 5.4 (2023)
+TRADE countries: 44
+TRADE imports share > exports share: 37
+TRADE median imports: 55.6
+TRADE median exports: 10.9
+TRADE years: 2022-2025
+TRADE ZAF: imp 62.1 / exp 38.3 (2025)
+TRADE NGA: imp 52.5 / exp 6.1 (2025)
+TRADE KEN: imp 58.3 / exp 29.7 (2025)
+TRADE ETH: imp 69.2 / exp 9.2 (2023)
+TRADE GHA: imp 58.0 / exp 5.8 (2025)
+TRADE MAR: imp 68.8 / exp 82.7 (2025)
+TRAIN African countries: 50
+TRAIN African median: 25.6
+TRAIN African below 25%: 23
+TRAIN years: 2020-2025
+TRAIN top African: South Sudan 64.9, Namibia 60.2, Ghana 49.8, Mauritius 47.0
+TRAIN Asia: Bangladesh 6.4 (2022), Vietnam 8.7 (2023), Indonesia 8.4 (2023), China 79.1 (2024), Malaysia 37.0 (2024), India 2.9 (2025), Thailand 26.6 (2025)
+TRAIN ZAF: 7.9 (2020)
+TRAIN NGA: 36.2 (2025)
+TRAIN KEN: 36.0 (2025)
+TRAIN ETH: 8.8 (2025)
+TRAIN GHA: 49.8 (2023)
+TRAIN MAR: 8.8 (2023)
+UNEMP countries: 45
+UNEMP advanced > basic: 34
+UNEMP at least twice: 20
+UNEMP median adv: 10.6
+UNEMP median basic: 4.7
+UNEMP ZAF: adv 12.8 / basic 39.3 (2024)
+UNEMP NGA: adv 9.2 / basic 1.7 (2024)
+UNEMP KEN: adv 7.7 / basic 3.8 (2022)
+UNEMP ETH: adv 10.6 / basic 4.5 (2021)
+UNEMP GHA: adv 5.7 / basic 3.3 (2024)
+UNEMP MAR: adv 25.9 / basic 13.1 (2022)
+TER countries: 27
+TER rose: 27
+TER median early: 2.8
+TER median latest: 10.4
+TER & MVA: enrolment up and MVA share down: 19
+TER & MVA: countries in both: 23
+TER KEN: 2.8 (2000) -> 10.4 (2024)
+TER GHA: 5.4 (2005) -> 21.3 (2024)
+TER MAR: 10.1 (2000) -> 48.2 (2024)
+RD African countries: 34
+RD African median: 0.28
+RD African >= 1%: Egypt 1.02 (2024)
+RD African below 0.5%: 24
+RD Asia: Indonesia 0.28 (2020), India 0.65 (2020), Malaysia 1.01 (2022), China 2.58 (2023), Vietnam 0.41 (2023), Thailand 0.94 (2023)
+RD ZAF: 0.61 (2022)
+RESEARCHERS ZAF: 444 (2022)
+RD NGA: 0.28 (2019)
+RESEARCHERS NGA: 22 (2019)
+RD KEN: 0.81 (2024)
+RESEARCHERS KEN: 384 (2024)
+RD ETH: 0.27 (2017)
+RESEARCHERS ETH: 89 (2017)
+RD GHA: 0.38 (2010)
+RESEARCHERS GHA: 87 (2015)
+RD MAR: 0.66 (2010)
+RESEARCHERS MAR: 1083 (2016)
+RESEARCHERS African median: 87.0
+RESEARCHERS Asia: Indonesia 395 (2020), India 259 (2020), Malaysia 1218 (2022), China 2107 (2023), Thailand 1592 (2023), Vietnam 836 (2023)
+SW 2015 TWh: 12.2
+SW 2024 TWh: 64.0
+SW 2024 solar: 35.65
+SW 2024 wind: 28.31
+SW multiple 2015-2024: 5.2
+SW share of generation 2024: 6.7
+SW share 2015: 1.5
+SW total generation 2024: 961.77
+SW countries 2024 top: South Africa 29.4, Egypt 12.2, Morocco 9.5, Kenya 2.8, Democratic Republic of Congo 2.5
+SW top3 share of country sum: 79.9
+SW country sum 2024: 64.0

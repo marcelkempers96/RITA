@@ -18,6 +18,11 @@
   darr/.style={-{Stealth[length=2.2mm]}, line width=0.5pt, dashed, draw=ritamute},
 }
 
+% float placement: let charts share pages with text instead of standing alone
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.88}\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.72}
+
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
@@ -174,6 +179,82 @@ Three rules govern how we use this evidence. First, we grade each claim to the s
 % =====================================================================
 \section{Evidence by domain}\label{sec:evidence}
 
+Before turning to each domain, we set out what public trade and development statistics show about Africa's mineral economies. The figures in this section use the World Bank's World Development Indicators \citep{worldbank_wdi} for every African country with data, and each states its year. They describe dependence on minerals, power supply and markets rather than the depth of processing itself, because trade categories cannot by themselves separate reclassification from capability (Section~\ref{sec:distinction}).
+
+\begin{ritastats}{4}
+\ritastat{10 of 48}{African countries where ores and metals exceed a quarter of goods exports}{Latest year with data, 2016--2025. The world share is 4\%.}{laterite}
+\ritastat{76\%}{of the DRC's goods exports were ores and metals in 2024}{Zambia: 73\%. Chile, a copper economy: 59\%.}{malachite}
+\ritastat{28.8\%}{of the DRC's GDP was mineral rents in 2021}{Zambia: 28.2\%. Chile: 16.2\%. Australia: 10.5\%.}{sun}
+\ritastat{127 kWh}{of electricity used per person in the DRC in 2024}{World average: 3,708 kWh. Refining needs reliable power.}{chartblue}
+\end{ritastats}
+{\sffamily\scriptsize\color{ritamute}Sources: \citet{worldbank_wdi}, indicators TX.VAL.MMTL.ZS.UN, NY.GDP.MINR.RT.ZS and EG.USE.ELEC.KH.PC, accessed December 2026.\par}
+
+\begin{figure}[tbp]
+{\ttfamily\scriptsize\color{ritamute}SIX MINERAL ECONOMIES AT A GLANCE\par}\vspace{2mm}
+{\sffamily\small\bfseries DR Congo}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Ores \& metals, \% of goods exports}{76\%{\scriptsize\ 2024}}
+\ritafact{Manufactures, \% of goods exports}{15\%{\scriptsize\ 2024}}
+\ritafact{Mineral rents, \% of GDP, 2021}{28.8\%}
+\ritafact{Access to electricity, 2024}{22.5\%}
+\ritafact{Power use, kWh per person, 2024}{127}
+\ritafact{Goods exports, 2025}{US\$32.1bn}
+\end{ritafacts}
+
+{\sffamily\small\bfseries Zambia}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Ores \& metals, \% of goods exports}{73\%{\scriptsize\ 2024}}
+\ritafact{Manufactures, \% of goods exports}{14\%{\scriptsize\ 2024}}
+\ritafact{Mineral rents, \% of GDP, 2021}{28.2\%}
+\ritafact{Access to electricity, 2024}{54\%}
+\ritafact{Power use, kWh per person, 2024}{514}
+\ritafact{Goods exports, 2025}{US\$13.3bn}
+\end{ritafacts}
+
+{\sffamily\small\bfseries South Africa}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Ores \& metals, \% of goods exports}{30\%{\scriptsize\ 2025}}
+\ritafact{Manufactures, \% of goods exports}{38\%{\scriptsize\ 2025}}
+\ritafact{Mineral rents, \% of GDP, 2021}{3.8\%}
+\ritafact{Access to electricity, 2024}{90\%}
+\ritafact{Power use, kWh per person, 2024}{3,308}
+\ritafact{Goods exports, 2025}{US\$116.4bn}
+\end{ritafacts}
+
+{\sffamily\small\bfseries Zimbabwe}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Ores \& metals, \% of goods exports}{34\%{\scriptsize\ 2024}}
+\ritafact{Manufactures, \% of goods exports}{7\%{\scriptsize\ 2024}}
+\ritafact{Mineral rents, \% of GDP, 2021}{4.2\%}
+\ritafact{Access to electricity, 2024}{62\%}
+\ritafact{Power use, kWh per person, 2024}{553}
+\ritafact{Goods exports, 2025}{US\$9.7bn}
+\end{ritafacts}
+
+{\sffamily\small\bfseries Morocco}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Ores \& metals, \% of goods exports}{4\%{\scriptsize\ 2025}}
+\ritafact{Manufactures, \% of goods exports}{83\%{\scriptsize\ 2025}}
+\ritafact{Mineral rents, \% of GDP, 2021}{0.3\%}
+\ritafact{Access to electricity, 2024}{100\%}
+\ritafact{Power use, kWh per person, 2024}{1,035}
+\ritafact{Goods exports, 2025}{US\$49.8bn}
+\end{ritafacts}
+
+{\sffamily\small\bfseries Guinea}\par\vspace{-0.6mm}
+\begin{ritafacts}
+\ritafact{Ores \& metals, \% of goods exports}{26\%{\scriptsize\ 2016}}
+\ritafact{Manufactures, \% of goods exports}{4\%{\scriptsize\ 2016}}
+\ritafact{Mineral rents, \% of GDP, 2021}{0.0\%}
+\ritafact{Access to electricity, 2024}{54\%}
+\ritafact{Power use, kWh per person, 2024}{no data}
+\ritafact{Goods exports, 2025}{US\$15.1bn}
+\end{ritafacts}
+
+{\sffamily\scriptsize\color{ritamute}\raggedright Source: \citet{worldbank_wdi}, indicators TX.VAL.MMTL.ZS.UN, TX.VAL.MANF.ZS.UN, NY.GDP.MINR.RT.ZS, EG.ELC.ACCS.ZS, EG.USE.ELEC.KH.PC and TX.VAL.MRCH.CD.WT, accessed December 2026. Small figures give the year of the latest data. Ores and metals exclude non-monetary gold. The World Bank reports no trade composition for Guinea after 2016 and no power consumption series; it reports Guinea's mineral rents as 0.0\% of GDP in 2021, shown here as published.\par}
+\vspace{1mm}{\color{ritaline}\rule{\linewidth}{0.4pt}}
+\end{figure}
+
 \subsection{Geology: dispersed, complementary endowments}
 
 The geological evidence does not show that Africa is short of transition minerals; it shows an endowment that is broad but dispersed. Deposits, reserves or production of at least one of the 41 mapped minerals occur in 48 countries, and South Africa alone holds 24 \citep{ndubuisi2025wb}. Most countries, however, hold a few minerals each and small global shares of any one of them. The DRC is the conspicuous exception for cobalt, where its mine production has been the world's dominant source and grew at a compound annual rate of about 20\% between 1995 and 2020, in large part because of investment by Chinese firms from the mid-2000s \citep{gulley2022}.
@@ -206,42 +287,51 @@ Dispersion has a direct implication for value chains. A lithium-ion battery requ
 \caption{A stylised battery and solar value chain and Africa's present position. Shading is qualitative and summarises the studies cited rather than measured shares; the dashed arrow marks the recycling loop that returns secondary materials to refining. Source: authors, based on \citet{ndubuisi2025wb}, \citet{pi15}, \citet{ndubuisi2024solar} and \citet{pi31}.}\label{fig:chain}
 \end{figure}
 
+Trade data show how much rides on this endowment in the countries that export it. In 10 of the 48 African countries with data, ores and metals make up more than a quarter of merchandise exports, and in the DRC and Zambia about three-quarters (Figure~\ref{fig:ores}). In most of the continent's mineral exporters this weight has grown since 2000 (Figure~\ref{fig:oreschange}), and in the DRC and Zambia mineral rents equalled more than a quarter of GDP in 2021, a larger share than in Chile, Peru or Australia (Figure~\ref{fig:rents}). Dependence of this degree is what makes the question of processing depth pressing.
+
+\ritachart[p]{Geology and trade \textbar{} Mineral dependence}{Ores and metals make up more than a quarter of goods exports in 10 African countries, and about three-quarters in the DRC and Zambia}{\ritahowto{Each bar is a country in its latest year of data. Focus countries and comparators are in full colour and bold; other African countries are in pale tints of their region's colour. A year in brackets marks data older than 2023.}}{figs/fig-ores-share}{Note: Ores and metals exports as a share of merchandise exports (SITC divisions 27, 28 and 68), latest available year 2016--2025; 48 African countries with data, plus Chile, Peru, Australia, Indonesia and the world. Refined non-ferrous metals such as copper cathode are included. Non-monetary gold is not, which is why gold exporters such as Ghana, Mali and Burkina Faso rank low.}{\citet{worldbank_wdi}, indicator TX.VAL.MMTL.ZS.UN, accessed December 2026.}{fig:ores}
+
+\begin{ritanumbers}
+\item \textbf{Above a quarter of goods exports:} DRC 76.5\%, Zambia 73.0\%, Zimbabwe 33.8\%, Mauritania 33.7\%, Madagascar 32.9\%, Namibia 32.3\% (all 2024), South Africa 30.4\%, Mozambique 27.5\%, Togo 26.0\% (all 2025) and Guinea 25.8\% (2016): 10 of the 48 African countries with data.
+\item \textbf{Above half:} only the DRC and Zambia. Among the comparators, Chile reaches 58.6\% (2025) and Peru 47.8\% (2024).
+\item \textbf{Against the world:} ores and metals are 4.0\% of world merchandise exports (2025), so the DRC's share is 76.5 $\div$ 4.0 $\approx$ 19 times the world share.
+\item \textbf{Change since 2000 (Figure~\ref{fig:oreschange}):} the share rose in 11 of the 15 countries shown. Largest rises: Madagascar 2.1\% to 32.9\% (+30.8 points), Zimbabwe 8.7\% to 33.8\% (+25.1), Gabon 1.7\% to 23.3\% (+21.6), Namibia 10.9\% to 32.3\% (+21.4). Falls: Niger 40.7\% to 0.0\%, Guinea 51.7\% to 25.8\% (2016), Mauritania 45.7\% to 33.7\%, Ghana 11.9\% to 2.0\%.
+\end{ritanumbers}
+
+\ritachart{Geology and trade \textbar{} Change since 2000}{Ores and metals weigh more in the goods exports of 11 of 15 African mineral exporters than they did in 2000}{\ritahowto{Grey dot: 2000. Orange dot: latest year (2023 to 2025 unless shown in brackets). The value printed is the latest year.}}{figs/fig-ores-change}{Note: Ores and metals exports as a share of merchandise exports. Countries with a share of 10\% or more in 2000 or in the latest year and with data for 2000 (15 countries). The DRC is not shown because its series starts in 2015.}{\citet{worldbank_wdi}, indicator TX.VAL.MMTL.ZS.UN, accessed December 2026.}{fig:oreschange}
+
+\ritachart{Geology and trade \textbar{} Mineral rents}{Mineral rents equalled more than a quarter of GDP in the DRC and Zambia in 2021, well above Chile's 16\%}{\ritahowto{Bars show mineral rents as a share of GDP in 2021, the latest year available for 52 African countries. The 25 African countries with the highest values are shown with five comparators; the other 27 recorded values that round to 0.0\%.}}{figs/fig-mineral-rents}{Note: Mineral rents are the value of production of tin, gold, lead, zinc, iron, copper, nickel, silver, bauxite and phosphate at world prices less total production costs. Cobalt is not included. Gold explains the high values for Mali and Burkina Faso.}{\citet{worldbank_wdi}, indicator NY.GDP.MINR.RT.ZS, accessed December 2026.}{fig:rents}
+
 \subsection{Processing: present, but narrow, shallow and concentrated}
 
 The processing evidence does not show that Africa fails to process its minerals; it shows processing whose scope, scale and variety fall far short of the endowment. RITA's analysis of export data identifies three features \citep{pi15}. The range of processed mineral exports does not reflect the diversity of Africa's mineral base. Processed exports are concentrated in a few countries, notably the DRC, Morocco, South Africa and Zambia. And processing is technologically shallow, with most processed products requiring further refining abroad before they enter high-technology manufacturing, so that much of the value is realised outside the continent. The profile is, in short, tilted towards raw and semi-processed exports.
 
+Export composition points the same way. Among the 20 African countries in which ores and metals account for at least 5\% of merchandise exports, ores and metals outweigh manufactures in 13 (Figure~\ref{fig:scatter}). The trade categories themselves illustrate the measurement problem set out in Section~\ref{sec:distinction}: refined copper is recorded with ores and metals, while diamonds are recorded as manufactures, so neither category says whether processing has built capabilities.
+
+\ritachart{Processing \textbar{} Export composition}{In 13 of 20 African mineral exporters, ores and metals outweigh manufactures in goods exports}{\ritahowto{Each dot is a country in its latest year with both series (2015 to 2025). Dots below the dashed line export more ores and metals than manufactures. Focus countries and comparators are labelled in bold and in full colour.}}{figs/fig-ores-vs-manufactures}{Note: African countries where ores and metals are at least 5\% of merchandise exports (20 countries), plus Indonesia, Chile, Peru and Australia. Ores and metals: SITC 27, 28 and 68. Manufactures: SITC 5 to 8 excluding 68. Diamonds (SITC 667) count as manufactures, which places Botswana high on the vertical axis.}{\citet{worldbank_wdi}, indicators TX.VAL.MMTL.ZS.UN and TX.VAL.MANF.ZS.UN, accessed December 2026.}{fig:scatter}
+
 The price evidence indicates what shallowness costs. The step from extraction to local refining raises the value of Congolese cobalt from about US\$5.80 to about US\$16.20 per kilogram (Figure~\ref{fig:cobalt}), and further steps to battery-grade chemicals and cathode materials lie beyond that. The geography of the next steps is equally telling. RITA's World Bank work identifies China as Africa's main mineral processing hub, a pattern that Policy Insight No.~1 characterises as a structural feature of the global green and digital economy rather than a mere trade outcome \citep{ndubuisi2025wb,pi01}. The concentration of processing in a small number of locations worldwide is also documented in market reviews \citep{iea2023}.
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.62\linewidth, height=5.2cm,
-  ybar, bar width=16mm,
-  ymin=0, ymax=19,
-  symbolic x coords={At extraction, After local refining},
-  xtick={At extraction, After local refining}, enlarge x limits=0.45, bar shift=0pt,
-  ylabel={US\$ per kilogram}, ylabel style={font=\sffamily\small},
-  ticklabel style={font=\sffamily\small},
-  axis line style={ritamute}, tick style={ritamute},
-  ymajorgrids, grid style={ritaline, line width=0.3pt},
-  axis x line*=bottom, axis y line*=left,
-  nodes near coords, nodes near coords style={font=\sffamily\small, /pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/fixed zerofill},
-]
-\addplot[fill=chartgrey, draw=none] coordinates {(At extraction,5.80)};
-\addplot[fill=chartblue, draw=none] coordinates {(After local refining,16.20)};
-\end{axis}
-\end{tikzpicture}
-\caption{Value of Congolese cobalt at extraction and after local refining. A single refining step raises the unit value by a factor of almost three; later stages towards battery-grade chemicals add further value that is currently captured mostly outside Africa. Source: \citet{ndubuisi2025wb}.}\label{fig:cobalt}
-\end{figure}
+\ritachart{Processing \textbar{} Value step}{One refining step raises the value of Congolese cobalt from US\$5.80 to US\$16.20 per kilogram, a factor of 2.8}{Later stages towards battery-grade chemicals add further value that is currently captured mostly outside Africa.}{figs/fig-cobalt}{Note: Unit values of Congolese cobalt at extraction and after local refining, as reported in the World Bank study.}{\citet{ndubuisi2025wb}.}{fig:cobalt}
+
+\begin{ritanumbers}
+\item \textbf{Value added by one step:} US\$16.20 $-$ US\$5.80 = US\$10.40 per kilogram.
+\item \textbf{Multiple:} 16.20 $\div$ 5.80 = 2.79, the factor of ``almost three'' in the text.
+\end{ritanumbers}
 
 Comparative evidence clarifies what separates shallow from deeper processing. \citet{burger2026} compares the DRC and Indonesia, both of which control extraction of a critical battery mineral and have enacted policies to capture greater export revenue, cobalt in the DRC and nickel in Indonesia. Only Indonesia has moved into higher-value portions of the chain; the DRC has been held back by weak governance, human rights controversies and insufficient electricity and technological capacities. The comparison is instructive precisely because the policy instrument, a push for downstream value, was similar while the outcome differed. It suggests that the conditions surrounding the instrument, rather than the instrument itself, determine whether processing becomes capability.
+
+Electricity is one of the conditions that the comparison singles out. Of the 37 African countries for which the World Bank reports electric power consumption, 22 used less than 500 kWh per person in 2024, and only Libya exceeded the world average of 3,708 kWh (Figure~\ref{fig:power}). The DRC, the world's dominant source of mined cobalt \citep{gulley2022}, used 127 kWh per person.
+
+\ritachart[p]{Processing \textbar{} Power}{The DRC uses 127 kWh of electricity per person a year, under 4\% of the world average; 22 of 37 African countries use less than 500 kWh}{\ritahowto{Bars show electric power consumption per person in 2024 for the 37 African countries with data and four comparators. The dashed line marks the world average of 3,708 kWh.}}{figs/fig-power-use}{Note: Electric power consumption is the production of power plants and combined heat and power plants less transmission, distribution and transformation losses and the plants' own use, per person. It covers households and industry alike. No data for 17 African countries, including Guinea.}{\citet{worldbank_wdi}, indicator EG.USE.ELEC.KH.PC, accessed December 2026.}{fig:power}
 
 \subsection{Trade, partnerships and bargaining}
 
 The trade evidence does not show that African minerals lack buyers; it shows a buyer structure that concentrates bargaining power on the other side of the table. Exports rely heavily on Asian buyers, mainly China \citep{ndubuisi2025wb}, and most individual African countries hold small global shares of each mineral. In fragmented negotiations, individual countries seeking investment, foreign exchange or quick results offer generous fiscal terms and regulatory concessions to remain competitive, and in doing so they weaken both their own leverage and that of their neighbours \citep{pi16}. Policy Insight No.~16 describes the outcome as a race to the bottom in which buyers play countries against one another, processing and manufacturing commitments are postponed or diluted, and technology transfer becomes optional. This is an interpretation from policy analysis rather than an estimated effect, but it is consistent with the finding that national and regional mineral and industrial policies remain fragmented \citep{ndubuisi2025wb}.
 
-The design of the new generation of green mineral partnerships reinforces the pattern. Many of these agreements include provisions on value chain integration, joint ventures, knowledge transfer and capacity building, but most are negotiated at the national level, with limited transparency, through vague and non-binding commitments with short time horizons \citep{pi04}. Commitments of this kind are unlikely to induce investment in smelting, refining and intermediate manufacturing, which require patient capital, stable policy and long-term demand certainty. Investment flows show a similar bias. Foreign direct investment into Africa's resource sector has flowed overwhelmingly into extraction, while processing and manufacturing have been largely neglected, so that the issue is less the volume of capital than its structure \citep{pi12}. Where foreign investment does enter manufacturing, its composition matters for the low-carbon character of industrialisation: Chinese greenfield investment in African manufacturing between 2003 and 2014 increased industrial carbon emissions, particularly where it targeted labour- and resource-intensive sectors \citep{owusu2025chinese}.
+The design of the new generation of green mineral partnerships reinforces the pattern. Many of these agreements include provisions on value chain integration, joint ventures, knowledge transfer and capacity building, but most are negotiated at the national level, with limited transparency, through vague and non-binding commitments with short time horizons \citep{pi04}. Commitments of this kind are unlikely to induce investment in smelting, refining and intermediate manufacturing, which require patient capital, stable policy and long-term demand certainty. Investment flows show a similar bias. Foreign direct investment into Africa's resource sector has flowed overwhelmingly into extraction, while processing and manufacturing have been largely neglected, so that the issue is less the volume of capital than its structure \citep{pi12}. Aggregate statistics are consistent with this reading, although they cannot separate mining from processing investment: net FDI inflows to the DRC and Zambia averaged 2.8\% and 3.0\% of GDP a year in 2016--2025, close to Australia's 2.9\% and below Chile's 4.3\% (Figure~\ref{fig:fdi}). Where foreign investment does enter manufacturing, its composition matters for the low-carbon character of industrialisation: Chinese greenfield investment in African manufacturing between 2003 and 2014 increased industrial carbon emissions, particularly where it targeted labour- and resource-intensive sectors \citep{owusu2025chinese}.
+
+\ritachart{Trade and bargaining \textbar{} Investment}{Net FDI inflows to the DRC and Zambia averaged 2.8\% and 3.0\% of GDP a year in 2016--2025, close to Australia's 2.9\%}{\ritahowto{Bars show the average of annual net FDI inflows as a share of GDP over 2016--2025, The chart shows the 12 African countries with the highest averages, the six focus countries and four comparators, out of 51 African countries with at least eight years of data.}}{figs/fig-fdi}{Note: Net inflows of equity, reinvested earnings and other capital from foreign direct investors, as a percentage of GDP; simple average of annual values. The data do not show the sector that receives the investment, so they cannot show the bias towards extraction documented in \citet{pi12}.}{\citet{worldbank_wdi}, indicator BX.KLT.DINV.WD.GD.ZS, accessed December 2026.}{fig:fdi}
 
 The evidence on export restrictions completes the picture. OECD countries have been increasingly exposed to export restrictions on critical raw materials, which appear to play a non-trivial role in international markets, affecting availability and prices \citep{kowalski2023}. Their developmental record is weaker. Reviewing the arguments for coercive downstream policies, \citet{ostensson2019} finds few if any examples of successful use of export taxes or bans and recommends removing the constraints, in skills, credit, energy, transport and regulation, that stand in the way of processing. A review of downstream policy in India, Indonesia, Zambia and Tanzania finds that vertical integration is driven mainly by production economics, that processing margins fluctuate and raise investment risk, and that unintended consequences dominated outcomes in most cases \citep{ostensson2017}. Indonesia, often cited as the exception, saw notable increases in nickel production, exports and investment after its ore export ban and smelter requirements, yet there is insufficient information to assess the overall economic effect on value added, employment and public finances, and concerns about working conditions, market concentration and environmental effects remain \citep{kim2026,lederer2016}. The evidence does not show that bans never work; it shows that their effect depends on conditions that a ban by itself does not create. Where power, finance and skills are missing, firms can respond with the minimum processing needed to comply \citep{pi15}, which is processing as reclassification in our terms.
 
@@ -257,38 +347,23 @@ RITA's analysis of green hydrogen offers a parallel from an adjacent technology.
 
 The demand evidence does not show that Africa lacks a market for clean-technology products; it shows that the market is fragmented and that demand has not been organised. The African Continental Free Trade Area (AfCFTA) connects 1.3 billion people across 55 countries with a combined gross domestic product of US\$3.4 trillion, and full implementation could raise income by 7\%, or nearly US\$450 billion, by 2035 \citep{worldbank2020}. These gains, however, depend on policy reforms and trade facilitation, and a free trade area does not automatically create demand. Under the AfCFTA, demand for regional processors and manufacturers emerges only when states act deliberately and collectively, through coordinated public procurement, regional anchor buyers committing to long-term offtake, and harmonised regulations and standards that allow firms to produce once and sell across borders \citep{pi18}. Without such action the agreement risks becoming a trade facilitation instrument for goods produced elsewhere.
 
+Trade data show how far there is to go. In 2023 the median African country sent 15\% of its merchandise exports to low- and middle-income economies in Sub-Saharan Africa, and 23 of 54 countries sent less than 10\% (Figure~\ref{fig:ssa}). The DRC sent 21\% and Morocco 6\%.
+
+\ritachart[p]{Demand \textbar{} Regional markets}{The median African country sends 15\% of its goods exports to Sub-Saharan Africa; 23 of 54 send less than 10\%}{\ritahowto{Bars show the share of each country's merchandise exports that went to low- and middle-income economies in Sub-Saharan Africa in 2023. The dashed line marks the African median.}}{figs/fig-exports-ssa}{Note: Destinations exclude North Africa and high-income Sub-Saharan economies (Seychelles). 54 African countries plus Indonesia, Chile and the world.}{\citet{worldbank_wdi}, indicator TX.VAL.MRCH.R6.ZS, accessed December 2026.}{fig:ssa}
+
+\begin{ritanumbers}
+\item \textbf{Median:} 15.2\% across 54 African countries (2023). 23 countries sent less than 10\% and 19 more than 25\%.
+\item \textbf{Focus countries:} Zimbabwe 41.7\%, Zambia 29.5\%, South Africa 28.3\%, Guinea 28.3\%, DRC 20.6\%, Morocco 5.6\%.
+\item \textbf{Comparators:} Indonesia 1.7\%, Chile 0.5\%, world 2.2\%, so Sub-Saharan Africa already matters far more as a market for African exporters than for exporters elsewhere.
+\end{ritanumbers}
+
 The forms that organised demand could take are concrete. They include regional battery value chains in which standardised specifications and pooled procurement create markets for assembly, recycling and systems integration, electric public transport fleets procured jointly by cities, and pooled procurement for infrastructure that creates anchor demand for green steel \citep{pi19}. End-to-end value chains, from extraction through manufacturing, deployment and maintenance, require demand at a scale that no single African country can generate \citep{pi20}. Regional evidence from other sectors supports the general point that regional markets can support upgrading: trade data and case studies of apparel, food retail and automotive chains show the expansion and diversity of regional value chains in Southern Africa and the need for a regional industrial policy to sustain them \citep{black2019}, although regional chains can also exclude less capable suppliers \citep{barrientos2016}.
 
 \subsection{Technology: substitution, recycling and relevance}
 
 The technology evidence does not show that Africa's minerals are about to lose their value; it shows that the value of any particular mineral depends on technology choices made elsewhere. Under a scenario dominated by lithium nickel manganese cobalt oxide batteries, automotive demand for key battery materials is projected to rise between 2020 and 2050 by factors of 18 to 20 for lithium, 17 to 19 for cobalt and 28 to 31 for nickel (Figure~\ref{fig:demand}). The same study shows that if other chemistries, such as lithium iron phosphate or lithium-sulphur, were adopted at scale, demand for cobalt and nickel would be substantially smaller \citep{xu2020}. Research on cobalt-free cathodes is motivated precisely by cobalt's cost, scarcity and concentrated supply \citep{gourley2020}, and recycling of electric vehicle batteries is developing into a source of secondary materials \citep{harper2019}. Mineral prices also respond to technology markets: RITA's analysis finds that transition minerals respond asymmetrically to clean energy and technology stocks, that aluminium, cobalt, copper and zinc tend to track technology market returns, and that clean energy market signals can serve as an early warning for mineral-rich economies \citep{ndubuisi2025urom}.
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.82\linewidth, height=5.0cm,
-  xbar stacked, bar width=4.5mm,
-  xmin=0, xmax=34,
-  symbolic y coords={Most other materials, Cobalt, Lithium, Nickel},
-  ytick=data,
-  xlabel={Projected demand in 2050 relative to 2020 (multiple)}, xlabel style={font=\sffamily\small},
-  ticklabel style={font=\sffamily\small},
-  axis line style={ritamute}, tick style={ritamute},
-  xmajorgrids, grid style={ritaline, line width=0.3pt},
-  axis x line*=bottom, axis y line*=left,
-  enlarge y limits=0.18,
-]
-\addplot[fill=chartgrey!55, draw=none] coordinates {(15,Most other materials) (17,Cobalt) (18,Lithium) (28,Nickel)};
-\addplot[fill=chartblue, draw=none] coordinates {(5,Most other materials) (2,Cobalt) (2,Lithium) (3,Nickel)};
-\node[font=\sffamily\scriptsize, anchor=west] at (axis cs:20.4,Most other materials) {15--20};
-\node[font=\sffamily\scriptsize, anchor=west] at (axis cs:19.4,Cobalt) {17--19};
-\node[font=\sffamily\scriptsize, anchor=west] at (axis cs:20.4,Lithium) {18--20};
-\node[font=\sffamily\scriptsize, anchor=west] at (axis cs:31.4,Nickel) {28--31};
-\end{axis}
-\end{tikzpicture}
-\caption{Projected growth in automotive battery material demand, 2020 to 2050, under a scenario dominated by nickel manganese cobalt chemistries. Blue segments show the projected range; under lithium iron phosphate or other chemistries, cobalt and nickel demand would be substantially smaller. Source: \citet{xu2020}.}\label{fig:demand}
-\end{figure}
+\ritachart{Technology \textbar{} Demand scenarios}{Automotive demand for nickel could grow 28 to 31 times between 2020 and 2050, and for cobalt 17 to 19 times}{Projected growth under a scenario dominated by nickel manganese cobalt chemistries. Under lithium iron phosphate or other chemistries, cobalt and nickel demand would be substantially smaller.}{figs/fig-demand}{Note: Pale segment: lower bound of the projected range. Dark segment: the range between the lower and upper bound.}{\citet{xu2020}.}{fig:demand}
 
 The implication for strategy is that the greatest risk for resource-rich countries is less running out of minerals than running out of relevance \citep{pi21}. A country supplying lithium ore benefits only while demand for raw lithium is high; a country that produces battery-grade chemicals, assembles cells and integrates storage systems retains relevance across technological generations because its skills can be redeployed. This is the substitution amplifier of our framework: it does not create the problem of shallow processing, but it raises the cost of remaining shallow. Urban mining adds a further dimension. Informal e-waste networks in cities such as Abidjan, Accra, Lagos and Dar es Salaam already recover copper, aluminium and precious metals, yet most recovered material leaves the continent as low-value scrap \citep{pi31}. A growing share of strategic materials therefore already sits above ground, and capabilities in refining secondary materials are among those least exposed to the choice of any one battery chemistry.
 
@@ -350,6 +425,27 @@ These mechanisms do not merely coexist; they can feed back into one another (Fig
 We reserve the term self-reinforcing for this loop with care. The first links are well supported: small shares are documented in the mapping \citep{ndubuisi2025wb}, and the minimal-compliance response to bans is documented in RITA's analysis of processed exports \citep{pi15} and consistent with downstream policy reviews \citep{ostensson2017,ostensson2019}. The closure of the loop, from reclassification back to weak bargaining, is more inferential. It follows from the capability literature, which holds that bargaining strength and the ability to absorb technology rise with accumulated production experience \citep{lall1992,bell1993}, but it has not been estimated for African transition minerals. We therefore present it as a hypothesis whose plausibility is high and whose testing is a priority for further research. The substitution amplifier sharpens the stakes. Each turn of the loop that leaves a country in a shallow position also leaves it more exposed to the possibility that its mineral is engineered out of the dominant technology \citep{pi21,xu2020}.
 
 The DRC-Indonesia comparison illustrates how the loop can be broken. Indonesia's ore export ban was accompanied by smelter requirements and followed by notable increases in nickel production, exports and investment, and the country moved into higher-value stages, although the long-run economic gains remain uncertain \citep{burger2026,kim2026}. The DRC, with comparable leverage in cobalt but weaker governance, electricity and technological capacities, has not made the same move \citep{burger2026}. Indonesia's experience thus does not show that bans work; it shows that bans can contribute to deeper processing when combined with conditions that most African countries cannot assemble individually. The regional strategy that follows aims to assemble those conditions across borders.
+
+Public data show two of the conditions that separated the two countries. Indonesia's electricity use per person rose 4.2 times between 2000 and 2024, to 1,611 kWh, while the DRC's never exceeded 135 kWh (Figure~\ref{fig:idnpower}). The composition of exports moved in different directions too: Indonesia's manufactures share rose from 40\% in 2014, the year of its first ore export ban \citep{lederer2016}, to 47\% in 2025, while ores and metals still made up 76\% of the DRC's and 73\% of Zambia's merchandise exports in 2024 (Figure~\ref{fig:idnexports}). The trade categories cannot show whether Indonesia's gain reflects capability or reclassification, since ferro-nickel is classified with iron and steel and so counts as a manufacture.
+
+\begin{ritastats}{4}
+\ritastat{4.2$\times$}{rise in Indonesia's power use per person, 2000--2024}{From 382 to 1,611 kWh.}{chartblue}
+\ritastat{1.4$\times$}{rise in the DRC's power use per person, 2000--2024}{From 90 to 127 kWh.}{malachite}
+\ritastat{47\%}{of Indonesia's goods exports were manufactures in 2025}{Up from 40\% in 2014, the year of the ore export ban.}{sun}
+\ritastat{15\%}{of the DRC's goods exports were manufactures in 2024}{Down from 31\% in 2019.}{laterite}
+\end{ritastats}
+{\sffamily\scriptsize\color{ritamute}Sources: \citet{worldbank_wdi}, indicators EG.USE.ELEC.KH.PC and TX.VAL.MANF.ZS.UN, accessed December 2026.\par}
+
+\ritachart{Why national strategies fall short \textbar{} Power}{Indonesia's power use per person rose 4.2 times from 2000 to 2024; the DRC's never exceeded 135 kWh}{\ritahowto{Lines show electric power consumption per person, 2000--2024. Dashed lines mark Indonesia's mineral ore export ban (January 2014) and its nickel ore export ban (January 2020).}}{figs/fig-power-indonesia}{Note: Same measure as Figure~\ref{fig:power}. Ban dates from \citet{lederer2016} and \citet{kim2026}.}{\citet{worldbank_wdi}, indicator EG.USE.ELEC.KH.PC, accessed December 2026.}{fig:idnpower}
+
+\ritachart{Why national strategies fall short \textbar{} Export composition}{Indonesia's manufactures share rose from 40\% in 2014 to 47\% in 2025; ores and metals still make up about three-quarters of DRC and Zambian exports}{\ritahowto{Left: ores and metals. Right: manufactures. Both as a share of merchandise exports, 2000--2025. Dashed lines mark Indonesia's 2014 and 2020 ore export bans. Data for the DRC start in 2015.}}{figs/fig-indonesia-exports}{Note: Ores and metals: SITC 27, 28 and 68. Manufactures: SITC 5 to 8 excluding 68. Ferro-nickel falls under iron and steel (SITC 67) and therefore counts as manufactures, so the series cannot separate capability from reclassification.}{\citet{worldbank_wdi}, indicators TX.VAL.MMTL.ZS.UN and TX.VAL.MANF.ZS.UN, accessed December 2026.}{fig:idnexports}
+
+\begin{ritanumbers}
+\item \textbf{Indonesia, power:} 1,611 $\div$ 382 = 4.2 times the 2000 level in 2024.
+\item \textbf{DRC, power:} 127 $\div$ 90 = 1.4 times; the highest value in 2000--2024 was 134 kWh.
+\item \textbf{Zambia and Zimbabwe, power:} Zambia fell from 623 to 514 kWh ($-$18\%), Zimbabwe from 897 to 553 kWh ($-$38\%). Morocco rose from 496 to 1,035 kWh (2.1 times).
+\item \textbf{Indonesia, exports:} manufactures 40.3\% (2014) to 47.4\% (2025), +7.1 points; ores and metals 4.7\% to 9.2\%.
+\end{ritanumbers}
 
 % =====================================================================
 \section{A regional strategy in four moves}\label{sec:regional}
@@ -439,6 +535,14 @@ For the industrial policy literature, the four moves raise the political economy
 \section{Conclusion and policy implications}\label{sec:conclusion}
 
 This white paper asked why the processing of Africa's transition minerals has generated so little industrial depth, how national strategies reproduce this outcome, and what regional arrangements could change it. The answer begins with a correction to the dominant narrative. Africa is not starting from zero: processing exists, but it is narrow in scope, small in scale, technologically shallow and concentrated in a few countries \citep{pi15}. The distinction between processing as reclassification and processing as capability explains why processed exports can grow without industrial depth. Our framework identifies the conditions that separate the two, namely endowment complementarity, bargaining scale and demand anchoring, and treats technological substitution as an amplifier that raises the cost of remaining shallow. National strategies fall short because small shares, dispersed endowments and fragmented markets weaken all three conditions at once, and because coercive instruments applied without them invite minimal compliance. We have argued, as a hypothesis consistent with the evidence, that these mechanisms form a loop in which shallow processing reproduces the weak position from which it began.
+
+\begin{ritastats}{4}
+\ritastat{2.8$\times$}{value of Congolese cobalt after one local refining step}{US\$5.80 to US\$16.20 per kilogram.}{laterite}
+\ritastat{13 of 20}{African mineral exporters where ores and metals outweigh manufactures}{Latest year with data, 2015--2025.}{malachite}
+\ritastat{22 of 37}{African countries using under 500 kWh of power per person}{2024. World average: 3,708 kWh.}{chartblue}
+\ritastat{15\%}{median share of African goods exports sold to Sub-Saharan Africa}{2023, 54 countries.}{sun}
+\end{ritastats}
+{\sffamily\scriptsize\color{ritamute}Sources: \citet{ndubuisi2025wb}; \citet{worldbank_wdi}, indicators TX.VAL.MMTL.ZS.UN, TX.VAL.MANF.ZS.UN, EG.USE.ELEC.KH.PC and TX.VAL.MRCH.R6.ZS, accessed December 2026.\par}
 
 The policy implications follow from the framework. For African governments, the priority is to negotiate and invest together: to pool feedstock, infrastructure and skills around shared facilities; to negotiate partnerships jointly and insist on binding, long-horizon commitments on processing, technology transfer and training; and to design fiscal regimes, such as adaptive royalties, that reduce the incentive to undercut neighbours \citep{nwaila2026}. For regional economic communities and AfCFTA institutions, the priority is to turn the agreement into an instrument of demand through common standards and pooled procurement of batteries, storage, buses and solar components \citep{pi18,pi19}. For development finance institutions, it is to finance shared processing and the corridors and grids it depends on, with structures that reward processing and manufacturing rather than extraction alone \citep{pi12}. For firms, including foreign partners, it is to treat local supplier development and training as conditions of access rather than optional commitments, and to invest in the equipment, services and recycling segments where African capabilities can be built quickly. Across all actors, strategies should be judged by whether they build capabilities that survive changes in battery and solar technology rather than by the share of processed exports in any given year \citep{pi21}.
 

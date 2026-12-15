@@ -1,0 +1,146 @@
+Internet users: countries: 54
+Internet users: latest years: 2017–2024
+Internet users: median latest: 40.1
+Internet users: countries below 25%: 14
+Internet users: countries at or above 50%: 19
+Internet users GHA: [[2024.0, 72.2]]
+Internet users KEN: [[2024.0, 35.0]]
+Internet users NGA: [[2024.0, 41.2]]
+Internet users RWA: [[2024.0, 31.7]]
+Internet users SEN: [[2024.0, 60.1]]
+Internet users ZAF: [[2024.0, 78.4]]
+Internet users: lowest: [['South Sudan', 2019, 6.7], ['Burundi', 2024, 8.6], ['Uganda', 2024, 8.9]]
+Internet users: highest: [['Morocco', 2024, 91.2], ['Seychelles', 2024, 87.8], ['Libya', 2024, 82.0]]
+Internet change: countries: 51
+Internet change: all increased: True
+Internet change: median 2010: 4.3
+Internet change: median latest: 41.2
+Internet change: largest gains: [['Libya', 14.0, 82.0, 68.0], ['Algeria', 12.5, 77.4, 64.9], ['Ghana', 7.8, 72.2, 64.4], ['Djibouti', 6.5, 65.3, 58.8]]
+Internet change: smallest gains: [['Uganda', 4.3, 8.9, 4.6], ['Burundi', 1.0, 8.6, 7.6], ['Chad', 1.7, 12.6, 10.9]]
+Internet change GHA: [[7.8, 72.2, 64.4]]
+Internet change KEN: [[7.2, 35.0, 27.8]]
+Internet change NGA: [[11.5, 41.2, 29.7]]
+Internet change RWA: [[8.0, 31.7, 23.7]]
+Internet change SEN: [[8.0, 60.1, 52.1]]
+Internet change ZAF: [[24.0, 78.4, 54.4]]
+SSA internet 2000/2010/2015/2020/latest: [nan, np.float64(6.0), np.float64(16.2), np.float64(26.7), 2025, np.float64(35.7)]
+SSA vulnerable 2000/2010/latest: [np.float64(74.0), np.float64(72.8), 2025, np.float64(71.0)]
+World internet latest: [2025, np.float64(73.6)]
+World vulnerable latest: [2025, np.float64(42.4)]
+Scatter: countries: 53
+Scatter: correlation: -0.79
+Scatter: countries with internet >=50%: 18
+Scatter: of which vulnerable >=50%: [['Senegal', 60.1, 63.0], ['Ghana', 72.2, 60.0]]
+Informal employment: countries: 23
+Informal employment: years: 2017–2025
+Informal employment: median: 79.0
+Informal employment: above 75%: 15
+Informal employment: list: [['Seychelles', 2025, 8.1], ['Tunisia', 2019, 30.3], ['Eswatini', 2023, 50.9], ['Zambia', 2024, 59.8], ['Egypt', 2024, 63.3], ['Botswana', 2024, 69.5], ['Zimbabwe', 2024, 69.8], ['Kenya', 2019, 74.2], ['Tanzania', 2024, 76.4], ['Liberia', 2017, 76.4], ['Somalia', 2019, 78.3], ['Rwanda', 2025, 79.0], ['Gambia', 2025, 79.1], ['Lesotho', 2024, 80.8], ['Mauritania', 2019, 81.3], ['Comoros', 2021, 81.6], ["Côte d'Ivoire", 2019, 85.2], ['Uganda', 2021, 85.8], ['Sierra Leone', 2018, 87.6], ['Malawi', 2024, 88.1], ['Madagascar', 2022, 88.2], ['Angola', 2025, 89.9], ['Nigeria', 2024, 90.2]]
+Mobile vs internet: countries: 54
+Mobile subs median: 96.3
+Mobile subs >=100: 25
+Mobile gap median: 52.1
+Mobile subs below internet: [['Liberia', 32.1, 32.2], ['Eq. Guinea', 49.5, 63.3], ['Djibouti', 48.5, 65.3]]
+Mobile/internet GHA: [[113.6, 72.2]]
+Mobile/internet KEN: [[126.5, 35.0]]
+Mobile/internet NGA: [[70.8, 41.2]]
+Mobile/internet RWA: [[93.2, 31.7]]
+Mobile/internet SEN: [[123.9, 60.1]]
+Mobile/internet ZAF: [[179.3, 78.4]]
+Mobile years: 2022–2024
+Fixed broadband median Africa: 0.69
+Fixed broadband below 1: 32
+Fixed broadband n/years: [54, '2021–2024']
+Fixed broadband SSF: [2025, np.float64(1.1)]
+Fixed broadband WLD: [2025, np.float64(20.1)]
+Mobile subs SSF: [2025, np.float64(90.4)]
+Mobile subs WLD: [2025, np.float64(111.5)]
+Fixed broadband GHA: [[2024.0, 0.7]]
+Fixed broadband KEN: [[2024.0, 3.0]]
+Fixed broadband NGA: [[2024.0, 0.1]]
+Fixed broadband RWA: [[2024.0, 0.6]]
+Fixed broadband SEN: [[2024.0, 4.0]]
+Fixed broadband ZAF: [[2024.0, 5.3]]
+Accounts: countries: 32
+Accounts: years latest: 2024
+Accounts: median 2011/latest: [np.float64(17.4), np.float64(55.2)]
+Accounts: largest gains: [['Senegal', 5.8, 76.5], ['Uganda', 20.5, 72.8], ['Ghana', 29.4, 81.2], ['Zambia', 21.4, 72.7]]
+Accounts GHA: [[29.4, 81.2, 2024.0, 78.3]]
+Accounts KEN: [[42.3, 90.1, 2024.0, 87.5]]
+Accounts NGA: [[29.7, 63.3, 2024.0, 32.8]]
+Accounts RWA: []
+Accounts SEN: [[5.8, 76.5, 2024.0, 66.9]]
+Accounts ZAF: [[53.6, 81.1, 2024.0, 31.6]]
+Mobile money accounts: n/years: [38, '2021–2024']
+Mobile money: top: [['Kenya', 2024, 87.5], ['Ghana', 2024, 78.3], ['Zambia', 2024, 69.3], ['Uganda', 2024, 67.7], ['Senegal', 2024, 66.9]]
+Mobile money: >=50%: 13
+Mobile money: median: 44.5
+Mobile money GHA: [[2024.0, 78.3]]
+Mobile money KEN: [[2024.0, 87.5]]
+Mobile money NGA: [[2024.0, 32.8]]
+Mobile money RWA: []
+Mobile money SEN: [[2024.0, 66.9]]
+Mobile money ZAF: [[2024.0, 31.6]]
+Accounts SSF: [(2011, 23.3), (2014, 34.3), (2017, 42.6), (2021, 55.1)]
+Accounts WLD: [(2011, 50.6), (2014, 61.7), (2017, 69.3), (2021, 73.8), (2024, 78.7)]
+Gender: countries: 17
+Gender: years: 2018–2024
+Gender: men higher in: 14
+Gender: median gap: 3.6
+Gender: largest gaps: [['Egypt (2022)', 65.2, 79.3, 14.1], ['Guinea (2018)', 15.4, 29.4, 14.0], ['Algeria (2018)', 42.9, 55.1, 12.3], ['Tunisia (2019)', 61.1, 72.5, 11.3]]
+Gender: smallest/negative: [['Lesotho (2019)', 44.9, 38.4, -6.6], ['Botswana (2024)', 58.0, 56.9, -1.1], ['Zimbabwe (2020)', 29.7, 28.9, -0.8]]
+Gender GHA: []
+Gender KEN: [['Kenya (2024)', 32.2, 37.8]]
+Gender NGA: []
+Gender RWA: []
+Gender SEN: []
+Gender ZAF: []
+ES: countries: 28
+ES: years: 2013–2018
+ES: median email/website: [np.float64(63.4), np.float64(29.6)]
+ES: email > website in: 28
+ES: website >=50: 2
+ES: email lowest: [['Nigeria (2014)', 23.5, 22.3], ['Chad (2018)', 24.9, 9.5], ['Sierra Leone (2017)', 29.1, 7.0]]
+ES: email highest: [['Togo (2016)', 82.6, 29.8], ['Mauritania (2014)', 82.3, 40.6], ['Malawi (2014)', 79.6, 44.9]]
+ES GHA: [['Ghana (2013)', 64.9, 33.2]]
+ES KEN: []
+ES NGA: [['Nigeria (2014)', 23.5, 22.3]]
+ES RWA: []
+ES SEN: [['Senegal (2014)', 64.7, 34.6]]
+ES ZAF: []
+Competition: countries: 51
+Competition: years: 2014–2025
+Competition: median: 55.7
+Competition: >=50%: 34
+Competition: lowest: [['South Sudan (2024)', 15.2], ['South Africa (2020)', 17.1], ['Ethiopia (2025)', 24.5]]
+Competition: highest: [['Sudan (2014)', 90.5], ['Zimbabwe (2025)', 82.9], ['Guinea-Bissau (2025)', 80.0]]
+Competition GHA: [['Ghana (2023)', 55.7]]
+Competition KEN: [['Kenya (2025)', 54.1]]
+Competition NGA: [['Nigeria (2025)', 56.4]]
+Competition RWA: [['Rwanda (2023)', 41.4]]
+Competition SEN: [['Senegal (2024)', 55.2]]
+Competition ZAF: [['South Africa (2020)', 17.1]]
+Competition SSF: [2025, np.float64(56.4)]
+Competition WLD: [2025, np.float64(41.6)]
+NEET: countries: 48
+NEET: years: 2017–2025
+NEET: median: 24.4
+NEET: >=25%: 22
+NEET GHA: [[2025.0, 18.2]]
+NEET KEN: [[2021.0, 18.5]]
+NEET NGA: [[2024.0, 11.9]]
+NEET RWA: [[2025.0, 15.3]]
+NEET SEN: [[2025.0, 34.3]]
+NEET ZAF: [[2024.0, 34.6]]
+ICT service exports GHA: [[2025.0, 0.6]]
+ICT service exports KEN: [[2025.0, 11.2]]
+ICT service exports NGA: [[2025.0, 2.1]]
+ICT service exports RWA: [[2024.0, 3.2]]
+ICT service exports SEN: [[2023.0, 8.7]]
+ICT service exports ZAF: [[2025.0, 9.5]]
+Vulnerable GHA: [[2025.0, 60.0]]
+Vulnerable KEN: [[2025.0, 63.8]]
+Vulnerable NGA: [[2025.0, 66.5]]
+Vulnerable RWA: [[2025.0, 39.4]]
+Vulnerable SEN: [[2025.0, 63.0]]
+Vulnerable ZAF: [[2025.0, 11.7]]

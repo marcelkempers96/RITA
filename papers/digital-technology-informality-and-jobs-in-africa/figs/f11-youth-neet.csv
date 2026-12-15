@@ -1,0 +1,49 @@
+iso3,country,year,value,region
+BDI,Burundi,2020,11.167,East Africa
+NGA,Nigeria,2024,11.909,West Africa
+TGO,Togo,2022,13.02,West Africa
+GNB,Guinea-Bissau,2022,13.201,West Africa
+UGA,Uganda,2021,13.765,East Africa
+MUS,Mauritius,2024,13.944,East Africa
+BEN,Benin,2022,14.241,West Africa
+TZA,Tanzania,2025,15.201,East Africa
+RWA,Rwanda,2025,15.286,East Africa
+NER,Niger,2022,15.657,West Africa
+GNQ,Eq. Guinea,2023,17.455,Central Africa
+ETH,Ethiopia,2021,17.529,East Africa
+SYC,Seychelles,2025,17.796,East Africa
+GHA,Ghana,2025,18.233,West Africa
+KEN,Kenya,2021,18.503,East Africa
+CIV,Côte d'Ivoire,2022,18.834,West Africa
+MOZ,Mozambique,2022,19.239,Southern Africa
+GAB,Gabon,2024,20.207,Central Africa
+DZA,Algeria,2017,20.95,North Africa
+COM,Comoros,2021,21.168,East Africa
+TUN,Tunisia,2023,22.648,North Africa
+CMR,Cameroon,2021,23.223,Central Africa
+EGY,Egypt,2024,23.776,North Africa
+MDG,Madagascar,2022,24.327,East Africa
+BFA,Burkina Faso,2025,24.473,West Africa
+AGO,Angola,2025,24.903,Southern Africa
+SLE,Sierra Leone,2018,25.913,West Africa
+ZMB,Zambia,2024,26.694,Southern Africa
+CPV,Cabo Verde,2019,27.99,West Africa
+ZWE,Zimbabwe,2025,28.821,Southern Africa
+MLI,Mali,2024,30.122,West Africa
+COD,DR Congo,2020,31.372,Central Africa
+NAM,Namibia,2023,31.61,Southern Africa
+SEN,Senegal,2025,34.271,West Africa
+GIN,Guinea,2019,34.301,West Africa
+ZAF,South Africa,2024,34.61,Southern Africa
+GMB,Gambia,2025,36.465,West Africa
+SWZ,Eswatini,2023,36.472,Southern Africa
+LSO,Lesotho,2024,37.98,Southern Africa
+BWA,Botswana,2024,37.998,Southern Africa
+MWI,Malawi,2024,39.419,Southern Africa
+LBR,Liberia,2017,39.937,West Africa
+TCD,Chad,2022,42.318,Central Africa
+DJI,Djibouti,2025,44.025,East Africa
+MRT,Mauritania,2019,44.085,West Africa
+STP,São Tomé & Príncipe,2017,45.497,Central Africa
+SDN,Sudan,2022,46.529,East Africa
+SOM,Somalia,2022,50.951,East Africa
