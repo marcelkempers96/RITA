@@ -238,7 +238,7 @@
   {\color{#4}\rule{\linewidth}{1.6pt}}\par\vspace{1.5mm}
   {\fontsize{24}{26}\selectfont\bfseries\color{#4}#1\par}\vspace{1mm}
   {\ttfamily\fontsize{6.5}{8}\selectfont\color{ritamute}\MakeUppercase{#2}\par}\vspace{1mm}
-  {\footnotesize #3\par}\end{minipage}}
+  {\footnotesize\raggedright #3\par}\end{minipage}}
 % ---- country fact strip: \begin{ritafacts} \ritafact{Population}{55.3m} ... \end{ritafacts} ----
 \newenvironment{ritafacts}{\par\vspace{1mm}\noindent}{\par\vspace{2mm}}
 \newcommand{\ritafact}[2]{{\color{ritaink}\vrule width 1.4pt}\hspace{1.2mm}\begin{minipage}[b]{0.135\linewidth}{\ttfamily\fontsize{6}{7}\selectfont\color{ritamute}\MakeUppercase{#1}\par}{\large\bfseries #2}\end{minipage}\hspace{1mm}}
@@ -317,4 +317,6 @@
   {\ttfamily\scriptsize\color{ritamute}IN SHORT\par}\vspace{1mm}{\small\raggedright #1\par}\end{minipage}\vspace{3mm}\end{minipage}}}\par\vspace{2mm}}
 \hypersetup{pdflang={en-GB},pdfdisplaydoctitle=true}
 
+% left-aligned (ragged-right) text in tabularx X columns, avoiding wide justified gaps
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 \endinput
