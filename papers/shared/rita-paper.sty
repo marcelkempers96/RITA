@@ -259,7 +259,10 @@
   \vspace{6mm}{\sffamily\large\bfseries \rita@authors\par}\vspace{1mm}{\sffamily\small\color{ritamute}\rita@affil\par}
   \vspace{10mm}
   {\sffamily\bfseries\large Abstract\par}\vspace{1.5mm}{\color{ritaprog}\rule{18mm}{2pt}}\par\vspace{4mm}
-  {\sffamily\fontsize{11.5}{17.5}\selectfont\raggedright\setlength{\parskip}{0.8em}#1\par}
+  \setbox0=\vbox{\hsize=\linewidth\sffamily\fontsize{11.5}{17.5}\selectfont\raggedright\setlength{\parskip}{0.8em}#1\par}%
+  \ifdim\ht0>118mm
+    {\sffamily\fontsize{10.5}{15.5}\selectfont\raggedright\setlength{\parskip}{0.7em}#1\par}%
+  \else\unvbox0\fi
   \vfill
   {\color{ritaline}\rule{\linewidth}{0.4pt}}\par\vspace{2mm}
   {\sffamily\small\begin{tabular}{@{}p{0.2\linewidth}@{}p{0.8\linewidth}@{}}
@@ -303,9 +306,9 @@
 % \ritapair{a}{label a}{b}{label b}{unit}: two bars compared, e.g. then vs now, Africa vs Asia.
 \newcommand{\ritapair}[5]{\begin{tikzpicture}[x=1mm,y=1mm]
   \pgfmathsetmacro{\rmax}{max(#1,#3)}
-  \fill[ritachgrey] (0,8) rectangle ({26*#1/\rmax},12.5); \node[anchor=south west,font=\sffamily\bfseries\footnotesize,inner sep=0] at (0,13.3) {#1#5};
+  \fill[ritachgrey] (0,8) rectangle ({26*(#1/\rmax)},12.5); \node[anchor=south west,font=\sffamily\bfseries\footnotesize,inner sep=0] at (0,13.3) {#1#5};
   \node[anchor=north west,font=\ttfamily\fontsize{5.5}{6.5}\selectfont,text=ritamute,inner sep=0] at (0,7.3) {\MakeUppercase{#2}};
-  \fill[ritaprog] (0,-6) rectangle ({26*#3/\rmax},-1.5); \node[anchor=south west,font=\sffamily\bfseries\footnotesize,inner sep=0] at (0,-0.7) {#3#5};
+  \fill[ritaprog] (0,-6) rectangle ({26*(#3/\rmax)},-1.5); \node[anchor=south west,font=\sffamily\bfseries\footnotesize,inner sep=0] at (0,-0.7) {#3#5};
   \node[anchor=north west,font=\ttfamily\fontsize{5.5}{6.5}\selectfont,text=ritamute,inner sep=0] at (0,-6.7) {\MakeUppercase{#4}};
 \end{tikzpicture}}
 \colorlet{ritachgrey}{chartgrey}
