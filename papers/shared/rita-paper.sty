@@ -222,7 +222,7 @@
 % Headline states the finding; standfirst gives the numbers; note explains the measure; source names the data.
 \newcommand{\ritachart}[8][tbp]{%
   \begin{figure}[#1]
-  \captionsetup{font={sf,large,bf},labelfont={sf,normalsize,color=ritamute},labelsep=quad,justification=raggedright,singlelinecheck=false,skip=1mm}
+  \captionsetup{font={sf,large,bf},labelfont={sf,normalsize,up,color=ritamute},labelsep=quad,justification=raggedright,singlelinecheck=false,skip=1mm}
   {\ttfamily\scriptsize\color{ritamute}\MakeUppercase{#2}\par}\vspace{1.2mm}
   \caption{#3}\label{#8}\vspace{3mm}
   {\sffamily\small\color{ritamute}\raggedright #4\par}\vspace{4mm}
@@ -321,4 +321,6 @@
 
 % left-aligned (ragged-right) text in tabularx X columns, avoiding wide justified gaps
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+% smaller italic captions for ordinary figures (diagrams, framework figures); \ritachart sets its own headline style
+\captionsetup{font={footnotesize,it},labelfont={bf,up},labelsep=period,justification=justified}
 \endinput
