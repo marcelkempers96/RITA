@@ -62,5 +62,5 @@ FACT NGA Nigeria: pop 237.5m (2025); urban 64% (2025); access 62%; urban access 
 THESIS Kenya: about 2.5 million registered motorcycles; about 1.8 million riders; KES 700 billion a year, about 3.4% of GDP (KNBS 2025 via thesis s.4.1.2)
 THESIS Riders lose 9-12 operational hours a week waiting for batteries; KES 1,000-2,000 lost per long wait; peak waits 3-4 hours (thesis summary, s.7.1)
 THESIS PAYG daily payment about KES 300-500 (thesis s.6.3.2), KES 530 quoted by G.Elec; daily fuel savings KES 300-750 (thesis s.6.3.2)
-THESIS Tariffs: Roam Point about KES 40/kWh day, KES 25/kWh night; home e-mobility off-peak about KES 19/kWh (thesis s.6.3.1)
+THESIS Tariffs: fast-charger about KES 40/kWh day, KES 25/kWh night; home e-mobility off-peak about KES 19/kWh (thesis s.6.3.1)
 THESIS 4,934 retail fuel stations in Kenya (thesis); e-mobility electricity use 1.26 GWh FY2024 -> 5.04 GWh FY2025 (EPRA via thesis s.4.4.1)

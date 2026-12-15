@@ -298,7 +298,7 @@ ax2.set_title('ENERGY COST FOR 80–100 KM, KES', loc='left', family=rc.MONO, fo
 fig.tight_layout(); rc.save(fig, pd.concat([d8a.assign(panel='purchase price KES'), d8b.assign(panel='energy cost for 80-100 km, KES')]), 'figs/fig-rider-economics')
 sheets['F-rider economics'] = pd.concat([d8a.assign(panel='purchase price KES'), d8b.assign(panel='energy cost for 80-100 km, KES')])
 src('Rider economics (purchase price, energy cost)', 'Motorcycle prices; energy cost for 80-100 km', 'KES', '2025-2026',
-    'Nairobi, Kenya', 'Kempers (2026), Sections 5.2.2.1 and 6.1.3 (Roam rider data citing EPRA pump price of KES 175/litre; interview evidence)', THESIS)
+    'Nairobi, Kenya', 'Kempers (2026), Sections 5.2.2.1 and 6.1.3 (case-firm rider data citing EPRA pump price of KES 175/litre; interview evidence)', THESIS)
 num(f'price ratio electric/new petrol {390000/143000:.2f}; energy ratio petrol/electric {525/80:.2f}; saving per 80-100 km KES {525-80}; electric share of petrol cost {80/525*100:.0f}%')
 
 # =====================================================================================
@@ -307,8 +307,8 @@ num(f'price ratio electric/new petrol {390000/143000:.2f}; energy ratio petrol/e
 print('fig09 extracts')
 d9 = pd.DataFrame({'domain': ['Technological', 'Economic', 'Social', 'Individual', 'Institutional', 'Epistemic'],
                    'Electric riders': [38, 32, 18, 16, 14, 12], 'Petrol riders': [24, 19, 12, 14, 8, 9], 'Mechanics': [18, 8, 2, 4, 1, 3],
-                   'Financier': [2, 6, 1, 1, 3, 1], 'Roam staff': [12, 14, 6, 2, 8, 4], 'Policy expert': [4, 3, 2, 1, 6, 2]})
-grp = ['Electric riders', 'Petrol riders', 'Mechanics', 'Financier', 'Roam staff', 'Policy expert']
+                   'Financier': [2, 6, 1, 1, 3, 1], 'Firm staff': [12, 14, 6, 2, 8, 4], 'Policy expert': [4, 3, 2, 1, 6, 2]})
+grp = ['Electric riders', 'Petrol riders', 'Mechanics', 'Financier', 'Firm staff', 'Policy expert']
 gcol = [GREEN, rc.tint(GREEN, 0.5), RED, SUN, BLUE, '#8A877F']
 d9['total'] = d9[grp].sum(axis=1)
 assert d9.total.tolist() == [98, 82, 41, 38, 40, 31] and d9.total.sum() == 330
@@ -400,7 +400,7 @@ src('Cross-domain coupling strength', 'Interdependency strength (1 weak, 2 moder
 num(f'coupling: strong cells {int((M == 3).sum())}, moderate {int((M == 2).sum())}, weak {int((M == 1).sum())}; outgoing strong per domain {dict(zip(DOM, (M == 3).sum(axis=1)))}; incoming strong {dict(zip(DOM, (M == 3).sum(axis=0)))}')
 
 # =====================================================================================
-# 12. Roam's 16 strategies: move by effectiveness rating (thesis Tables 6.2, 7.1)
+# 12. The case firm's 16 strategies: move by effectiveness rating (thesis Tables 6.2, 7.1)
 # =====================================================================================
 print('fig12 strategies')
 S = [(1, 'Bypass', 'Partial'), (2, 'Bypass', 'Potentially strong'), (3, 'Bypass', 'Strong'), (4, 'Bypass', 'Partial'), (5, 'Bypass', 'Strong'), (6, 'Bypass', 'Strong'),
@@ -423,7 +423,7 @@ ax.spines['left'].set_visible(False); ax.spines['bottom'].set_visible(False)
 mono_legend(fig, [sq(c) for _, c in RAT], [r for r, _ in RAT], ncol=4)
 fig.tight_layout(rect=(0, 0, 1, 0.84)); rc.save(fig, d12.reset_index(), 'figs/fig-strategy-ratings')
 sheets['F-strategy ratings'] = ds.merge(d12.reset_index().melt(id_vars='move', var_name='rating', value_name='count_in_move'), on=['move', 'rating'])
-src('Roam strategies by move and effectiveness', 'Strategy classification and three-level effectiveness rating', 'count', '2026', 'Roam, Kenya', 'Kempers (2026), Tables 6.2 and 7.1', THESIS)
+src('Case-firm strategies by move and effectiveness', 'Strategy classification and three-level effectiveness rating', 'count', '2026', 'case firm, Kenya', 'Kempers (2026), Tables 6.2 and 7.1', THESIS)
 num(f'strategy ratings: {d12.to_dict(orient="index")}')
 
 # =====================================================================================
@@ -448,11 +448,11 @@ for r in facts.itertuples():
 for s in ['Kenya: about 2.5 million registered motorcycles; about 1.8 million riders; KES 700 billion a year, about 3.4% of GDP (KNBS 2025 via thesis s.4.1.2)',
           'Riders lose 9-12 operational hours a week waiting for batteries; KES 1,000-2,000 lost per long wait; peak waits 3-4 hours (thesis summary, s.7.1)',
           'PAYG daily payment about KES 300-500 (thesis s.6.3.2), KES 530 quoted by G.Elec; daily fuel savings KES 300-750 (thesis s.6.3.2)',
-          'Tariffs: Roam Point about KES 40/kWh day, KES 25/kWh night; home e-mobility off-peak about KES 19/kWh (thesis s.6.3.1)',
+          'Tariffs: fast-charger about KES 40/kWh day, KES 25/kWh night; home e-mobility off-peak about KES 19/kWh (thesis s.6.3.1)',
           '4,934 retail fuel stations in Kenya (thesis); e-mobility electricity use 1.26 GWh FY2024 -> 5.04 GWh FY2025 (EPRA via thesis s.4.4.1)']:
     num('THESIS ' + s)
 src('Stat tiles and key-number boxes (thesis figures)', 'Sector size, waiting hours, instalments, tariffs, fuel stations', 'various', '2024-2026', 'Kenya',
-    'Kempers (2026), Sections 4.1.2, 4.4.1, 5.2, 6.1.3, 6.3.1, 6.3.2 and 7.1 (citing KNBS, EPRA, M-KOPA, Roam and interview evidence)', THESIS)
+    'Kempers (2026), Sections 4.1.2, 4.4.1, 5.2, 6.1.3, 6.3.1, 6.3.2 and 7.1 (citing KNBS, EPRA, firm documents and interview evidence)', THESIS)
 
 # =====================================================================================
 # Data package
