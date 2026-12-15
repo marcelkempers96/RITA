@@ -241,12 +241,20 @@ Concentration matters as much as growth, because a supplier industry needs a mar
 
 \ritachart[tbp]{Market size}{Three countries generate four-fifths of Africa's wind and solar power, so most national markets are too small for manufacturing}{Share of Africa's total wind and solar electricity generation in 2024 by country.}{figs/fig-04-wind-solar-concentration}{Generation in TWh; 51 countries with data. Percentages may not add to 100 because of rounding.}{Our World in Data energy dataset (Ember; Energy Institute), 2024 \citep{owid2026energy}.}{fig:conc}
 
-\begin{ritanumbers}
-\item \textbf{Growth:} Africa's solar generation rose from 3.25~TWh (2015) to 35.65~TWh (2024): $35.65 / 3.25 = 11.0$. Wind rose from 8.98 to 28.31~TWh: $28.31 / 8.98 = 3.2$.
-\item \textbf{World share:} Africa's 35.65~TWh of solar against 2,142.65~TWh worldwide: $35.65 / 2{,}142.65 = 1.7\%$. Wind: $28.31 / 2{,}509.50 = 1.1\%$.
-\item \textbf{Concentration:} South Africa 29.40, Egypt 12.21 and Morocco 9.50~TWh of a continental 63.96~TWh: $(29.40 + 12.21 + 9.50) / 63.96 = 79.9\%$. The top five (adding Kenya 2.83 and DR Congo 2.51) reach 88.3\%.
-\item \textbf{Mix:} wind and solar rose from 1.55\% (0.41 solar plus 1.14 wind) to 6.65\% of Africa's generation between 2015 and 2024; fossil fuels fell from 80.5\% to 74.5\%. Source for all lines: \citet{owid2026energy}.
-\end{ritanumbers}
+\begin{ritasums}{l r r r r}{Growth = 2024 $\div$ 2015. Share: for solar and wind, Africa's share of world generation in 2024 (world: solar 2,142.65~TWh, wind 2,509.50~TWh); for countries, share of Africa's 63.96~TWh of wind and solar. Top five adds Kenya (2.83) and DR Congo (2.51). In 2015 wind and solar were 0.41\% (solar) plus 1.14\% (wind) of generation. Source: \citet{owid2026energy}.}
+\ritasumhead{TWh unless stated} & \ritasumhead{2015} & \ritasumhead{2024} & \ritasumhead{Growth, $\times$} & \ritasumhead{Share, \%} \\ \midrule
+Solar, Africa & 3.25 & 35.65 & 11.0 & 1.7 \\
+Wind, Africa & 8.98 & 28.31 & 3.2 & 1.1 \\
+\midrule
+South Africa & & 29.40 & & 46.0 \\
+Egypt & & 12.21 & & 19.1 \\
+Morocco & & 9.50 & & 14.9 \\
+Top three & & 51.11 & & 79.9 \\
+Top five & & 56.45 & & 88.3 \\
+\midrule
+Wind and solar, \% of generation & 1.55 & 6.65 & & \\
+Fossil fuels, \% of generation & 80.5 & 74.5 & & \\
+\end{ritasums}
 
 \subsection{Demand: large needs, thin markets}
 
@@ -290,13 +298,15 @@ The cost of capital \textbf{bites twice}, raising the cost both of the projects 
 
 \ritachart[tbp]{Capabilities}{Medium- and high-tech industries make up less than a tenth of manufacturing in the median African country, a quarter of the share in China}{\ritahowto{Each bar is the share of medium- and high-technology industries in manufacturing value added, 2024 (2021 for one country). Focus countries and comparators are in full colour.}}{figs/fig-09-medium-high-tech-manufacturing}{Medium- and high-technology industries as defined by UNIDO (chemicals, machinery, electrical equipment, vehicles and others), share of manufacturing value added. 34 African countries plus comparators. Nigeria's high share (33\%) reflects the composition of its manufacturing value added, not its size; the source does not document the cause.}{World Bank, World Development Indicators, from UNIDO Competitive Industrial Performance data (NV.MNF.TECH.ZS.UN), accessed December 2026 \citep{wdi2026}.}{fig:mht}
 
-\begin{ritanumbers}
-\item \textbf{Access:} median 60.9\% of the population in 2024 across 54 countries; 14 countries below 50\%; lowest South Sudan at 5.4\% \citep{wdi2026}.
-\item \textbf{Use:} Africa 635~kWh per person in 2024 against 648 in 2015; world 3,790: $635 / 3{,}790 = 0.17$, about one-sixth. Median country 249~kWh: $249 / 3{,}790 = 0.066$, about one-fifteenth \citep{owid2026energy}.
-\item \textbf{Grid:} median 74.2\% of firms with outages across 50 countries; 42 of 50 at or above 50\%; 24 at or above 75\% \citep{wdi2026}.
-\item \textbf{Finance:} median lending rate 13.6\% across 30 countries; China 4.4\% (4.35): $13.6 / 4.35 = 3.1$ \citep{wdi2026}.
-\item \textbf{Capabilities:} median medium- and high-tech share 9.4\% across 34 countries; China 41.5\%: $9.4 / 41.5 = 0.23$, about a quarter \citep{wdi2026}.
-\end{ritanumbers}
+\begin{ritasums}{l r r l r}{Access and electricity use: 2024. Ratio = Africa $\div$ comparator. Access: 14 countries below 50\%, lowest South Sudan 5.4\%. Africa-wide use was 648~kWh per person in 2015. Outages: 42 of 50 countries at or above 50\%, 24 at or above 75\%. Sources: \citet{wdi2026}; electricity use \citet{owid2026energy}.}
+\ritasumhead{Indicator} & \ritasumhead{Africa} & \ritasumhead{Countries} & \ritasumhead{Comparator} & \ritasumhead{Ratio} \\ \midrule
+Access, \% of population (median) & 60.9 & 54 & & \\
+Electricity use, kWh per person (Africa) & 635 & & World 3,790 & 0.17 \\
+Electricity use, kWh per person (median) & 249 & & World 3,790 & 0.066 \\
+Firms with outages, \% (median) & 74.2 & 50 & & \\
+Lending rate, \% (median) & 13.6 & 30 & China 4.35 & 3.1 \\
+Medium- and high-tech share, \% (median) & 9.4 & 34 & China 41.5 & 0.23 \\
+\end{ritasums}
 
 \subsection{Six focus countries}
 
@@ -360,11 +370,27 @@ The second prize, in the near-term zone, is the hydrogen hardware accessible now
 
 The fuel import bill adds a macroeconomic reason to keep part of the molecule at home (Figure~\ref{fig:fuel}). In the latest year since 2020, fuel made up a median 19.4\% of merchandise imports across 44 countries and at least a fifth in 21, including oil-producing Nigeria (33.2\%), Egypt (21.4\%) and Kenya (21.2\%) \citep{wdi2026}. Fuels and fertilisers that replace imports save foreign exchange that exported molecules would earn only after shipping, conversion and price risk. RITA's Policy Insights therefore propose a hybrid sequence: export contracts first crowd in capital and infrastructure, domestic value chains in fertiliser, steel, chemicals and fuels follow, and regional markets scale them. Downstream investment and supplier development should be written into export contracts from the start \citep{pi24, pi25}.
 
-\begin{ritanumbers}
-\item \textbf{Fertiliser use:} median 17.0~kg per hectare across 54 African countries (2024 for 52); world 136.5~kg: $17.0 / 136.5 = 0.12$, about one-eighth. 30 countries use less than 20~kg \citep{wdi2026}.
-\item \textbf{Consumption against production} (as \% of production, latest year): net producers include Morocco (5\%), Algeria (14\%) and Egypt (57\%); consumption far exceeds production in South Africa (274\%), Senegal (345\%) and Tanzania (1,551\%, 2023) \citep{wdi2026}.
-\item \textbf{Hydrogen costs from the literature:} exports to Europe as ammonia €4.2--4.9/kg by 2030 without policy support, €3.2/kg in Mauritania under optimal conditions \citep{egli2025}; Kenya €3.7--9.9/kg by location \citep{muller2023} and US\$2.7--3.7/kg in a capacity-expansion model \citep{lubello2025}. Model estimates, not observed prices.
-\end{ritanumbers}
+\begin{ritasums}{l r}{Fertiliser: 54 African countries, 2024 for 52 \citep{wdi2026}. Consumption against production: latest year \citep{wdi2026}. Hydrogen costs are model estimates, not observed prices.}
+\ritasumhead{Fertiliser use, kg per hectare} & \\ \midrule
+African median & 17.0 \\
+World & 136.5 \\
+Ratio, Africa $\div$ world & 0.12 \\
+Countries using less than 20~kg & 30 \\
+\midrule
+\ritasumhead{Consumption, \% of production} & \\ \midrule
+Morocco (net producer) & 5 \\
+Algeria (net producer) & 14 \\
+Egypt (net producer) & 57 \\
+South Africa & 274 \\
+Senegal & 345 \\
+Tanzania (2023) & 1,551 \\
+\midrule
+\ritasumhead{Hydrogen cost, per kg} & \\ \midrule
+Exports to Europe as ammonia, 2030, no policy support \citep{egli2025} & €4.2--4.9 \\
+Mauritania, optimal conditions \citep{egli2025} & €3.2 \\
+Kenya, by location \citep{muller2023} & €3.7--9.9 \\
+Kenya, capacity-expansion model \citep{lubello2025} & US\$2.7--3.7 \\
+\end{ritasums}
 
 \ritachart[tbp]{Import dependence}{Fuel absorbs a fifth or more of the import bill in 21 African countries, including oil-producing Nigeria}{\ritahowto{Each bar is the share of fuels in merchandise imports, latest year from 2020 onwards. Focus countries are in full colour.}}{figs/fig-11-fuel-imports}{Fuels (SITC section 3) as a share of merchandise imports. 44 African countries with data from 2022 to 2025. Algeria (1\%) is a major oil and gas producer; Nigeria (33\%) produces crude oil but imports refined petroleum products.}{World Bank, World Development Indicators, from UN Comtrade (TM.VAL.FUEL.ZS.UN), accessed December 2026 \citep{wdi2026}.}{fig:fuel}
 
