@@ -928,5 +928,124 @@
    30.4,
    2025
   ]
- ]
+ ],
+ "map_teu_n": 38,
+ "map_teu_years": {
+  "2019": 14,
+  "2021": 1,
+  "2023": 4,
+  "2024": 19
+ },
+ "map_teu_top": [
+  [
+   "MAR",
+   11789130.0,
+   2024,
+   "Tangier"
+  ],
+  [
+   "EGY",
+   8581339.0,
+   2024,
+   "Port Said"
+  ],
+  [
+   "ZAF",
+   4303682.0,
+   2024,
+   "Durban"
+  ],
+  [
+   "TGO",
+   2006435.0,
+   2024,
+   "Lome"
+  ],
+  [
+   "KEN",
+   2005076.0,
+   2024,
+   "Mombasa"
+  ],
+  [
+   "DZA",
+   1827788.0,
+   2024,
+   "Alger"
+  ],
+  [
+   "CIV",
+   1802000.0,
+   2024,
+   "Abidjan"
+  ],
+  [
+   "GHA",
+   1701246.0,
+   2024,
+   "Tema"
+  ]
+ ],
+ "map_teu_total": 45308867.230000004,
+ "map_teu_top3_share": 54.5,
+ "map_teu_focus": [
+  [
+   "COD",
+   42211.0,
+   2019
+  ],
+  [
+   "GIN",
+   286286.0,
+   2023
+  ],
+  [
+   "ZAF",
+   4303682.0,
+   2024
+  ],
+  [
+   "MAR",
+   11789130.0,
+   2024
+  ]
+ ],
+ "map_teu_missing_coastal": [],
+ "map_landlocked": [
+  "BDI",
+  "BFA",
+  "BWA",
+  "CAF",
+  "ETH",
+  "LSO",
+  "MLI",
+  "MWI",
+  "NER",
+  "RWA",
+  "SSD",
+  "SWZ",
+  "TCD",
+  "UGA",
+  "ZMB",
+  "ZWE"
+ ],
+ "map_ports_n": 79,
+ "map_rail_reach": {
+  "ZWE": "Beira, Cape Town, Dar es Salaam, Durban, East London, Lobito, Luderitz, Maputo, Mombasa, Nacala, Port Elizabeth, Richards Bay, Tanga, Walvis Bay",
+  "ZMB": "Beira, Cape Town, Dar es Salaam, Durban, East London, Lobito, Luderitz, Maputo, Mombasa, Nacala, Port Elizabeth, Richards Bay, Tanga, Walvis Bay",
+  "UGA": "Beira, Cape Town, Dar es Salaam, Durban, East London, Lobito, Luderitz, Maputo, Mombasa, Nacala, Port Elizabeth, Richards Bay, Tanga, Walvis Bay",
+  "SWZ": "Beira, Cape Town, Dar es Salaam, Durban, East London, Lobito, Luderitz, Maputo, Mombasa, Nacala, Port Elizabeth, Richards Bay, Tanga, Walvis Bay",
+  "SSD": "Port Sudan",
+  "RWA": "",
+  "NER": "",
+  "MLI": "Dakar, Kaolack, St Louis",
+  "MWI": "Beira, Cape Town, Dar es Salaam, Durban, East London, Lobito, Luderitz, Maputo, Mombasa, Nacala, Port Elizabeth, Richards Bay, Tanga, Walvis Bay",
+  "LSO": "Beira, Cape Town, Dar es Salaam, Durban, East London, Lobito, Luderitz, Maputo, Mombasa, Nacala, Port Elizabeth, Richards Bay, Tanga, Walvis Bay",
+  "ETH": "Djibouti",
+  "TCD": "",
+  "CAF": "",
+  "BDI": "",
+  "BFA": "",
+  "BWA": "Beira, Cape Town, Dar es Salaam, Durban, East London, Lobito, Luderitz, Maputo, Mombasa, Nacala, Port Elizabeth, Richards Bay, Tanga, Walvis Bay"
+ }
 }

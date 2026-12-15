@@ -402,6 +402,50 @@ num('MAP MVA above 15', mm[mm.mva_latest > 15].sort_values('mva_latest')[['iso3'
 num('MAP MVA focus', mm[mm.iso3.isin(FOCUS)][['iso3', 'mva_latest', 'latest_year']].round(1).values.tolist())
 num('MAP MVA Sahel/Horn', mm[mm.iso3.isin(['MRT', 'MLI', 'BFA', 'NER', 'TCD', 'ETH', 'DJI'])][['iso3', 'mva_latest']].round(1).values.tolist())
 
+# ---------------------------------------------------------------- Map: GDP per capita, current US$, 2025 (log-spaced classes)
+print('Map: GDP per capita')
+gp = rc.wb('NY.GDP.PCAP.CD', rc.AFRICA, start=2025)[['iso3', 'country', 'year', 'value']].rename(columns={'value': 'gdp_pc_usd'})
+GDP_BINS = [200, 500, 1000, 2000, 5000, 10000, 25000]
+rm.africa_map(dict(zip(gp.iso3, gp.gdp_pc_usd)), 'figs/map-gdp-per-capita', GDP_BINS, ['#E0F3F8', '#BCE0EC', '#8EC4DD', '#5B9FC8', '#3477AE', '#1A4F8A'],
+              'GDP PER PERSON, 2025 (CURRENT US$, LOG SCALE)', lambda v: f'${v:,.0f}', 'NO DATA FOR 2025', focus=FOCUS,
+              labels={'MAR': (-12, 36, 'right'), 'GHA': (-12, 2), 'NGA': (2, -3, 'right'), 'ETH': (50, 13), 'KEN': (50, 3), 'ZAF': (40, -33)},
+              names={'ZAF': 'South Africa', 'MAR': 'Morocco'}, data=gp)
+SHEETS['F_map_gdp_pc'] = gp
+src('Map: GDP per capita', 'GDP per capita (NY.GDP.PCAP.CD); country polygons Natural Earth 1:50m admin-0', 'current US$', '2025',
+    f'{len(gp)} African countries (Somaliland drawn with Somalia; Western Sahara no data)', 'World Bank, World Development Indicators; Natural Earth', wburl('NY.GDP.PCAP.CD'))
+num('MAP GDP countries', len(gp)); num('MAP GDP missing', sorted(set(rc.AFRICA) - set(gp.iso3)))
+num('MAP GDP bins ' + str(GDP_BINS), rm.bin_counts(dict(zip(gp.iso3, gp.gdp_pc_usd)), GDP_BINS))
+num('MAP GDP median', round(gp.gdp_pc_usd.median())); num('MAP GDP below 2000', int((gp.gdp_pc_usd <= 2000).sum()))
+num('MAP GDP below 1000', gp[gp.gdp_pc_usd < 1000].sort_values('gdp_pc_usd')[['iso3', 'gdp_pc_usd']].round(0).values.tolist())
+num('MAP GDP above 5000', gp[gp.gdp_pc_usd > 5000].sort_values('gdp_pc_usd')[['iso3', 'gdp_pc_usd']].round(0).values.tolist())
+num('MAP GDP focus', gp[gp.iso3.isin(FOCUS)][['iso3', 'gdp_pc_usd']].round(0).values.tolist())
+
+# ---------------------------------------------------------------- Map: air freight carried by each country's registered carriers, 2023
+print('Map: air freight')
+af = rc.wb('IS.AIR.GOOD.MT.K1', rc.AFRICA, start=2023)[['iso3', 'country', 'year', 'value']].rename(columns={'value': 'air_freight_mtkm'})
+hub = rm.hub_airports()   # per country: a 'major' Natural Earth airport if any, the one nearest the most populous place
+ne_lab = {rm.feat_iso(f['properties']): (f['properties']['LABEL_X'], f['properties']['LABEL_Y'])
+          for f in rm.ne()['features'] if f['properties']['ADM0_A3'] != 'SOL'}
+af['circle_at'] = [f'{hub.name[i]} ({hub.iata[i]})' if i in hub.index else 'country label point' for i in af.iso3]
+at = {i: ((hub.lon[i], hub.lat[i]) if i in hub.index else ne_lab[i]) for i in af.iso3}
+af['circle_lon'] = [at[i][0] for i in af.iso3]; af['circle_lat'] = [at[i][1] for i in af.iso3]
+apts = rm.points('ne_10m_airports', 4)
+rm.africa_circles_map(dict(zip(af.iso3, af.air_freight_mtkm)), 'figs/map-air-freight', at, 'AIR FREIGHT, MILLION TONNE-KM, 2023', [100, 1000, 4000],
+                      lambda v: f'{v:,.0f}', 1, None, dots=apts, dot_label='MAJOR AIRPORT', circle_colour='#2F6B57',
+                      labels={'ETH': (50, 14, 'left'), 'EGY': (40, 34, 'left'), 'KEN': (50, 1, 'left'), 'ZAF': (40, -33), 'MAR': (-14, 37, 'right'),
+                              'NGA': (2, -3, 'right'), 'GHA': (-12, 2)},
+                      names={'ZAF': 'South Africa', 'MAR': 'Morocco'}, suffix={'GHA': '  0'}, data=af)
+SHEETS['F_map_air_freight'] = af
+SHEETS['T_map_airports'] = apts.drop(columns=['natlscale'])
+src('Map: air freight', 'Air transport, freight (IS.AIR.GOOD.MT.K1): freight carried by air carriers registered in the country; airports Natural Earth 1:10m (scalerank <= 4)',
+    'million tonne-km', '2023', f'{len(af)} African countries with a 2023 value', 'World Bank, World Development Indicators (from ICAO); Natural Earth', wburl('IS.AIR.GOOD.MT.K1'))
+tot = af.air_freight_mtkm.sum()
+num('MAP AIR countries', len(af)); num('MAP AIR total', round(tot, 1)); num('MAP AIR zero', sorted(af[af.air_freight_mtkm == 0].iso3))
+num('MAP AIR missing', sorted(set(rc.AFRICA) - set(af.iso3)))
+num('MAP AIR top', [[r.iso3, round(r.air_freight_mtkm, 1), round(100 * r.air_freight_mtkm / tot, 1), r.circle_at] for r in af.nlargest(8, 'air_freight_mtkm').itertuples()])
+num('MAP AIR focus', af[af.iso3.isin(FOCUS)][['iso3', 'air_freight_mtkm']].round(1).values.tolist())
+num('MAP AIR airports', len(apts))
+
 # ---------------------------------------------------------------- data package
 print('Data package')
 readme = pd.DataFrame({'README': [

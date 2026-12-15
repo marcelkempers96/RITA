@@ -326,6 +326,71 @@ NUM['map_ores_below1'] = sorted(om[om.value < 1].iso3)
 NUM['map_ores_focus'] = om[om.iso3.isin(FOCUS)][['iso3', 'value', 'year']].round(1).values.tolist()
 
 # ======================================================================
+# Map: transport and ports. Railways and seaports (Natural Earth 1:10m), landlocked countries (from the Natural Earth
+# 1:50m topology) and container port traffic (IS.SHP.GOOD.TU, national totals, latest year 2019-2024)
+# ======================================================================
+from matplotlib.path import Path as MPath
+teu = latest('IS.SHP.GOOD.TU', rc.AFRICA, since=2019)[['iso3', 'country', 'year', 'value']].rename(columns={'value': 'teu'})
+LANDLOCKED = rm.landlocked()
+ports = rm.points('ne_10m_ports', 7)
+ports = ports[~ports.name.isin(['Ceuta', 'Melilla', 'Dakhla'])].copy()   # Spanish enclaves and Western Sahara, not in the TEU data
+ne_lab = {rm.feat_iso(f['properties']): (f['properties']['LABEL_X'], f['properties']['LABEL_Y'])
+          for f in rm.ne()['features'] if f['properties']['ADM0_A3'] != 'SOL'}
+ports['dist_label'] = [np.hypot(r.lon - ne_lab[r.iso3][0], r.lat - ne_lab[r.iso3][1]) for r in ports.itertuples()]
+main_port = ports.sort_values(['scalerank', 'dist_label']).groupby('iso3').head(1).set_index('iso3')
+# place each national total at the country's main container port where it differs from the highest-ranked port in the layer
+MAIN_CONTAINER = {'ZAF': 'Durban', 'NGA': 'Tin Can Island', 'MAR': 'Tangier', 'MOZ': 'Maputo', 'NAM': 'Walvis Bay', 'GHA': 'Tema', 'DZA': 'Alger'}
+allp = rm.points('ne_10m_ports', 99)
+for iso, nm in MAIN_CONTAINER.items():
+    hit = allp[(allp.iso3 == iso) & allp.name.str.contains(nm, case=False, na=False)]
+    if len(hit) and iso in main_port.index:
+        main_port.loc[iso, ['name', 'lon', 'lat']] = [hit.iloc[0]['name'], hit.iloc[0]['lon'], hit.iloc[0]['lat']]
+    print('main port', iso, nm, 'found' if len(hit) else 'NOT FOUND', list(hit.name)[:3])
+teu['circle_at'] = [main_port.name.get(i, 'coast point nearest the country label point (no port in layer)') for i in teu.iso3]
+at = {i: ((main_port.lon[i], main_port.lat[i]) if i in main_port.index else rm.coast_point(i, *ne_lab[i])) for i in teu.iso3}
+teu['circle_lon'] = [at[i][0] for i in teu.iso3]; teu['circle_lat'] = [at[i][1] for i in teu.iso3]
+teu['landlocked'] = teu.iso3.isin(LANDLOCKED)
+P = ports.drop_duplicates('name').set_index('name')
+def plab(n, tlon, tlat, *ha): return (n, P.lon[n], P.lat[n], tlon, tlat, *ha)
+rm.africa_circles_map(dict(zip(teu.iso3, teu.teu)), 'figs/fig-map-transport', at, 'CONTAINER PORT TRAFFIC, MILLION TEU', [1e6, 5e6, 10e6],
+                      lambda v: f'{v / 1e6:.1f}m TEU', 1e6, None, shade=LANDLOCKED, shade_label='LANDLOCKED COUNTRY',
+                      lines=rm.railways(), line_label='RAILWAY', dots=ports, dot_label='SEAPORT', circle_colour='#3E5BA9',
+                      labels={'MAR': (-19, 31, 'right'), 'EGY': (40, 35, 'left'), 'ZAF': (36, -36, 'left'), 'ZMB': (22, -9.5, 'right'),
+                              'ZWE': (44, -16.5, 'left')},
+                      names={'ZAF': 'South Africa', 'MAR': 'Morocco', 'ZMB': 'Zambia', 'ZWE': 'Zimbabwe'},
+                      place_labels=[plab('Lobito', 4, -12.5), plab('Walvis Bay', 6, -22), plab('Durban', 38, -29), plab('Beira', 42, -21),
+                                    plab('Dar es Salaam', 45, -8), plab('Mombasa', 45, -3), plab('Djibouti', 49, 13)],
+                      data=teu)
+keep('N map transport TEU', teu)
+keep('N map transport ports', ports.drop(columns=['type', 'iata', 'dist_label']))
+keep('N map landlocked', pd.DataFrame({'iso3': LANDLOCKED}))
+# which seaports does each landlocked country's rail network reach? (connectivity of the Natural Earth railway lines)
+net = rm.rail_networks()
+port_net = {r.name: net(r.lon, r.lat) for r in ports.drop_duplicates('name').itertuples()}
+rails = rm.railways(); V = np.vstack(rails)
+reach = []
+for f in rm.ne()['features']:
+    iso = rm.feat_iso(f['properties'])
+    if iso not in LANDLOCKED: continue
+    inside = np.zeros(len(V), bool)
+    for r in rm._rings(f['geometry']): inside |= MPath(np.asarray(r)).contains_points(V)
+    nets = {net(x, y)[0] for x, y in V[inside][::5]}
+    ok = sorted(n for n, (pid, d) in port_net.items() if pid in nets and d < 0.05 and ports[ports.name == n].iso3.iloc[0] not in LANDLOCKED)
+    reach.append(dict(iso3=iso, rail_vertices=int(inside.sum()), seaports_on_same_rail_network=', '.join(ok)))
+reach = pd.DataFrame(reach); keep('N map landlocked rail reach', reach)
+src('Map: transport and ports', 'Container port traffic (IS.SHP.GOOD.TU); railways, seaports (scalerank <= 7) Natural Earth 1:10m; country polygons Natural Earth 1:50m',
+    'TEU (twenty-foot equivalent units), national total', f'latest available, {teu.year.min()}-{teu.year.max()}', f'{len(teu)} African countries with TEU data', 'IS.SHP.GOOD.TU',
+    source='World Bank, World Development Indicators (IS.SHP.GOOD.TU); Natural Earth 1:10m railroads and ports; Natural Earth 1:50m admin-0')
+NUM['map_teu_n'] = len(teu); NUM['map_teu_years'] = teu.year.value_counts().sort_index().to_dict()
+NUM['map_teu_top'] = teu.sort_values('teu', ascending=False).head(8)[['iso3', 'teu', 'year', 'circle_at']].values.tolist()
+NUM['map_teu_total'] = float(teu.teu.sum()); NUM['map_teu_top3_share'] = round(float(teu.nlargest(3, 'teu').teu.sum() / teu.teu.sum() * 100), 1)
+NUM['map_teu_focus'] = teu[teu.iso3.isin(FOCUS)][['iso3', 'teu', 'year']].values.tolist()
+NUM['map_teu_missing_coastal'] = sorted(set(rc.AFRICA) - set(teu.iso3) - set(LANDLOCKED))
+NUM['map_landlocked'] = LANDLOCKED
+NUM['map_ports_n'] = len(ports.drop_duplicates('name'))
+NUM['map_rail_reach'] = reach.set_index('iso3').seaports_on_same_rail_network.to_dict()
+
+# ======================================================================
 # Data package
 # ======================================================================
 readme = pd.DataFrame({'RITA White Paper No. 02: From geology to value chains (Ndubuisi & Avenyo, 2026). Data package for the charts.': [

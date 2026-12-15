@@ -120,3 +120,214 @@ def africa_map(values, out, bins, colours, legend_title, value_fmt, note_missing
     nax.text(0.1, 0.5, note_missing, fontsize=6.0, family=rc.MONO, color=rc.MUTE, va='center'); nax.set_xlim(0, 1); nax.set_ylim(0, 1); nax.axis('off')
     if data is None: data = pd.DataFrame([{'iso3': k, 'value': v} for k, v in values.items()])
     rc.save(fig, data, out)
+
+
+# ---------------------------------------------------------------- wave 2: transport layers and proportional circles
+NE10_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/{}.geojson'
+_NE10 = {}
+VIEW = (-26, 61, -36, 38)   # lon/lat window used for layers (same as the map frame)
+
+
+def ne10(name):
+    """Natural Earth 1:10m layer (ne_10m_ports, ne_10m_airports, ne_10m_railroads), cached in ../data/cache."""
+    if name not in _NE10: _NE10[name] = json.loads(rc._get(NE10_URL.format(name), name + '.geojson'))
+    return _NE10[name]
+
+
+def _rings(geom):
+    polys = geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]
+    for poly in polys:
+        for ring in poly: yield ring
+
+
+def landlocked():
+    """African countries without a coastline, derived from the Natural Earth 1:50m topology: a country is landlocked
+    when every vertex of its outline is shared with a neighbour (no vertex lies on the coast). Returns a sorted ISO3 list."""
+    from collections import Counter
+    feats = [f for f in ne()['features'] if f['geometry']]
+    cnt = Counter((round(x, 6), round(y, 6)) for f in feats for r in _rings(f['geometry']) for x, y in r[:-1])
+    out = []
+    for f in feats:
+        iso = feat_iso(f['properties'])
+        if iso not in rc.AFRICA or f['properties']['ADM0_A3'] == 'SOL': continue
+        if all(cnt[(round(x, 6), round(y, 6))] > 1 for r in _rings(f['geometry']) for x, y in r[:-1]): out.append(iso)
+    return sorted(out)
+
+
+def country_of(lon, lat):
+    """ISO3 of the Natural Earth 1:50m country containing the point, or of the nearest outline vertex (coastal points
+    often fall just outside the generalised 1:50m coastline)."""
+    best, bd = None, 1e9
+    for f in ne()['features']:
+        g = f['geometry']
+        if g is None: continue
+        iso = feat_iso(f['properties']) if f['properties']['ADM0_A3'] != 'SAH' else 'ESH'
+        polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+        for poly in polys:   # exterior rings only (a hole, such as Lesotho inside South Africa, is not part of the country)
+            a = np.asarray(poly[0])
+            if MPath(a).contains_point((lon, lat)) and not any(MPath(np.asarray(h)).contains_point((lon, lat)) for h in poly[1:]): return iso
+            d = ((a[:, 0] - lon) ** 2 + (a[:, 1] - lat) ** 2).min()
+            if d < bd: best, bd = iso, d
+    return best
+
+
+def points(layer, max_rank, africa_only=True):
+    """Point layer (ports or airports) as a DataFrame: name, lon, lat, scalerank, iso3, plus type/iata where present;
+    only features with scalerank <= max_rank inside the map window and, by default, in an African country."""
+    rows = []
+    for f in ne10(layer)['features']:
+        p = f['properties']; lon, lat = f['geometry']['coordinates'][:2]
+        if p['scalerank'] > max_rank or not (VIEW[0] < lon < VIEW[1] and VIEW[2] < lat < VIEW[3]): continue
+        rows.append(dict(name=p['name'], lon=lon, lat=lat, scalerank=p['scalerank'], type=p.get('type'), iata=p.get('iata_code'),
+                         natlscale=p.get('natlscale')))
+    df = pd.DataFrame(rows).drop_duplicates(subset=['name', 'lon', 'lat'])
+    df['iso3'] = [country_of(x, y) for x, y in zip(df.lon, df.lat)]
+    return df[df.iso3.isin(rc.AFRICA)].reset_index(drop=True) if africa_only else df.reset_index(drop=True)
+
+
+def railways():
+    """Natural Earth 1:10m railways on the African continent, as a list of (lon, lat) arrays."""
+    out = []
+    for f in ne10('ne_10m_railroads')['features']:
+        if f['properties'].get('continent') != 'Africa' or f['geometry'] is None: continue
+        g = f['geometry']; parts = g['coordinates'] if g['type'] == 'MultiLineString' else [g['coordinates']]
+        out += [np.asarray(p) for p in parts if len(p) > 1]
+    return out
+
+
+def africa_circles_map(values, out, at, legend_title, circle_legend, value_fmt, unit_scale, note_missing,
+                       shade=(), shade_label=None, lines=None, line_label=None, dots=None, dot_label=None,
+                       labels=None, names=None, suffix=None, place_labels=None, circle_colour='#2F6B57', data=None,
+                       max_size=1100):
+    """Proportional-circle map of Africa on a light base.
+    values: iso3 -> national total; at: iso3 -> (lon, lat) where the circle is drawn; circle area proportional to value;
+    unit_scale: value per legend unit (for example 1e6 for millions); circle_legend: legend values (in data units);
+    shade: iso3 drawn in a distinct tint with a dark outline (shade_label in the legend);
+    lines: list of (lon, lat) arrays drawn as thin dark lines (line_label); dots: DataFrame lon/lat drawn as small markers (dot_label);
+    labels: iso3 -> (lon, lat[, ha]) label box for a country, with value, leader line to its circle (or label point if no circle);
+    place_labels: list of (text, lon, lat, tx_lon, tx_lat[, ha]) plain place labels with a leader line (for ports or airports)."""
+    labels, names, suffix, place_labels = labels or {}, names or {}, suffix or {}, place_labels or []
+    gl, gt = np.meshgrid(np.linspace(-26, 61, 60), np.linspace(-36, 38, 60)); gx, gy = laea(gl, gt)
+    X0, X1, Y0, Y1 = gx.min(), gx.max(), gy.min(), gy.max()
+    fig, ax = plt.subplots(figsize=(rc.W, min(4.7, rc.W * (Y1 - Y0) / (X1 - X0))))
+    ax.set_position([0, 0, 1, 1]); ax.set_facecolor('#F3F6F7')
+    SHADE = '#EBD9BF'
+    cents, ne_names = {}, {}
+    for f in ne()['features']:
+        p, g = f['properties'], f['geometry']
+        if g is None or not in_view(g): continue
+        iso = feat_iso(p); path = feat_path(g)
+        if iso in rc.AFRICA or p['ADM0_A3'] == 'SAH':
+            ax.add_patch(PathPatch(path, facecolor=SHADE if iso in shade else '#F8F7F4', edgecolor='#A9A59C', lw=0.35, zorder=2))
+            if p['ADM0_A3'] != 'SOL':
+                lx, ly = laea(p['LABEL_X'], p['LABEL_Y']); cents[iso] = (lx, ly); ne_names[iso] = p['NAME']
+        else:
+            ax.add_patch(PathPatch(path, facecolor='#E7E5E0', edgecolor='white', lw=0.4, zorder=1))
+    for f in ne()['features']:   # outline of the shaded group on top
+        p, g = f['properties'], f['geometry']
+        if g is not None and feat_iso(p) in shade and in_view(g):
+            ax.add_patch(PathPatch(feat_path(g), facecolor='none', edgecolor='#8A5A2B', lw=0.8, zorder=2.6))
+    for ln in lines or []:
+        x, y = laea(ln[:, 0], ln[:, 1]); ax.plot(x, y, color='#2B2A27', lw=0.45, zorder=3, solid_capstyle='round')
+    if dots is not None and len(dots):
+        x, y = laea(dots.lon.values, dots.lat.values)
+        ax.scatter(x, y, s=7, marker='o', facecolor='white', edgecolor=rc.INK, lw=0.55, zorder=4.5)
+    k = max_size / max(values.values())
+    circ = {}
+    for iso, v in sorted(values.items(), key=lambda kv: -kv[1]):
+        if v is None or pd.isna(v) or v <= 0: continue
+        x, y = laea(*at[iso]); circ[iso] = (x, y)
+        ax.scatter([x], [y], s=v * k, facecolor=circle_colour, alpha=0.55, edgecolor=circle_colour, lw=0.8, zorder=5)
+    for iso, pos in labels.items():
+        lon, lat = pos[:2]; tx, ty = laea(lon, lat); x, y = circ.get(iso, cents[iso]); v = values.get(iso)
+        ha = pos[2] if len(pos) > 2 else ('left' if tx > x else 'right')
+        txt = f'  {value_fmt(v)}' if v is not None and not pd.isna(v) and v > 0 else ''   # no circle: name only
+        ax.annotate(f'{names.get(iso, ne_names[iso])}{txt}{suffix.get(iso, "")}', (x, y), xytext=(tx, ty), textcoords='data',
+                    fontsize=7.4, fontweight='bold', color=rc.INK, ha=ha, va='center', zorder=7,
+                    bbox=dict(facecolor='white', edgecolor='none', pad=0.8, alpha=0.9),
+                    arrowprops=dict(arrowstyle='-', color=rc.INK, lw=0.6, shrinkA=0, shrinkB=1))
+    for pl in place_labels:
+        text, lon, lat, tlon, tlat = pl[:5]; x, y = laea(lon, lat); tx, ty = laea(tlon, tlat)
+        ha = pl[5] if len(pl) > 5 else ('left' if tx > x else 'right')
+        ax.annotate(text, (x, y), xytext=(tx, ty), textcoords='data', fontsize=6.6, fontstyle='italic', color='#3B3A36', ha=ha, va='center',
+                    zorder=6.5, bbox=dict(facecolor='white', edgecolor='none', pad=0.5, alpha=0.8),
+                    arrowprops=dict(arrowstyle='-', color='#5A5852', lw=0.45, shrinkA=0, shrinkB=1.5))
+    ax.set_xlim(X0, X1); ax.set_ylim(Y0, Y1); ax.set_aspect('equal', adjustable='datalim'); ax.set_xticks([]); ax.set_yticks([])
+    for s_ in ax.spines.values(): s_.set_visible(False)
+    # legend panel in the South Atlantic: circle sizes, then layer keys
+    lax = ax.inset_axes([0.02, 0.02, 0.36, 0.30]); lax.set_xlim(0, 1); lax.set_ylim(0, 1); lax.axis('off')
+    lax.text(0.0, 0.97, legend_title, family=rc.MONO, fontsize=6.2, color=rc.MUTE, va='top')
+    xs = np.linspace(0.12, 0.72, len(circle_legend))
+    for xi, cv in zip(xs, circle_legend):
+        lax.scatter([xi], [0.66], s=cv * k, facecolor=circle_colour, alpha=0.55, edgecolor=circle_colour, lw=0.8)
+        lax.text(xi, 0.44, f'{cv / unit_scale:g}', ha='center', va='center', fontsize=6.6, color=rc.INK)
+    yk = 0.31
+    if shade:
+        lax.add_patch(Rectangle((0.0, yk - 0.035), 0.06, 0.07, facecolor=SHADE, edgecolor='#8A5A2B', lw=0.8))
+        lax.text(0.09, yk, shade_label, fontsize=6.0, family=rc.MONO, color=rc.MUTE, va='center'); yk -= 0.1
+    if lines:
+        lax.plot([0.0, 0.06], [yk, yk], color='#2B2A27', lw=0.8); lax.text(0.09, yk, line_label, fontsize=6.0, family=rc.MONO, color=rc.MUTE, va='center'); yk -= 0.1
+    if dots is not None:
+        lax.scatter([0.03], [yk], s=7, facecolor='white', edgecolor=rc.INK, lw=0.55)
+        lax.text(0.09, yk, dot_label, fontsize=6.0, family=rc.MONO, color=rc.MUTE, va='center'); yk -= 0.1
+    if note_missing: lax.text(0.0, yk, note_missing, fontsize=6.0, family=rc.MONO, color=rc.MUTE, va='center')
+    if data is None: data = pd.DataFrame([{'iso3': k_, 'value': v} for k_, v in values.items()])
+    rc.save(fig, data, out)
+
+
+def rail_networks(tol=0.02):
+    """Connected networks of the Natural Earth railway layer (segments whose end lies within tol degrees of another
+    segment's vertex are joined). Returns a function (lon, lat) -> (network id, distance in degrees to the nearest rail vertex)."""
+    from collections import defaultdict
+    L = railways(); par = list(range(len(L)))
+    def find(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    V = np.vstack(L); owner = np.concatenate([[i] * len(l) for i, l in enumerate(L)]); grid = defaultdict(list)
+    for k, (x, y) in enumerate(V): grid[(int(x // tol), int(y // tol))].append(k)
+    for i, l in enumerate(L):
+        for e in (l[0], l[-1]):
+            cx, cy = int(e[0] // tol), int(e[1] // tol)
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    for k in grid.get((cx + dx, cy + dy), []):
+                        if np.hypot(*(V[k] - e)) < tol:
+                            a, b = find(i), find(owner[k])
+                            if a != b: par[a] = b
+    def net(lon, lat):
+        d = np.hypot(V[:, 0] - lon, V[:, 1] - lat); j = int(d.argmin()); return int(find(owner[j])), round(float(d[j]), 3)
+    return net
+
+
+def coast_point(iso, lon, lat):
+    """The coastal vertex of a country's Natural Earth 1:50m outline (a vertex not shared with a neighbour) nearest to (lon, lat)."""
+    from collections import Counter
+    feats = [f for f in ne()['features'] if f['geometry']]
+    cnt = Counter((round(x, 6), round(y, 6)) for f in feats for r in _rings(f['geometry']) for x, y in r[:-1])
+    pts = np.array([(x, y) for f in feats if feat_iso(f['properties']) == iso for r in _rings(f['geometry']) for x, y in r[:-1]
+                    if cnt[(round(x, 6), round(y, 6))] == 1])
+    j = int(np.hypot(pts[:, 0] - lon, pts[:, 1] - lat).argmin()); return float(pts[j, 0]), float(pts[j, 1])
+
+
+def largest_cities():
+    """iso3 -> (name, lon, lat) of each country's most populous place (pop_max) in Natural Earth 1:50m populated places."""
+    js = json.loads(rc._get(NE10_URL.format('ne_50m_populated_places_simple'), 'ne_50m_populated_places_simple.geojson'))
+    best = {}
+    for f in js['features']:
+        p = f['properties']; iso = 'SOM' if p['adm0_a3'] == 'SOL' else p['adm0_a3']
+        if iso not in best or p['pop_max'] > best[iso][0]: best[iso] = (p['pop_max'], p['name'], *f['geometry']['coordinates'][:2])
+    return {k: v[1:] for k, v in best.items()}
+
+
+def hub_airports(max_rank=10):
+    """One airport per African country: among the country's Natural Earth airports (scalerank <= max_rank), the 'major' ones
+    if any, else all; of these, the one nearest the country's most populous place. Returns a DataFrame indexed by iso3."""
+    a = points('ne_10m_airports', max_rank); cities = largest_cities(); rows = []
+    for iso, g in a.groupby('iso3'):
+        m = g[g.type.fillna('').str.contains('major')]; g = m if len(m) else g
+        if iso in cities:
+            _, cx, cy = cities[iso]; g = g.assign(d=np.hypot(g.lon - cx, g.lat - cy)).sort_values('d')
+        else:
+            g = g.sort_values('scalerank')
+        r = g.iloc[0]; rows.append(dict(iso3=iso, name=r['name'], iata=r['iata'], lon=r['lon'], lat=r['lat'], city=cities.get(iso, ('',))[0]))
+    return pd.DataFrame(rows).set_index('iso3')

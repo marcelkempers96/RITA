@@ -106,6 +106,40 @@ print(f"[map credit] n={len(cm)} years={cm.year.value_counts().sort_index().to_d
       f"missing={sorted(set(rc.AFRICA) - set(cm.iso3))} over50={cm[cm.value > 50].sort_values('value')[['iso3', 'value']].round(1).values.tolist()} "
       f"central={cm[cm.iso3.isin(rc.REGIONS['Central Africa'].split())][['iso3', 'value']].round(1).values.tolist()} focus={cm[cm.iso3.isin(FOCUS)][['iso3', 'value', 'year']].round(1).values.tolist()}")
 
+# ---------------------------------------------------------------- Map: Logistics Performance Index 2023 (WDI dates the 2023 edition 2022)
+LAB6 = {'MAR': (-12, 36, 'right'), 'GHA': (-12, 2), 'NGA': (2, -3, 'right'), 'ETH': (50, 13), 'KEN': (50, 3), 'ZAF': (40, -33)}
+lp = rc.wb('LP.LPI.OVRL.XQ', rc.AFRICA, start=2022)[['iso3', 'country', 'year', 'value']].rename(columns={'value': 'lpi_overall'})
+for comp, ind in [('customs', 'LP.LPI.CUST.XQ'), ('infrastructure', 'LP.LPI.INFR.XQ'), ('logistics_services', 'LP.LPI.LOGS.XQ'), ('timeliness', 'LP.LPI.TIME.XQ')]:
+    lp = lp.merge(rc.wb(ind, rc.AFRICA, start=2022)[['iso3', 'value']].rename(columns={'value': comp}), on='iso3', how='left')
+lp['edition'] = 'LPI 2023 (dated 2022 in WDI)'
+LPI_BINS = [1, 2.2, 2.4, 2.5, 2.7, 3.0, 4.0]   # scores are published to one decimal; classes: <=2.2, 2.3-2.4, 2.5, 2.6-2.7, 2.8-3.0, 3.1+
+rm.africa_map(dict(zip(lp.iso3, lp.lpi_overall)), 'figs/fig-map-lpi', LPI_BINS, ['#EDF8E9', '#C7E9C0', '#A1D99B', '#74C476', '#31A354', '#006D2C'],
+              'LOGISTICS PERFORMANCE INDEX 2023 (1 = LOW, 5 = HIGH)', lambda v: f'{v:.1f}', 'NOT COVERED IN LPI 2023', focus=FOCUS, labels=LAB6,
+              names={'ZAF': 'South Africa', 'MAR': 'Morocco'}, data=lp)
+SHEETS['Map LPI 2023'] = lp
+src('Map (logistics performance)', 'Logistics Performance Index 2023: overall score and customs, infrastructure, logistics services and timeliness components; country polygons Natural Earth 1:50m admin-0',
+    'LP.LPI.OVRL.XQ; LP.LPI.CUST.XQ; LP.LPI.INFR.XQ; LP.LPI.LOGS.XQ; LP.LPI.TIME.XQ', 'score, 1 (low) to 5 (high)', 'LPI 2023 edition (WDI year 2022)', f'{len(lp)} African countries covered')
+print(f"[map LPI] n={len(lp)} bins {LPI_BINS} counts {rm.bin_counts(dict(zip(lp.iso3, lp.lpi_overall)), LPI_BINS)} missing={sorted(set(rc.AFRICA) - set(lp.iso3))}")
+print('   sorted', lp.sort_values('lpi_overall')[['iso3', 'lpi_overall']].values.tolist())
+for c in ['lpi_overall', 'customs', 'infrastructure']:
+    print(f'   {c}: min {lp[c].min()} ({lp.loc[lp[c].idxmin(), "iso3"]}) median {lp[c].median()} max {lp[c].max()} ({lp.loc[lp[c].idxmax(), "iso3"]}) n={lp[c].notna().sum()}')
+print('   focus', lp[lp.iso3.isin(FOCUS)][['iso3', 'lpi_overall', 'customs', 'infrastructure']].values.tolist(), ' <=2.6:', int((lp.lpi_overall <= 2.6).sum()))
+
+# ---------------------------------------------------------------- Map: Government effectiveness (Worldwide Governance Indicators), 2025
+ge = rc.wb('GOV_WGI_GE.EST', rc.AFRICA, start=2025)[['iso3', 'country', 'year', 'value']].rename(columns={'value': 'gov_effectiveness'})
+GE_BINS = [-2.5, -1.5, -1.0, -0.5, 0, 0.5, 1.0]
+rm.africa_map(dict(zip(ge.iso3, ge.gov_effectiveness)), 'figs/fig-map-gov-effectiveness', GE_BINS, ['#8C510A', '#BF812D', '#DFC27D', '#F6E8C3', '#80CDC1', '#35978F'],
+              'GOVERNMENT EFFECTIVENESS, 2025 (WGI ESTIMATE)', lambda v: f'{v:+.2f}', 'NO DATA', focus=FOCUS, labels=LAB6,
+              names={'ZAF': 'South Africa', 'MAR': 'Morocco'}, data=ge)
+SHEETS['Map government effectiveness'] = ge
+SOURCES.append({'figure': 'Map (government effectiveness)', 'variable': 'Government Effectiveness, estimate; country polygons Natural Earth 1:50m admin-0', 'indicator': 'GOV_WGI_GE.EST',
+                'unit': 'estimate, approx. -2.5 (weak) to 2.5 (strong)', 'years': '2025', 'geography': f'{len(ge)} African countries',
+                'source': 'World Bank, Worldwide Governance Indicators (GOV_WGI_GE.EST), via api.worldbank.org', 'url': 'https://www.worldbank.org/en/publication/worldwide-governance-indicators', 'accessed': ACCESS})
+print(f"[map GE] n={len(ge)} years={ge.year.unique()} bins {GE_BINS} counts {rm.bin_counts(dict(zip(ge.iso3, ge.gov_effectiveness)), GE_BINS)} "
+      f"above0={ge[ge.gov_effectiveness > 0].sort_values('gov_effectiveness')[['iso3', 'gov_effectiveness']].round(2).values.tolist()} "
+      f"below-1.5={ge[ge.gov_effectiveness <= -1.5][['iso3', 'gov_effectiveness']].round(2).values.tolist()} median={ge.gov_effectiveness.median():.2f} "
+      f"focus={ge[ge.iso3.isin(FOCUS)][['iso3', 'gov_effectiveness']].round(2).values.tolist()}")
+
 # ---------------------------------------------------------------- Fig 2: private credit over time
 d2 = series('FS.AST.PRVT.GD.ZS', 2000, ['SSF', 'ZAF', 'NGA', 'KEN', 'MAR', 'VNM', 'BGD'])
 d2 = d2[d2.year <= 2024]

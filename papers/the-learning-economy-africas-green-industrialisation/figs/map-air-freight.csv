@@ -1,0 +1,41 @@
+iso3,country,year,air_freight_mtkm,circle_at,circle_lon,circle_lat
+DZA,Algeria,2023,8.583081,Houari Boumediene (ALG),3.212074,36.699721
+AGO,Angola,2023,70.707651,Luanda 4 de Fevereiro (LAD),13.234796,-8.848313
+BWA,Botswana,2023,0.282,Sir Seretse Khama Int'l (GBE),25.924381,-24.558072
+BFA,Burkina Faso,2023,1.4746,Ouagadougou (OUA),-1.513805,12.35358
+CPV,Cabo Verde,2023,0.094055,Praia Int'l (RAI),-23.486202,14.944989
+CMR,Cameroon,2023,0.017701,Yaoundé Nsimalen Int'l (NSI),11.547994,3.714845
+COD,DR Congo,2023,0.4797615474,Kinshasa N Djili Int'l (FIH),15.446516,-4.389169
+COG,Congo,2023,0.0,country label point,15.9005,0.142331
+CIV,Côte d'Ivoire,2023,3.098073,Abidjan Port Bouet (ABJ),-3.932219,5.254398
+EGY,Egypt,2023,492.65497,Cairo Int'l (CAI),31.399743,30.11199
+GNQ,Eq. Guinea,2023,0.79992,country label point,8.9902,2.333
+ERI,Eritrea,2023,0.0,Yohannes Iv Int'l (ASM),38.906354,15.293616
+SWZ,Eswatini,2023,0.0,country label point,31.467264,-26.533676
+ETH,Ethiopia,2023,4015.45864,Bole Int'l (ADD),38.79319,8.98173
+GMB,Gambia,2023,0.0,Yundum Int'l (BJL),-16.652313,13.34386
+GHA,Ghana,2023,0.0,Kotoka Int'l (ACC),-0.171403,5.606982
+KEN,Kenya,2023,288.6212,Jomo Kenyatta Int'l (NBO),36.925089,-1.33053
+LBY,Libya,2023,60.05292372,Tripoli Int'l (TIP),13.144259,32.66917
+MDG,Madagascar,2023,2.49141,Antananarivo Ivato (TNR),47.475354,-18.799335
+MWI,Malawi,2023,0.0,Kamuzu Int'l (LLW),33.782789,-13.788623
+MRT,Mauritania,2023,0.0,Nouakchott Int'l (NKC),-15.951926,18.097923
+MUS,Mauritius,2023,170.21,Sir Seewoosagur Ramgoolam Int'l (MRU),57.676986,-20.431757
+MAR,Morocco,2023,92.638,Mohamed V Int'l (CMN),-7.581456,33.374727
+MOZ,Mozambique,2023,3.01554,Maputo Int'l (MPM),32.574192,-25.924277
+NAM,Namibia,2023,0.0,Windhoek Hosea Kutako Int'l (WDH),17.463226,-22.486953
+NER,Niger,2023,0.2790084,Niamey (NIM),2.177307,13.476757
+NGA,Nigeria,2023,3.14178536,Lagos Murtala Muhammed (LOS),3.321124,6.578259
+RWA,Rwanda,2023,0.0,Kigali Int'l (KGL),30.134877,-1.963654
+STP,São Tomé & Príncipe,2023,0.8486,São Tomé Salazar (TMS),6.712822,0.374744
+SEN,Senegal,2023,0.0,Léopold Sedar Senghor Int'l (DKR),-17.490408,14.745631
+SYC,Seychelles,2023,1.17786,Seychelles Int'l (SEZ),55.511552,-4.671069
+SOM,Somalia,2023,0.0,Aden Adde Int'l (MGQ),45.303637,2.016353
+ZAF,South Africa,2023,59.665317008098,OR Tambo Int'l (JNB),28.231989,-26.132095
+SDN,Sudan,2023,20.03647852,Khartoum (KRT),32.550153,15.592223
+TZA,Tanzania,2023,20.037247,Julius Nyerere Int'l (DAR),39.207472,-6.86672
+TGO,Togo,2023,58.549821333,Lomé Tokoin (LFW),1.250932,6.166874
+TUN,Tunisia,2023,10.95911,Aeroport Tunis (TUN),10.217699,36.847448
+UGA,Uganda,2023,0.05586048,Entebbe Int'l (EBB),32.442757,0.044941
+ZMB,Zambia,2023,104.3195986179,Lusaka Int'l (LUN),28.445544,-15.326852
+ZWE,Zimbabwe,2023,3.7815432,Harare Int'l (HRE),31.1014,-17.9228

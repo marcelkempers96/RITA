@@ -1,0 +1,39 @@
+iso3,country,year,teu,circle_at,circle_lon,circle_lat,landlocked
+BEN,Benin,2019,510895.6,Cotonou,2.42232,6.346667,False
+COM,Comoros,2019,54358.54,Moroni,43.243227,-11.701389,False
+COD,DR Congo,2019,42211.0,coast point nearest the country label point (no port in layer),13.00332,-5.836133,False
+GMB,Gambia,2019,71469.72,Banjul,-16.570377,13.444444,False
+ERI,Eritrea,2019,27452.8,Massawa,39.46,15.61,False
+GNQ,Eq. Guinea,2019,13851.0,Bata,9.738104,1.824167,False
+SYC,Seychelles,2019,154423.4,coast point nearest the country label point (no port in layer),55.48125,-4.694824,False
+STP,São Tomé & Príncipe,2019,49552.86,coast point nearest the country label point (no port in layer),6.686914,0.404395,False
+SOM,Somalia,2019,92238.0,Mogadishu,45.340931,2.028889,False
+MDG,Madagascar,2019,199712.5,Toamasina,49.421967,-18.157222,False
+MRT,Mauritania,2019,84457.99,Nouakchott,-16.021437,18.035278,False
+LBR,Liberia,2019,91453.84,Monrovia,-10.793757,6.345556,False
+GNB,Guinea-Bissau,2019,28699.98,Bissau,-15.572674,11.858333,False
+SLE,Sierra Leone,2019,78413.0,Freetown,-13.207951,8.494167,False
+SDN,Sudan,2021,320274.0,Port Sudan,37.221614,19.615833,False
+GIN,Guinea,2023,286286.0,Conakry,-13.709894,9.516389,False
+LBY,Libya,2023,465168.0,Tripoli,13.193581,32.9075,False
+MOZ,Mozambique,2023,489000.0,Maputo,32.557067,-25.972778,False
+NGA,Nigeria,2023,1566109.0,Tin Can Island,3.3,6.41,False
+ZAF,South Africa,2024,4303682.0,Durban,31.02338,-29.881111,False
+SEN,Senegal,2024,881239.0,Dakar,-17.425147,14.682222,False
+NAM,Namibia,2024,171151.0,Walvis Bay,14.50053,-22.940556,False
+MAR,Morocco,2024,11789130.0,Tangier,-5.824954,35.796114,False
+MUS,Mauritius,2024,468254.0,Port Louis,57.48987,-20.148056,False
+KEN,Kenya,2024,2005076.0,Mombasa,39.622144,-4.053056,False
+DZA,Algeria,2024,1827788.0,Alger,3.06,36.76,False
+CPV,Cabo Verde,2024,89382.0,Praia,-23.50318,14.944722,False
+COG,Congo,2024,1046064.0,Pointe Noire,11.826914,-4.784444,False
+CMR,Cameroon,2024,350000.0,Douala,9.68563,4.055,False
+AGO,Angola,2024,709221.0,Luanda,13.250883,-8.783889,False
+CIV,Côte d'Ivoire,2024,1802000.0,Abidjan,-4.02126,5.283333,False
+EGY,Egypt,2024,8581339.0,Port Said,32.306007,31.253333,False
+DJI,Djibouti,2024,1293000.0,Djibouti,43.13563,11.601944,False
+GAB,Gabon,2024,180878.0,Libreville,9.433687,0.400833,False
+GHA,Ghana,2024,1701246.0,Tema,0.00742,5.631944,False
+TUN,Tunisia,2024,491955.0,Tunis,10.25,36.8,False
+TGO,Togo,2024,2006435.0,Lome,1.284923,6.139167,False
+TZA,Tanzania,2024,985000.0,Dar es Salaam,39.293404,-6.834444,False

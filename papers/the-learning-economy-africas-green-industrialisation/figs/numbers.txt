@@ -121,3 +121,18 @@ MAP MVA missing: ['COG', 'ERI', 'LBR', 'LBY', 'SDN', 'SOM', 'SSD']
 MAP MVA above 15: [['CAF', 18.0], ['GAB', 19.1], ['GNQ', 22.3], ['SWZ', 28.1]]
 MAP MVA focus: [['MAR', 14.9, 2025], ['GHA', 10.1, 2025], ['ETH', 4.2, 2025], ['ZAF', 12.3, 2025], ['NGA', 8.3, 2025], ['KEN', 7.1, 2025]]
 MAP MVA Sahel/Horn: [['TCD', 6.3], ['NER', 7.0], ['DJI', 5.3], ['BFA', 6.6], ['ETH', 4.2], ['MRT', 4.6], ['MLI', 7.5]]
+MAP GDP countries: 52
+MAP GDP missing: ['ERI', 'SSD']
+MAP GDP bins [200, 500, 1000, 2000, 5000, 10000, 25000]: [1, 11, 16, 15, 7, 2]
+MAP GDP median: 1916
+MAP GDP below 2000: 28
+MAP GDP below 1000: [['BDI', 234.0], ['CAF', 556.0], ['MDG', 599.0], ['MOZ', 627.0], ['SOM', 661.0], ['MWI', 672.0], ['NER', 775.0], ['COD', 807.0], ['SLE', 846.0], ['LBR', 915.0], ['GMB', 919.0], ['ETH', 933.0]]
+MAP GDP above 5000: [['CPV', 5796.0], ['DZA', 6051.0], ['LBY', 6449.0], ['ZAF', 6598.0], ['GNQ', 6615.0], ['BWA', 7778.0], ['GAB', 8263.0], ['MUS', 12991.0], ['SYC', 19449.0]]
+MAP GDP focus: [['ETH', 933.0], ['GHA', 3257.0], ['KEN', 2363.0], ['MAR', 4672.0], ['NGA', 1224.0], ['ZAF', 6598.0]]
+MAP AIR countries: 40
+MAP AIR total: 5493.5
+MAP AIR zero: ['COG', 'ERI', 'GHA', 'GMB', 'MRT', 'MWI', 'NAM', 'RWA', 'SEN', 'SOM', 'SWZ']
+MAP AIR missing: ['BDI', 'BEN', 'CAF', 'COM', 'DJI', 'GAB', 'GIN', 'GNB', 'LBR', 'LSO', 'MLI', 'SLE', 'SSD', 'TCD']
+MAP AIR top: [['ETH', 4015.5, np.float64(73.1), "Bole Int'l (ADD)"], ['EGY', 492.7, np.float64(9.0), "Cairo Int'l (CAI)"], ['KEN', 288.6, np.float64(5.3), "Jomo Kenyatta Int'l (NBO)"], ['MUS', 170.2, np.float64(3.1), "Sir Seewoosagur Ramgoolam Int'l (MRU)"], ['ZMB', 104.3, np.float64(1.9), "Lusaka Int'l (LUN)"], ['MAR', 92.6, np.float64(1.7), "Mohamed V Int'l (CMN)"], ['AGO', 70.7, np.float64(1.3), 'Luanda 4 de Fevereiro (LAD)'], ['LBY', 60.1, np.float64(1.1), "Tripoli Int'l (TIP)"]]
+MAP AIR focus: [['ETH', 4015.5], ['GHA', 0.0], ['KEN', 288.6], ['MAR', 92.6], ['NGA', 3.1], ['ZAF', 59.7]]
+MAP AIR airports: 44
