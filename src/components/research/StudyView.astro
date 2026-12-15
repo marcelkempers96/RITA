@@ -268,6 +268,9 @@ const pageUrl = new URL(url.study(study.id), Astro.site).toString();
   .abstract { font-size: 19px; line-height: 1.6; max-width: var(--read); }
   .findings { display: grid; gap: 14px; }
   .findings li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; border-top: 1px solid rgba(0, 0, 0, .15); padding-top: 12px; line-height: 1.45; }
+  .study-body :global(.takeaway) { margin: 28px 0; padding: 16px 20px; background: var(--paper); border-left: 3px solid var(--ink); }
+  .study-body :global(.takeaway p) { margin: 0; font-size: 16px; line-height: 1.55; }
+  .study-body :global(.takeaway-k) { font-family: var(--mono, monospace); font-size: 11px !important; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-bottom: 6px !important; }
   .study-body :global(figure) { margin: 32px 0; }
   .study-body :global(figure img) { display: block; width: 100%; height: auto; cursor: zoom-in; background: #fff; }
   .study-body :global(figcaption) { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--mute); }

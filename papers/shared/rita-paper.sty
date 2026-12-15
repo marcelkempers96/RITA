@@ -312,4 +312,9 @@
   \node[anchor=north west,font=\ttfamily\fontsize{5.5}{6.5}\selectfont,text=ritamute,inner sep=0] at (0,-6.7) {\MakeUppercase{#4}};
 \end{tikzpicture}}
 \colorlet{ritachgrey}{chartgrey}
+% ---- section takeaway box: \ritatakeaway{one or two plain sentences} or with \item list ----
+\newcommand{\ritatakeaway}[1]{\par\vspace{2mm}\noindent{\setlength{\fboxsep}{0pt}\colorbox{ritapaper}{\begin{minipage}{\linewidth}\vspace{3mm}\hspace*{4mm}\begin{minipage}{\dimexpr\linewidth-8mm}\sffamily
+  {\ttfamily\scriptsize\color{ritamute}IN SHORT\par}\vspace{1mm}{\small\raggedright #1\par}\end{minipage}\vspace{3mm}\end{minipage}}}\par\vspace{2mm}}
+\hypersetup{pdflang={en-GB},pdfdisplaydoctitle=true}
+
 \endinput
