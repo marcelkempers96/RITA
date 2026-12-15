@@ -1,0 +1,22 @@
+{
+  "abstract": "Africa's electric-vehicle transition is being driven not by private cars but by motorcycles and three-wheelers, the working vehicles of the continent's informal transport economy. In Kenya, about 2.5 million motorcycles and 1.8 million boda boda riders form the country's largest informal transport employer, and electric motorcycles already cost less per kilometre than petrol ones; yet most riders still ride petrol. This study asks which mechanisms keep the petrol system in place and which of them a single electric-motorcycle firm can move. It distinguishes a constraint, an obstacle that investment removes, from lock-in, an obstacle whose consequences feed back to reproduce the incumbent's advantage, and builds a framework that links lock-in domains, their couplings, the hardness of each barrier and the navigation moves of a niche firm. Drawing on 23 interviews conducted in Nairobi between January and March 2026, 330 coded extracts and a case study of the electric-motorcycle maker Roam, it identifies 21 barriers across six domains. Charging scarcity is the only barrier raised by every stakeholder group, and it couples with daily loan repayments and repair costs into an income feedback loop that no individual rider can break. Roam's 16 strategies sort into bypassing, repurposing and weakening the incumbent system; they succeed where the strategy matches the hardness of the barrier and remain partial where barriers are material and collective. The resulting pathway is one of bounded leapfrogging: leaping where barriers are soft, notably through mobile-money finance and peer learning, and building where they are hard, notably charging density, asset finance with downtime protection and institutions. The study closes with implications for policymakers, development finance institutions and firms.",
+  "keyFindings": [
+    "Charging scarcity is the highest-ranked of 21 lock-in barriers and the only one raised by every stakeholder group, with riders reporting 9 to 12 working hours a week lost waiting for batteries.",
+    "Barriers reinforce one another through the rider's daily income: waiting cuts earnings, lower earnings strain pay-as-you-go repayments, and arrears delay repairs, keeping motorcycles off the road.",
+    "Roam's 16 strategies sort into bypassing, repurposing and weakening the petrol system, and they work best where the move matches the hardness of the barrier.",
+    "Soft barriers such as habits, doubts and peer opinion give way once riders try electric, whereas charging density, downtime-tolerant finance and rules need more than one company.",
+    "Kenya's pathway is bounded leapfrogging: it leaps where barriers are soft, through mobile-money finance and peer learning, and must build where they are hard."
+  ],
+  "keywords": [
+    "electric mobility",
+    "boda boda",
+    "motorcycle taxis",
+    "two-wheelers",
+    "lock-in",
+    "leapfrogging",
+    "niche strategy",
+    "charging infrastructure",
+    "informal transport",
+    "Kenya"
+  ]
+}
