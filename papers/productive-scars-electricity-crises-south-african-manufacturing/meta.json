@@ -1,0 +1,23 @@
+{
+  "abstract": "Since 2007, recurrent electricity crises have disrupted production across South African manufacturing. This study brings together RITA's sector- and firm-level research on what those crises did to jobs, investment and exports, and asks what that record implies for an industrial strategy built on a greener grid. The evidence combines an index of manufacturing sub-sector energy vulnerability constructed from South Africa's input–output tables for 1993 to 2021 with interaction designs in the tradition of Rajan and Zingales, estimated on 42 sub-sectors for 1993 to 2021 and on a firm-level tax panel of about 23,000 manufacturers for 2008 to 2021. The crises are associated with significant job losses, lower capital investment and reduced export participation, concentrated in the most energy-vulnerable sub-sectors and, among firms, in domestically owned, older and financially constrained ones. A one standard deviation rise in crisis intensity is associated with employment losses of about 1 per cent for a firm in a sector of average vulnerability, rising to 3.2 per cent in the most vulnerable sector. We introduce the concept of productive scars: damage to workforces, capital, export relationships and accumulated learning that persists after supply recovers, as distinct from the immediate costs of outages. We show which parts of the scar hypothesis the existing evidence supports, which it does not yet test, and why the distinction changes what recovery requires. We conclude that energy reform must be paired with productive reconstruction targeted at the sub-sectors and firms that absorbed the largest losses.",
+  "keyFindings": [
+    "Energy vulnerability differs widely across South African manufacturing: on RITA's input–output index, the most exposed sub-sector scores about 35 times higher than the least exposed one.",
+    "The electricity crises are associated with job losses, lower capital investment and reduced export participation, with damage rising in step with sectoral energy vulnerability and affecting formal and informal jobs alike.",
+    "A one standard deviation rise in crisis intensity is associated with employment losses of about 1 per cent for a firm in a sector of average vulnerability and up to 3.2 per cent in the most vulnerable sector.",
+    "Within exposed sectors, domestically owned, older and financially constrained firms bore the measurable losses, while adverse effects cannot be detected for foreign-owned, younger and financially unconstrained firms.",
+    "Because productive scars persist after supply returns, reliable power is necessary but not sufficient, and energy reform should be paired with targeted productive reconstruction."
+  ],
+  "keywords": [
+    "electricity crises",
+    "load shedding",
+    "manufacturing",
+    "jobs",
+    "investment",
+    "exports",
+    "energy vulnerability",
+    "productive scars",
+    "hysteresis",
+    "just energy transition",
+    "South Africa"
+  ]
+}
