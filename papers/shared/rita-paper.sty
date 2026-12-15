@@ -42,7 +42,8 @@
 \RequirePackage[font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false]{caption}
 \RequirePackage{setspace}
 \RequirePackage{pgfkeys}
-\RequirePackage[hidelinks]{hyperref}
+\RequirePackage[hidelinks,bookmarksopen,bookmarksopenlevel=1,bookmarksnumbered]{hyperref}
+\RequirePackage{titletoc}
 \RequirePackage{xurl}
 
 % ---- colours (RITA brand) ----
@@ -70,6 +71,7 @@
   shorttitle/.store in=\rita@short, shorttitle={},
   slug/.store in=\rita@slug, slug={},
   citation/.store in=\rita@citation, citation={},
+  credits/.store in=\rita@credits, credits={},
 }
 \newcommand{\ritasetup}[1]{\pgfkeys{/rita,#1}%
   \def\rita@progname{}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}%
@@ -146,7 +148,54 @@
   \textbf{Disclaimer}\par The views expressed are those of the authors and do not necessarily represent those of the organisations with which they are affiliated or of RITA's partners and funders.\par\vspace{6mm}
   {\color{ritamute}\textcopyright\ 2026 the authors. Published by RITA under a Creative Commons Attribution 4.0 International licence (CC BY 4.0). Online version: ritafrica.org/research/white-papers/\rita@slug}\par}
   \clearpage
+  \ritacredits
+  \ritacontents
 }
+
+% ---- credits page ----
+\newcommand{\rita@credit}[2]{\noindent\begin{tabular}{@{}p{0.3\linewidth}@{}p{0.7\linewidth}@{}}\leavevmode{\ttfamily\scriptsize\color{ritamute}\MakeUppercase{#1}} & \leavevmode\raggedright\arraybackslash #2\end{tabular}\par\vspace{1.6mm}{\color{ritaline}\rule{\linewidth}{0.4pt}}\par\vspace{1.6mm}}
+\newcommand{\ritacredits}{%
+  \thispagestyle{empty}%
+  {\sffamily\fontsize{22}{26}\selectfont\bfseries Credits\par}\vspace{2mm}
+  {\color{ritaprog}\rule{18mm}{2pt}}\par\vspace{9mm}
+  {\sffamily\small
+  \rita@credit{Publication}{\textbf{RITA \rita@kind\ No.\ \rita@number}, \rita@date\newline \rita@title}
+  \rita@credit{Authors}{\textbf{\rita@authors}\newline {\color{ritamute}\rita@affil}}
+  \rita@credit{Programme}{\rita@progname}
+  \rita@credit{Research and writing}{The authors}
+  \rita@credit{Data and charts}{Original RITA analysis of public data. Every chart names its source; the main sources are the World Bank World Development Indicators and Enterprise Surveys and Our World in Data. The data and code behind each chart are available from RITA on request.}
+  \rita@credit{Editing and production}{Marcel Kempers}
+  \rita@credit{Design and typesetting}{RITA house style, set in IBM Plex Sans and IBM Plex Mono}
+  \ifx\rita@credits\empty\else\rita@credits\fi
+  \rita@credit{Contact}{Research Institute for Transitions in Africa\newline ritafrica.org}
+  \rita@credit{Licence}{Creative Commons Attribution 4.0 International (CC BY 4.0)}
+  }%
+  \clearpage
+}
+
+% ---- contents page (every entry is a link) ----
+\setcounter{tocdepth}{2}
+\titlecontents{section}[0pt]{\addvspace{3.2mm}\sffamily\bfseries\small}{\contentslabel[\thecontentslabel]{7mm}}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{subsection}[7mm]{\addvspace{0.6mm}\sffamily\footnotesize}{\contentslabel[\thecontentslabel]{9mm}}{}{\titlerule*[0.6pc]{.}\contentspage}
+\newcommand{\ritacontents}{%
+  \thispagestyle{empty}%
+  {\sffamily\fontsize{22}{26}\selectfont\bfseries Contents\par}\vspace{2mm}
+  {\color{ritaprog}\rule{18mm}{2pt}}\par\vspace{6mm}
+  {\ttfamily\scriptsize\color{ritamute}SELECT ANY ENTRY TO JUMP TO IT\par}\vspace{2mm}
+  \begingroup
+  \setlength{\parskip}{0pt}\@starttoc{toc}\endgroup
+  \clearpage
+}
+
+% ---- notes page at the end ----
+\newcommand{\ritanotes}{%
+  \clearpage\thispagestyle{fancy}%
+  \phantomsection\addcontentsline{toc}{section}{Notes}%
+  {\sffamily\fontsize{22}{26}\selectfont\bfseries Notes\par}\vspace{2mm}
+  {\color{ritaprog}\rule{18mm}{2pt}}\par\vspace{8mm}
+  {\color{ritaline}\foreach \n in {1,...,26}{\rule{\linewidth}{0.4pt}\par\vspace{6.4mm}}}%
+}
+\AtEndDocument{\ritanotes}
 
 % ---- abstract page ----
 \newcommand{\ritaabstract}[3]{%
