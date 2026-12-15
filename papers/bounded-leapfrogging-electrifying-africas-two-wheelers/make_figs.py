@@ -43,10 +43,16 @@ def mono_legend(fig, handles, labels, ncol=None, y=1.0, x=0.0):
 
 def sq(c): return plt.Line2D([0], [0], marker='s', ls='', ms=6, color=c)
 
-def dumbbell(df, a, b, out, a_name, b_name, a_col, b_col, xlabel, highlight=(), green_labels=(), xmax=108):
-    """Dumbbell like rc.dumbbell, but highlighted country labels are bold and East African EV markets green."""
+def dumbbell(df, a, b, out, a_name, b_name, a_col, b_col, xlabel, highlight=(), green_labels=(), xmax=108, refs=(), maxh=rc.MAXH):
+    """Dumbbell like rc.dumbbell, but highlighted country labels are bold and East African EV markets green.
+    refs: vertical reference lines (x, label, colour, linestyle, label_row); label_row 0, 1, 2 stacks labels above the rows."""
     d = df.dropna(subset=[a, b]).sort_values(b).reset_index(drop=True); n = len(d)
-    fig, ax = plt.subplots(figsize=(rc.W, min(rc.MAXH, max(1.8, 0.7 + n * 0.17))))
+    top = n - 0.3 + (1.15 * (max(r[4] for r in refs) + 1) + 0.2 if refs else 0)
+    fig, ax = plt.subplots(figsize=(rc.W, min(maxh, max(1.8, 0.7 + n * 0.17))))
+    for x, lab, col, ls, row in refs:
+        ax.plot([x, x], [-0.7, n - 0.5 + 1.15 * row + 0.55], color=col, lw=0.8, ls=ls, zorder=1.5)
+        ax.text(x, n - 0.5 + 1.15 * row + 0.6, lab, fontsize=5.6, family=rc.MONO, color=col, ha='right' if x > 80 else 'left',
+                va='center', bbox=dict(facecolor='white', edgecolor='none', pad=0.4))
     for i, r in d.iterrows():
         on = r['iso3'] in highlight
         ax.plot([r[a], r[b]], [i, i], color='#9A978F' if on else '#D6D3CC', lw=1.3 if on else 0.9, zorder=1)
@@ -54,12 +60,13 @@ def dumbbell(df, a, b, out, a_name, b_name, a_col, b_col, xlabel, highlight=(), 
     ax.scatter(d[a], range(n), color=a_col, s=13, zorder=2, label=a_name.upper())
     ax.scatter(d[b], range(n), color=b_col, s=13, zorder=3, label=b_name.upper())
     for i, r in d.iterrows():
-        ax.text(max(r[a], r[b]) + 1.2, i, f'{r[b]:.0f}%', va='center', fontsize=6.5, color=INK, fontweight='bold' if r['iso3'] in highlight else 'normal')
+        ax.text(max(r[a], r[b]) + 1.2, i, f'{r[b]:.0f}%', va='center', fontsize=6.5, color=INK, fontweight='bold' if r['iso3'] in highlight else 'normal',
+                zorder=4, bbox=dict(facecolor='#F1EFEA' if r['iso3'] in highlight else 'white', edgecolor='none', pad=0.25) if refs else None)
     ax.set_yticks(range(n)); ax.set_yticklabels(d['country'], fontsize=6.6)
     for t, (_, r) in zip(ax.get_yticklabels(), d.iterrows()):
         if r['iso3'] in highlight: t.set_fontweight('bold')
         if r['iso3'] in green_labels: t.set_color(GREEN)
-    ax.spines['left'].set_visible(False); ax.set_ylim(-0.7, n - 0.3); ax.set_xlim(0, xmax)
+    ax.spines['left'].set_visible(False); ax.set_ylim(-0.7, top); ax.set_xlim(0, xmax)
     ax.set_xlabel(xlabel, color=MUTE, fontsize=7.5); ax.tick_params(axis='x', labelsize=7)
     mono_legend(fig, [plt.Line2D([0], [0], marker='o', ls='', ms=5, color=a_col), plt.Line2D([0], [0], marker='o', ls='', ms=5, color=b_col)], [a_name, b_name], ncol=2)
     fig.tight_layout(rect=(0, 0, 1, 0.975)); rc.save(fig, d, out)
@@ -73,8 +80,18 @@ a10 = rc.wb('EG.ELC.ACCS.ZS', rc.AFRICA, start=2010)
 d1 = a10[['iso3', 'country', 'value']].rename(columns={'value': 'access_2010'}).merge(
     acc[['iso3', 'year', 'value']].rename(columns={'value': 'access_latest', 'year': 'latest_year'}), on='iso3')
 d1['change_pp'] = d1['access_latest'] - d1['access_2010']
+# Reference lines, 2024: Africa (population-weighted mean of the 54 countries, weights SP.POP.TOTL 2024), WDI aggregates SSF and WLD
+pop24 = rc.wb('SP.POP.TOTL', rc.AFRICA, start=2024)[['iso3', 'value']].rename(columns={'value': 'population_2024'})
+d1 = d1.merge(pop24, on='iso3', how='left')
+afr_w = (d1.access_latest * d1.population_2024).sum() / d1.population_2024.sum(); afr_u = d1.access_latest.mean()
+agg = rc.wb('EG.ELC.ACCS.ZS', ['SSF', 'WLD'], mrnev=1).set_index('iso3')
+ssa24, wld24 = agg.loc['SSF', 'value'], agg.loc['WLD', 'value']
+agg10 = rc.wb('EG.ELC.ACCS.ZS', ['SSF', 'WLD'], start=2010).set_index('iso3')
+REF_DASH = (0, (3, 2))
 dumbbell(d1, 'access_2010', 'access_latest', 'figs/fig-access-2010-2024', a_name='2010', b_name='2024',
-         a_col=GREY, b_col=GREEN, highlight=set(FOCUS), green_labels=EAST_EV, xlabel='Share of population with access to electricity (%)')
+         a_col=GREY, b_col=GREEN, highlight=set(FOCUS), green_labels=EAST_EV, xlabel='Share of population with access to electricity (%)',
+         refs=[(ssa24, f'SUB-SAHARAN AFRICA {ssa24:.0f}%', BLUE, REF_DASH, 0), (afr_w, f'AFRICA {afr_w:.0f}% (POP.-WEIGHTED)', RED, REF_DASH, 1),
+               (wld24, f'WORLD {wld24:.0f}%', INK, REF_DASH, 0)], maxh=6.4)
 sheets['F-access 2010-2024'] = d1
 src('Electricity access 2010 vs 2024', 'Access to electricity (EG.ELC.ACCS.ZS)', '% of population', '2010, 2024',
     f'{len(d1)} African countries', 'World Bank WDI (SDG 7.1.1 database)', WDI + 'EG.ELC.ACCS.ZS')
@@ -85,6 +102,9 @@ num(f'countries above KEN 2024: {list(d1[d1.access_latest > k.loc["KEN", "access
 num(f'KEN gain rank: {int(d1.change_pp.rank(ascending=False)[d1.iso3=="KEN"].iloc[0])}; biggest gains: {d1.nlargest(5, "change_pp")[["iso3", "change_pp"]].round(1).values.tolist()}')
 num(f'countries below 50% in 2024: {(d1.access_latest < 50).sum()}')
 ssa = rc.wb('EG.ELC.ACCS.ZS', ['SSF'], mrnev=1); num(f'SSA access {ssa.year.iloc[0]}: {ssa.value.iloc[0]:.1f}')
+num(f'REF access 2024: Africa pop-weighted {afr_w:.1f} (unweighted mean {afr_u:.1f}; pop {d1.population_2024.sum()/1e6:.0f}m, n={d1.population_2024.notna().sum()}); SSF {ssa24:.1f}; WLD {wld24:.1f}; 2010 SSF {agg10.loc["SSF","value"]:.1f} WLD {agg10.loc["WLD","value"]:.1f}')
+src('Electricity access 2010 vs 2024 (reference lines)', 'Access to electricity (EG.ELC.ACCS.ZS) for SSF and WLD; Africa = mean of 54 countries weighted by population (SP.POP.TOTL)',
+    '% of population', '2024', 'Sub-Saharan Africa, World, Africa (54)', 'World Bank WDI', WDI + 'EG.ELC.ACCS.ZS')
 
 # =====================================================================================
 # 2. Urban vs rural electricity access, latest year (dumbbell)
@@ -98,23 +118,34 @@ d2 = d2[(d2.urban_year == 2024) & (d2.rural_year == 2024)].copy()
 # Chad excluded: WDI reports rural access of 100% against urban 51% and national 13.4% in 2024, an evident data error
 d2 = d2[d2.iso3 != 'TCD'].copy()
 d2['gap_pp'] = d2['urban'] - d2['rural']
+aur = rc.wb('EG.ELC.ACCS.UR.ZS', ['SSF', 'WLD'], mrnev=1).set_index('iso3'); aru = rc.wb('EG.ELC.ACCS.RU.ZS', ['SSF', 'WLD'], mrnev=1).set_index('iso3')
+REFS2 = dict(ssa_urban=aur.loc['SSF', 'value'], wld_urban=aur.loc['WLD', 'value'], ssa_rural=aru.loc['SSF', 'value'], wld_rural=aru.loc['WLD', 'value'])
 dumbbell(d2, 'rural', 'urban', 'figs/fig-urban-rural-access', a_name='Rural', b_name='Urban', a_col=SUN, b_col=GREEN,
-         highlight=set(FOCUS), green_labels=EAST_EV, xlabel='Share of urban and rural population with access to electricity, 2024 (%)')
+         highlight=set(FOCUS), green_labels=EAST_EV, xlabel='Share of urban and rural population with access to electricity, 2024 (%)', xmax=112,
+         refs=[(REFS2['ssa_rural'], f'SSA RURAL {REFS2["ssa_rural"]:.0f}%', '#B07F1C', (0, (3, 2)), 0),
+               (REFS2['ssa_urban'], f'SSA URBAN {REFS2["ssa_urban"]:.0f}%', GREEN, (0, (3, 2)), 0),
+               (REFS2['wld_rural'], f'WORLD RURAL {REFS2["wld_rural"]:.0f}%', '#B07F1C', (0, (1, 1.5)), 1),
+               (REFS2['wld_urban'], f'WORLD URBAN {REFS2["wld_urban"]:.0f}%', GREEN, (0, (1, 1.5)), 2),
+               (100, 'SDG 7.1 GOAL: 100% BY 2030', INK, '-', 3)], maxh=6.35)
 sheets['F-urban rural access'] = d2
 src('Urban vs rural electricity access', 'Access to electricity, urban / rural (EG.ELC.ACCS.UR.ZS, EG.ELC.ACCS.RU.ZS)',
     '% of urban / rural population', '2024', f'{len(d2)} African countries with both values for 2024', 'World Bank WDI', WDI + 'EG.ELC.ACCS.UR.ZS')
 k2 = d2.set_index('iso3')
 for i in FOCUS: num(f'urban/rural {i}: urban {k2.loc[i, "urban"]:.1f} rural {k2.loc[i, "rural"]:.1f} gap {k2.loc[i, "gap_pp"]:.1f}')
+num('REF urban/rural 2024: ' + ', '.join(f'{k} {v:.1f}' for k, v in REFS2.items()))
+src('Urban vs rural electricity access (reference lines)', 'EG.ELC.ACCS.UR.ZS and EG.ELC.ACCS.RU.ZS for SSF and WLD; SDG target 7.1 (universal access by 2030)',
+    '% of urban / rural population', '2024', 'Sub-Saharan Africa, World', 'World Bank WDI; UN SDG target 7.1', WDI + 'EG.ELC.ACCS.UR.ZS')
 num(f'urban-rural n={len(d2)}; median gap {d2.gap_pp.median():.1f}; urban>=90: {(d2.urban >= 90).sum()}; rural<50: {(d2.rural < 50).sum()}')
 
 # =====================================================================================
 # 3. GDP per capita vs electricity access (scatter)
 # =====================================================================================
 print('fig03 scatter')
-gdp = rc.wb('NY.GDP.PCAP.KD', rc.AFRICA, mrnev=1)
+gdp = rc.wb('NY.GDP.PCAP.KD', rc.AFRICA, mrnev=1)   # latest (2025), used only in the fact strips
+gdp24 = rc.wb('NY.GDP.PCAP.KD', rc.AFRICA, start=2024)  # same year as access, for the scatter
 d3 = acc[['iso3', 'country', 'value']].rename(columns={'value': 'access_2024'}).merge(
-    gdp[['iso3', 'year', 'value']].rename(columns={'value': 'gdp_pc_2015usd', 'year': 'gdp_year'}), on='iso3')
-d3 = d3[d3.gdp_year >= 2023].copy()
+    gdp24[['iso3', 'year', 'value']].rename(columns={'value': 'gdp_pc_2015usd', 'year': 'gdp_year'}), on='iso3')
+d3 = d3[d3.gdp_year == 2024].copy()
 xs_ = np.log10(d3.gdp_pc_2015usd); bb = np.polyfit(xs_, d3.access_2024, 1)
 fig, ax = plt.subplots(figsize=(rc.W, 3.5)); d3['region'] = d3.iso3.map(rc.region)
 for reg, g in d3.groupby('region'):
@@ -123,6 +154,8 @@ for reg, g in d3.groupby('region'):
     ax.scatter(g.gdp_pc_2015usd[on], g.access_2024[on], s=34, color=rc.REGION_COLOURS[reg], lw=0.8, edgecolor=INK, zorder=3)
 xx = np.linspace(xs_.min(), xs_.max(), 50); yy = bb[0] * xx + bb[1]; keep = yy <= 100
 ax.plot(10 ** xx[keep], yy[keep], color=MUTE, lw=0.8, ls=(0, (3, 2)), zorder=1)
+xl = np.log10(330); ax.annotate('DASHED LINE: EXPECTED ACCESS\nAT THIS INCOME (FITTED TREND)', (10 ** xl, bb[0] * xl + bb[1]), xytext=(-8, 98), textcoords='offset points',
+            fontsize=5.8, family=rc.MONO, color=MUTE, ha='left', arrowprops=dict(arrowstyle='-', color=MUTE, lw=0.5))
 OFF = {'KEN': (5, 3), 'RWA': (-8, 5), 'UGA': (-7, -11), 'ETH': (-40, 4), 'TZA': (6, -10), 'NGA': (5, -9), 'ZAF': (-58, 3), 'COD': (5, -3)}
 for _, r in d3[d3.iso3.isin(OFF)].iterrows():
     ax.annotate(r.country, (r.gdp_pc_2015usd, r.access_2024), xytext=OFF[r.iso3], textcoords='offset points', fontsize=7,
@@ -130,7 +163,7 @@ for _, r in d3[d3.iso3.isin(OFF)].iterrows():
 ax.set_xscale('log'); ticks = [250, 500, 1000, 2000, 5000, 10000, 20000]
 ax.set_xticks(ticks); ax.set_xticklabels([f'${t:,}' for t in ticks], fontsize=7); ax.minorticks_off(); ax.tick_params(axis='y', labelsize=7)
 ax.set_ylim(0, 106); ax.set_xlim(200, 25000)
-ax.set_xlabel('GDP per capita, constant 2015 US$ (log scale), 2025', color=MUTE, fontsize=7.5)
+ax.set_xlabel('GDP per capita, constant 2015 US$ (log scale), 2024', color=MUTE, fontsize=7.5)
 ax.set_ylabel('Access to electricity, 2024 (% of population)', color=MUTE, fontsize=7.5)
 ax.grid(color=LINE, lw=0.4); ax.set_axisbelow(True)
 regs = [r for r in rc.REGION_COLOURS if r in set(d3.region)]
@@ -144,7 +177,117 @@ d3['fitted'] = b[0] * xs + b[1]; d3['above_fit_pp'] = d3.access_2024 - d3.fitted
 k3 = d3.set_index('iso3')
 for i in FOCUS: num(f'gdp {i}: {k3.loc[i, "gdp_pc_2015usd"]:.0f} ({k3.loc[i, "gdp_year"]}) access {k3.loc[i, "access_2024"]:.1f} above fit {k3.loc[i, "above_fit_pp"]:.1f}')
 num(f'gdp years {sorted(d3.gdp_year.unique())}; n={len(d3)}; slope per 10x GDP {b[0]:.1f} pp; corr(log) {np.corrcoef(xs, d3.access_2024)[0,1]:.2f}')
+num(f'furthest above: {d3.nlargest(3, "above_fit_pp")[["iso3", "gdp_pc_2015usd", "access_2024", "above_fit_pp"]].round(1).values.tolist()}; furthest below: {d3.nsmallest(3, "above_fit_pp")[["iso3", "gdp_pc_2015usd", "access_2024", "above_fit_pp"]].round(1).values.tolist()}')
+num(f'gdp missing 2024: {sorted(set(acc.iso3) - set(d3.iso3))}')
 num(f'countries poorer than KEN with higher access: {list(d3[(d3.gdp_pc_2015usd < k3.loc["KEN","gdp_pc_2015usd"]) & (d3.access_2024 > k3.loc["KEN","access_2024"])].iso3)}')
+
+# =====================================================================================
+# 3b. Choropleth maps of Africa: electricity access 2024 (WDI) and renewable share of generation 2024 (OWID)
+#     Country polygons: Natural Earth 1:50m admin-0 countries (public domain), Lambert azimuthal equal-area projection
+# =====================================================================================
+print('fig03b maps')
+import json, urllib.request
+from matplotlib.path import Path as MPath
+from matplotlib.patches import PathPatch, Rectangle
+NE_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson'
+NE = json.loads(rc._get(NE_URL, 'ne_50m_admin_0_countries.geojson'))
+LON0, LAT0 = np.radians(18.0), np.radians(1.0)
+
+def laea(lon, lat):
+    lam, phi = np.radians(np.asarray(lon, float)), np.radians(np.asarray(lat, float))
+    k = np.sqrt(2 / (1 + np.sin(LAT0) * np.sin(phi) + np.cos(LAT0) * np.cos(phi) * np.cos(lam - LON0)))
+    return k * np.cos(phi) * np.sin(lam - LON0), k * (np.cos(LAT0) * np.sin(phi) - np.sin(LAT0) * np.cos(phi) * np.cos(lam - LON0))
+
+def feat_iso(p):
+    if p['ADM0_A3'] == 'SOL': return 'SOM'   # Somaliland is shown with Somalia, as in the World Bank data
+    return p['ISO_A3_EH']
+
+def feat_path(geom):
+    polys = geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]
+    verts, codes = [], []
+    for poly in polys:
+        for ring in poly:
+            r = np.array(ring); x, y = laea(r[:, 0], r[:, 1])
+            verts += list(zip(x, y)); codes += [MPath.MOVETO] + [MPath.LINETO] * (len(r) - 2) + [MPath.CLOSEPOLY]
+    return MPath(verts, codes)
+
+def in_view(geom):
+    polys = geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]
+    pts = np.vstack([np.array(p[0]) for p in polys])
+    return ((pts[:, 0] > -40) & (pts[:, 0] < 75) & (pts[:, 1] > -45) & (pts[:, 1] < 48)).any()
+
+ISLANDS = {'CPV', 'COM', 'MUS', 'SYC', 'STP'}
+LABEL_AT = {'KEN': (50, 4.5), 'UGA': (27, 7.5), 'RWA': (23, -3.5), 'TZA': (49, -9.5), 'ETH': (50, 12.5), 'NGA': (1.0, -3.0)}
+
+def africa_map(values, out, bins, colours, legend_title, value_fmt, note_missing):
+    """values: dict iso3 -> value. Binned choropleth with legend; focus countries outlined and labelled."""
+    gl, gt = np.meshgrid(np.linspace(-26, 61, 60), np.linspace(-36, 38, 60)); gx, gy = laea(gl, gt)
+    X0, X1, Y0, Y1 = gx.min(), gx.max(), gy.min(), gy.max()
+    fig, ax = plt.subplots(figsize=(rc.W, min(4.7, rc.W * (Y1 - Y0) / (X1 - X0))))
+    ax.set_position([0, 0, 1, 1])
+    ax.set_facecolor('#F3F6F7')
+    def colour(v):
+        if v is None or pd.isna(v): return None
+        for lo, hi, c in zip(bins[:-1], bins[1:], colours):
+            if v <= hi: return c
+        return colours[-1]
+    cents = {}
+    for f in NE['features']:
+        p, g = f['properties'], f['geometry']
+        if g is None or not in_view(g): continue
+        iso = feat_iso(p); path = feat_path(g)
+        if iso in rc.AFRICA or p['ADM0_A3'] == 'SAH':
+            c = colour(values.get(iso))
+            if c is None:
+                ax.add_patch(PathPatch(path, facecolor='#E4E2DC', edgecolor='white', lw=0.45, hatch='////', zorder=2))
+            else:
+                ax.add_patch(PathPatch(path, facecolor=c, edgecolor='white', lw=0.45, zorder=2))
+            ax.add_patch(PathPatch(path, facecolor='none', edgecolor='#8D8A83', lw=0.25, zorder=2.5))
+            if iso in FOCUS: ax.add_patch(PathPatch(path, facecolor='none', edgecolor=INK, lw=1.3, zorder=4))
+            if p['ADM0_A3'] != 'SOL':
+                lx, ly = laea(p['LABEL_X'], p['LABEL_Y']); cents[iso] = (lx, ly)
+        else:
+            ax.add_patch(PathPatch(path, facecolor='#E7E5E0', edgecolor='white', lw=0.4, zorder=1))
+    for iso in ISLANDS:   # small island states: a marker so that their colour is visible
+        c = colour(values.get(iso)); x, y = cents[iso]
+        ax.scatter([x], [y], s=46, facecolor=c or '#E4E2DC', edgecolor=INK, lw=0.6, zorder=5, hatch=None if c else '////')
+    for iso, (lon, lat) in LABEL_AT.items():
+        tx, ty = laea(lon, lat); x, y = cents[iso]; v = values.get(iso)
+        ax.annotate(f'{rc.SHORT.get(iso, d1.set_index("iso3").loc[iso, "country"])}  {value_fmt(v)}', (x, y), xytext=(tx, ty), textcoords='data',
+                    fontsize=7.4, fontweight='bold', color=INK, ha='left' if lon > 30 else 'right', va='center', zorder=6,
+                    bbox=dict(facecolor='white', edgecolor='none', pad=0.8, alpha=0.9),
+                    arrowprops=dict(arrowstyle='-', color=INK, lw=0.6, shrinkA=0, shrinkB=1))
+    ax.set_xlim(X0, X1); ax.set_ylim(Y0, Y1); ax.set_aspect('equal', adjustable='datalim'); ax.set_xticks([]); ax.set_yticks([])
+    for s_ in ax.spines.values(): s_.set_visible(False)
+    # legend: binned colour bar in the South Atlantic
+    lax = ax.inset_axes([0.03, 0.06, 0.34, 0.05])
+    for i, c in enumerate(colours): lax.add_patch(Rectangle((i, 0), 1, 1, facecolor=c, edgecolor='white', lw=0.6))
+    lax.set_xlim(0, len(colours)); lax.set_ylim(0, 1); lax.set_yticks([])
+    lax.set_xticks(range(len(bins))); lax.set_xticklabels([f'{b:g}' for b in bins], fontsize=6.6); lax.tick_params(length=2, pad=1.5)
+    for s_ in lax.spines.values(): s_.set_visible(False)
+    lax.set_title(legend_title, loc='left', family=rc.MONO, fontsize=6.2, color=MUTE, pad=3)
+    nax = ax.inset_axes([0.03, 0.005, 0.34, 0.03]); nax.add_patch(Rectangle((0, 0), 0.07, 1, facecolor='#E4E2DC', hatch='////', edgecolor='white'))
+    nax.text(0.1, 0.5, note_missing, fontsize=6.0, family=rc.MONO, color=MUTE, va='center'); nax.set_xlim(0, 1); nax.set_ylim(0, 1); nax.axis('off')
+    data = pd.DataFrame([{'iso3': k, 'value': v} for k, v in values.items()])
+    rc.save(fig, data, out)
+
+ACC_BINS, ACC_COLS = [0, 25, 50, 75, 90, 100], ['#F1EBC9', '#C9DDA6', '#86BC8F', '#3E8E6E', '#1D5C4A']
+africa_map(dict(zip(d1.iso3, d1.access_latest)), 'figs/fig-map-access', ACC_BINS, ACC_COLS,
+           'ACCESS TO ELECTRICITY, 2024 (% OF POPULATION)', lambda v: f'{v:.0f}%', 'NO DATA (WESTERN SAHARA)')
+sheets['F-map access 2024'] = d1[['iso3', 'country', 'access_latest', 'latest_year', 'population_2024']]
+src('Map: electricity access 2024', 'Access to electricity (EG.ELC.ACCS.ZS); country polygons Natural Earth 1:50m admin-0', '% of population', '2024',
+    '54 African countries (Somaliland drawn with Somalia; Western Sahara no data)', 'World Bank WDI; Natural Earth', WDI + 'EG.ELC.ACCS.ZS')
+num(f'MAP access bins {ACC_BINS}: counts ' + str(pd.cut(d1.access_latest, ACC_BINS, include_lowest=True).value_counts().sort_index().tolist()))
+
+e_map = rc.owid_energy()
+ren = e_map[e_map.iso_code.isin(rc.AFRICA) & (e_map.year == 2024)].dropna(subset=['renewables_share_elec'])
+REN_BINS, REN_COLS = [0, 10, 25, 50, 75, 90, 100], ['#EDE6D6', '#D3DEE6', '#A9C2D6', '#7099BB', '#3F6E98', '#1D4466']
+africa_map(dict(zip(ren.iso_code, ren.renewables_share_elec)), 'figs/fig-map-renewables', REN_BINS, REN_COLS,
+           'RENEWABLE SHARE OF ELECTRICITY GENERATION, 2024 (%)', lambda v: f'{v:.0f}%', 'NO 2024 DATA')
+sheets['F-map renewables 2024'] = ren[['iso_code', 'country', 'renewables_share_elec']].rename(columns={'iso_code': 'iso3'})
+src('Map: renewable share of electricity 2024', 'renewables_share_elec; country polygons Natural Earth 1:50m admin-0', '% of generation', '2024',
+    f'{len(ren)} African countries with 2024 data', 'Our World in Data energy dataset (Ember; Energy Institute); Natural Earth', OWID)
+num(f'MAP renewables bins {REN_BINS}: counts ' + str(pd.cut(ren.renewables_share_elec, REN_BINS, include_lowest=True).value_counts().sort_index().tolist()) + f'; missing {sorted(set(rc.AFRICA) - set(ren.iso_code))}')
 
 # =====================================================================================
 # 4. Renewable share of electricity generation, 2024 (OWID), ranked bars

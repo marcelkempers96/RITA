@@ -9,21 +9,27 @@ countries above KEN 2024: ['DZA', 'BWA', 'CPV', 'COM', 'EGY', 'SWZ', 'GAB', 'GHA
 KEN gain rank: 2; biggest gains: [['RWA', 62.3], ['KEN', 57.8], ['SWZ', 43.7], ['LSO', 43.6], ['UGA', 43.2]]
 countries below 50% in 2024: 14
 SSA access 2024: 55.1
+REF access 2024: Africa pop-weighted 61.6 (unweighted mean 61.9; pop 1512m, n=54); SSF 55.1; WLD 91.9; 2010 SSF 33.3 WLD 83.5
 urban/rural KEN: urban 98.1 rural 67.1 gap 31.0
 urban/rural UGA: urban 78.3 rural 44.8 gap 33.5
 urban/rural RWA: urban 88.0 rural 65.2 gap 22.8
 urban/rural TZA: urban 85.2 rural 33.7 gap 51.5
 urban/rural ETH: urban 95.1 rural 44.8 gap 50.3
 urban/rural NGA: urban 85.5 rural 23.5 gap 62.0
+REF urban/rural 2024: ssa_urban 82.9, wld_urban 97.8, ssa_rural 35.7, wld_rural 84.9
 urban-rural n=51; median gap 40.7; urban>=90: 20; rural<50: 33
-gdp KEN: 1908 (2025) access 77.0 above fit 11.1
-gdp UGA: 1021 (2025) access 55.3 above fit 2.5
-gdp RWA: 1116 (2025) access 72.0 above fit 17.3
-gdp TZA: 1153 (2025) access 52.4 above fit -2.9
-gdp ETH: 945 (2025) access 56.6 above fit 5.5
-gdp NGA: 2369 (2025) access 62.5 above fit -8.0
-gdp years [np.int64(2025)]; n=52; slope per 10x GDP 48.6 pp; corr(log) 0.79
+gdp KEN: 1859 (2024) access 77.0 above fit 11.1
+gdp UGA: 986 (2024) access 55.3 above fit 2.8
+gdp RWA: 1043 (2024) access 72.0 above fit 18.3
+gdp TZA: 1121 (2024) access 52.4 above fit -2.8
+gdp ETH: 883 (2024) access 56.6 above fit 6.4
+gdp NGA: 2325 (2024) access 62.5 above fit -8.1
+gdp years [np.int64(2024)]; n=52; slope per 10x GDP 48.5 pp; corr(log) 0.79
+furthest above: [['COM', 1402.5, 91.7, 31.7], ['SDN', 578.4, 66.0, 24.7], ['GHA', 2173.0, 91.9, 22.7]]; furthest below: [['TCD', 856.0, 13.4, -36.2], ['MWI', 552.0, 15.6, -24.7], ['NAM', 4032.4, 59.3, -22.9]]
+gdp missing 2024: ['ERI', 'SSD']
 countries poorer than KEN with higher access: ['COM', 'STP', 'SEN']
+MAP access bins [0, 25, 50, 75, 90, 100]: counts [7, 7, 23, 6, 11]
+MAP renewables bins [0, 10, 25, 50, 75, 90, 100]: counts [10, 13, 10, 4, 5, 8]; missing ['CAF', 'COM', 'LSO', 'STP']
 renewables KEN: 91.5% ; carbon intensity 85 g/kWh
 renewables UGA: 97.1% ; carbon intensity 59 g/kWh
 renewables RWA: 49.6% ; carbon intensity 354 g/kWh
