@@ -108,26 +108,48 @@
   \rita@stars{14/68, 60/88, 100/88, 156/36, 142/90, 98/30}
 }
 
-% ---- Study 02: bounded leapfrogging (a road to the horizon, a motorcycle, a charger) ----
+% ---- Study 02: bounded leapfrogging (an electric motorcycle at a charging post, a city on the horizon) ----
 \newcommand{\rita@art@twowheel}{%
-  \draw[ra] (0,40) -- (166,40);
-  \draw[ra] (64,0) -- (100,40) (136,0) -- (104,40);
-  \foreach \t in {0.05,0.3,0.55}{\draw[ra] ($(100,0)!\t!(102,40)$) -- ($(100,0)!\t+0.14!(102,40)$);}
-  \foreach \r in {10,16}{\draw[rafaint] (102,40) ++(180:\r) arc (180:0:\r);}
-  % motorcycle (side view)
-  \begin{scope}[shift={(14,0)}]
-    \draw[ra] (8,7) circle (7) (46,7) circle (7) (8,7) circle (1.2) (46,7) circle (1.2);
-    \draw[ra] (8,7) -- (20,16) -- (34,16) -- (40,24) (46,7) -- (40,24) -- (44,28) -- (39,30);
-    \draw[ra] (16,18) -- (32,18) -- (30,21) -- (18,21) -- cycle;
-    \draw[ra] (20,16) -- (26,7) -- (34,16);
-    \draw[ra] (22,9) rectangle (31,14);
+  \rita@ground
+  % faint sun and city skyline on the horizon
+  \foreach \r in {20,28}{\draw[rafaint] (143,0) ++(180:\r) arc (180:0:\r);}
+  \draw[rafaint] (124,0) -- (124,8) -- (129,8) -- (129,15) -- (134,15) -- (134,7) -- (139,7) -- (139,22) -- (141.5,24) -- (144,22) -- (144,9) -- (150,9) -- (150,14) -- (155,14) -- (155,5) -- (162,5) -- (162,0);
+  % charging post
+  \draw[ra, rounded corners=1.2] (10,0) -- (10,34) -- (22,34) -- (22,0);
+  \draw[ra, rounded corners=0.8] (12.5,22) rectangle (19.5,30);
+  \draw[ra] (14.5,26) -- (16.2,24) -- (15.6,26.6) -- (17.4,25);
+  \draw[ra] (22,17) .. controls (28,9) and (40,22) .. (45.5,30.6);
+  % motorcycle, side view, facing right
+  \begin{scope}[shift={(34,0)}, scale=1.12]
+    % wheels: tyre, rim, hub motor at the rear, disc at the front
+    \foreach \wx in {14,62}{\draw[ra] (\wx,10) circle (10); \draw[rafaint] (\wx,10) circle (7.6);}
+    \draw[ra] (14,10) circle (3.6); \draw[ra] (62,10) circle (1.2); \draw[rafaint] (62,10) circle (4);
+    % swingarm and rear shock
+    \draw[ra] (14,11.6) -- (30,16.6) (14,8.4) -- (30,14);
+    \draw[ra] (21,15) -- (27,27);
+    % frame
+    \draw[ra] (52.5,33) -- (46,17) -- (30,14);
+    \draw[ra] (37,30) -- (30,15);
+    % battery pack (accent)
+    \fill[raacc, rounded corners=1] (33.5,18.5) rectangle (44.5,26.5);
+    % front fork, headlight, handlebar, mirror
+    \draw[ra] (62,10) -- (52.6,37) (60.4,10.8) -- (51.4,36.4);
+    \draw[ra] (52,37) -- (50,42.5) -- (45.5,43.5);
+    \draw[ra] (52.6,38.5) -- (55.5,46); \draw[ra] (55.5,47) ellipse (1.6 and 1);
+    \draw[ra] (55.5,31.5) .. controls (59,31.5) and (59,37) .. (55.5,37) -- cycle;
+    % front mudguard
+    \draw[ra] (62,10) ++(25:12.2) arc (25:125:12.2);
+    % tank
+    \draw[ra] (51.5,34) .. controls (49,39.5) and (41,39.5) .. (37.5,35.5) -- (38,31) -- (50,29) -- cycle;
+    % seat and tail
+    \draw[ra] (37.5,35.5) -- (17,34.5) .. controls (13.5,34.4) and (13.5,31.6) .. (17,31.4) -- (38,31);
+    \draw[ra] (17,31.4) -- (9,29.5) -- (8,27) -- (20,27.5) -- (27,27);
+    \draw[ra] (14,10) ++(70:12.2) arc (70:150:12.2);
+    \draw[ra] (8,28.2) -- (6.5,28.2);
+    % footpeg
+    \draw[ra] (31,13) -- (36,13);
   \end{scope}
-  % charging post with battery (accent)
-  \draw[ra] (148,0) -- (148,30) -- (160,30) -- (160,0);
-  \fill[raacc] (151,13) rectangle (157,24); \fill[raacc] (153,24) rectangle (155,25.6);
-  \draw[ra] (148,20) .. controls (143,19) and (145,6) .. (142,6);
-  \draw[ra] (142,4) rectangle (138,8);
-  \rita@stars{20/70, 46/84, 80/62, 128/80, 160/64, 150/48}
+  \rita@stars{12/60, 40/84, 74/72, 100/86, 150/74, 160/52}
 }
 
 % ---- Study 03: connected but informal (a phone, signal rings, a network of nodes) ----

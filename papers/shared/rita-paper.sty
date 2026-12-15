@@ -249,6 +249,13 @@
 \newcommand{\ritafact}[2]{{\color{ritaink}\vrule width 1.4pt}\hspace{1.2mm}\begin{minipage}[b]{0.135\linewidth}{\ttfamily\fontsize{6}{7}\selectfont\color{ritamute}\MakeUppercase{#1}\par}{\large\bfseries #2}\end{minipage}\hspace{1mm}}
 % ---- "Key numbers and the sums behind them" box ----
 \newenvironment{ritanumbers}[1][Key numbers and the sums behind them]{\par\noindent\begin{tikzpicture}\node[fill=ritasand,inner sep=4mm,text width=\dimexpr\linewidth-8mm\relax,align=left]\bgroup{\ttfamily\scriptsize\color{ritamute}\MakeUppercase{#1}}\par\vspace{1.5mm}\footnotesize\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]}{\end{itemize}\egroup;\end{tikzpicture}\par}
+% ---- table form of the key-numbers box (preferred): one row per country or item ----
+% \begin{ritasums}[Title]{l r r r}{Note text, or empty}
+%   \ritasumhead{Country} & \ritasumhead{A} & ... \\ \midrule
+%   Kenya & 126.5 & ... \\
+% \end{ritasums}
+\newenvironment{ritasums}[3][Key numbers and the sums behind them]{\par\vspace{1mm}\noindent\def\ritasum@note{#3}\begin{tikzpicture}\node[fill=ritasand,inner sep=4mm,text width=\dimexpr\linewidth-8mm\relax,align=left]\bgroup{\ttfamily\scriptsize\color{ritamute}\MakeUppercase{#1}}\par\vspace{2mm}\sffamily\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#2@{}}}{\end{tabular*}\ifx\ritasum@note\empty\else\par\vspace{1.5mm}\begin{minipage}{\linewidth}\raggedright\scriptsize\color{ritamute}\ritasum@note\par\end{minipage}\fi\egroup;\end{tikzpicture}\par\vspace{1mm}}
+\newcommand{\ritasumhead}[1]{{\bfseries\color{ritaink}#1}}
 % ---- "How to read this chart" lines, used inside \ritachart's standfirst ----
 \newcommand{\ritahowto}[1]{{\ttfamily\scriptsize\color{ritamute}HOW TO READ THIS CHART}\par\vspace{1.2mm}{\fontsize{8.5}{12.5}\selectfont\color{ritaink}#1\par}}
 
