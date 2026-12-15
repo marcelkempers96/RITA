@@ -89,7 +89,7 @@ d1 = latest('FS.AST.PRVT.GD.ZS', 2018)
 a1 = stats(d1, 'private credit % GDP')
 rc.hbar(d1, 'value', 'figs/fig-01-private-credit', highlight=HL, unit='%', xmax=d1.value.max() * 1.12,
         ref=(a1.value.median(), f'African median {a1.value.median():.0f}%'))
-SHEETS['Fig1 private credit'] = d1; src('Figure 1; stat tile; fact strips', 'Domestic credit to private sector', 'FS.AST.PRVT.GD.ZS', '% of GDP', yrs(d1), f'{len(a1)} African countries + 7 Asian comparators')
+SHEETS['Fig2 private credit'] = d1; src('Figure 2; stat tile; fact strips', 'Domestic credit to private sector', 'FS.AST.PRVT.GD.ZS', '% of GDP', yrs(d1), f'{len(a1)} African countries + 7 Asian comparators')
 
 # ---------------------------------------------------------------- Fig 2: private credit over time
 d2 = series('FS.AST.PRVT.GD.ZS', 2000, ['SSF', 'ZAF', 'NGA', 'KEN', 'MAR', 'VNM', 'BGD'])
@@ -111,14 +111,14 @@ ax.grid(axis='y', color=rc.LINE, lw=0.5); ax.set_axisbelow(True)
 fig.tight_layout(); rc.save(fig, d2, 'figs/fig-02-private-credit-trend')
 for g, s in d2.sort_values('year').groupby('country'):
     s0 = s[s.year == 2005]; print(f"  trend {g}: 2005 {s0.value.iloc[0] if len(s0) else float('nan'):.1f} -> {int(s.year.iloc[-1])} {s.value.iloc[-1]:.1f}")
-SHEETS['Fig2 credit trend'] = d2; src('Figure 2', 'Domestic credit to private sector', 'FS.AST.PRVT.GD.ZS', '% of GDP', yrs(d2), 'SSA aggregate, 4 African countries, 3 Asian comparators')
+SHEETS['Fig3 credit trend'] = d2; src('Figure 3', 'Domestic credit to private sector', 'FS.AST.PRVT.GD.ZS', '% of GDP', yrs(d2), 'SSA aggregate, 4 African countries, 3 Asian comparators')
 
 # ---------------------------------------------------------------- Fig 3: lending rate
 d3 = latest('FR.INR.LEND', 2018)
 a3 = stats(d3, 'lending rate')
 rc.hbar(d3, 'value', 'figs/fig-03-lending-rate', highlight=HL, unit='%', fmt='{:.1f}',
         ref=(a3.value.median(), f'African median {a3.value.median():.1f}%'))
-SHEETS['Fig3 lending rate'] = d3; src('Figure 3', 'Lending interest rate', 'FR.INR.LEND', '% a year', yrs(d3), f'{len(a3)} African countries + Asian comparators')
+SHEETS['Fig4 lending rate'] = d3; src('Figure 4', 'Lending interest rate', 'FR.INR.LEND', '% a year', yrs(d3), f'{len(a3)} African countries + Asian comparators')
 d3s = latest('FR.INR.LNDP', 2018); stats(d3s, 'interest rate spread')
 d3r = latest('FR.INR.RINR', 2018); stats(d3r, 'real interest rate')
 SHEETS['Box spread+real rate'] = pd.concat([d3s, d3r]); src('Key numbers box (finance)', 'Interest rate spread; real interest rate', 'FR.INR.LNDP; FR.INR.RINR', '%', yrs(d3s), 'Africa + Asian comparators')
@@ -152,7 +152,7 @@ print(f"[credit constrained] Africa n={len(a5)} years {yrs(a5)} median total={a5
       f"n Africa total>=40: {(a5.total >= 40).sum()}")
 print('    Asia:', {r.iso3: round(r.total, 1) for r in d5[d5.iso3.isin(ASIA)].itertuples()})
 print('    Focus:', {r.iso3: (round(r.full, 1), round(r.partial, 1), int(r.year)) for r in d5[d5.iso3.isin(FOCUS)].itertuples()})
-SHEETS['Fig4 credit constrained'] = d5; src('Figure 4', 'Firms fully / partially credit constrained', 'IC.FRM.CRDC.FL.ZS; IC.FRM.CRDC.PT.ZS', '% of firms', yrs(d5), f'{len(a5)} African countries + Asian comparators (Enterprise Surveys)')
+SHEETS['Fig5 credit constrained'] = d5; src('Figure 5', 'Firms fully / partially credit constrained', 'IC.FRM.CRDC.FL.ZS; IC.FRM.CRDC.PT.ZS', '% of firms', yrs(d5), f'{len(a5)} African countries + Asian comparators (Enterprise Surveys)')
 
 # ---------------------------------------------------------------- Fig 6: total vs private GFCF (same year)
 tot = series('NE.GDI.FTOT.ZS', 2000, rc.AFRICA + ASIA)
@@ -166,7 +166,7 @@ a6 = m6[m6.iso3.isin(rc.AFRICA)]
 print(f"[GFCF] Africa n={len(a6)} years {yrs(a6)} median total={a6.total.median():.1f} private={a6.private.median():.1f} private share of total median={(a6.private / a6.total).median() * 100:.0f}%")
 print('    Asia:', {r.iso3: (round(r.private, 1), round(r.total, 1), int(r.year)) for r in m6[m6.iso3.isin(ASIA)].itertuples()})
 print('    Focus:', {r.iso3: (round(r.private, 1), round(r.total, 1), int(r.year)) for r in m6[m6.iso3.isin(FOCUS)].itertuples()})
-SHEETS['Fig5 investment'] = m6; src('Figure 5', 'Gross fixed capital formation, total and private sector', 'NE.GDI.FTOT.ZS; NE.GDI.FPRV.ZS', '% of GDP', yrs(m6), f'{len(a6)} African countries + Asian comparators')
+SHEETS['Fig6 investment'] = m6; src('Figure 6', 'Gross fixed capital formation, total and private sector', 'NE.GDI.FTOT.ZS; NE.GDI.FPRV.ZS', '% of GDP', yrs(m6), f'{len(a6)} African countries + Asian comparators')
 tl = latest('NE.GDI.FTOT.ZS', 2018); stats(tl, 'GFCF total latest')
 
 # ---------------------------------------------------------------- Fig 7: savings vs investment
@@ -178,7 +178,7 @@ scat(d7, 'savings', 'investment', 'figs/fig-06-savings-investment', highlight={'
      xlabel='Gross domestic savings, % of GDP', ylabel='Gross fixed capital formation, % of GDP', diag=True)
 print(f"[savings-investment] n={len(d7)} years {yrs(d7)} n savings<investment={(d7.savings < d7.investment).sum()} median savings={d7.savings.median():.1f} median inv={d7.investment.median():.1f} corr={d7[['savings','investment']].corr().iloc[0,1]:.2f}")
 print('    Focus:', {r.iso3: (round(r.savings, 1), round(r.investment, 1), int(r.year)) for r in d7[d7.iso3.isin(FOCUS)].itertuples()})
-SHEETS['Fig6 savings-investment'] = d7; src('Figure 6', 'Gross domestic savings; gross fixed capital formation', 'NY.GDS.TOTL.ZS; NE.GDI.FTOT.ZS', '% of GDP', yrs(d7), f'{len(d7)} African countries')
+SHEETS['Fig7 savings-investment'] = d7; src('Figure 7', 'Gross domestic savings; gross fixed capital formation', 'NY.GDS.TOTL.ZS; NE.GDI.FTOT.ZS', '% of GDP', yrs(d7), f'{len(d7)} African countries')
 
 # ---------------------------------------------------------------- Fig 8: FDI then and now
 fd = series('BX.KLT.DINV.WD.GD.ZS', 2005, rc.AFRICA)
@@ -192,7 +192,7 @@ rc.dumbbell(d8, 'avg_2010_14', 'avg_2020_24', 'figs/fig-07-fdi', a_name='Average
 print(f"[FDI] n={len(d8)} median 2010-14={d8.avg_2010_14.median():.2f} median 2020-24={d8.avg_2020_24.median():.2f} n fell={(d8.avg_2020_24 < d8.avg_2010_14).sum()}")
 print('    Focus:', {r.iso3: (round(r.avg_2010_14, 1), round(r.avg_2020_24, 1)) for r in d8[d8.iso3.isin(FOCUS)].itertuples()})
 dropped = sorted(set(p1.iso3) - set(d8.iso3)); print('    dropped (outliers/missing):', dropped)
-SHEETS['Fig7 FDI'] = d8; src('Figure 7', 'Foreign direct investment, net inflows (period averages)', 'BX.KLT.DINV.WD.GD.ZS', '% of GDP', '2010-2014 and 2020-2024', f'{len(d8)} African countries')
+SHEETS['Fig8 FDI'] = d8; src('Figure 8', 'Foreign direct investment, net inflows (period averages)', 'BX.KLT.DINV.WD.GD.ZS', '% of GDP', '2010-2014 and 2020-2024', f'{len(d8)} African countries')
 
 # ---------------------------------------------------------------- Fig 9: debt service
 d9 = latest('DT.TDS.DECT.EX.ZS', 2020, rc.AFRICA)
@@ -206,8 +206,8 @@ d10 = latest('IC.FRM.ENGM.ZS', 2015)
 a10 = stats(d10, 'firms energy management')
 rc.hbar(d10, 'value', 'figs/fig-08-energy-management', highlight=HL, unit='%', ref=(a10.value.median(), f'African median {a10.value.median():.0f}%'))
 co2 = latest('IC.FRM.CO2.ZS', 2015); stats(co2, 'firms monitoring CO2')
-SHEETS['Fig8 energy mgmt'] = d10; SHEETS['Box CO2 monitoring'] = co2
-src('Figure 8', 'Firms adopting energy management measures to reduce emissions', 'IC.FRM.ENGM.ZS', '% of firms', yrs(d10), f'{len(a10)} African countries + Asian comparators (Enterprise Surveys)')
+SHEETS['Fig9 energy mgmt'] = d10; SHEETS['Box CO2 monitoring'] = co2
+src('Figure 9', 'Firms adopting energy management measures to reduce emissions', 'IC.FRM.ENGM.ZS', '% of firms', yrs(d10), f'{len(a10)} African countries + Asian comparators (Enterprise Surveys)')
 src('Key numbers box (green firms)', 'Firms monitoring own CO2 emissions', 'IC.FRM.CO2.ZS', '% of firms', yrs(co2), 'Africa + Asian comparators')
 
 # ---------------------------------------------------------------- Fig 11: credit depth and manufacturing
@@ -221,7 +221,7 @@ scat(d11, 'credit', 'mva', 'figs/fig-09-credit-manufacturing', highlight=HL, xla
 a11 = d11[d11.iso3.isin(rc.AFRICA)]
 print(f"[credit-MVA] n Africa={len(a11)} corr(log credit, mva) Africa={np.corrcoef(np.log10(a11.credit), a11.mva)[0,1]:.2f} all={np.corrcoef(np.log10(d11.credit), d11.mva)[0,1]:.2f}; median MVA Africa {a11.mva.median():.1f}")
 print('    Asia MVA:', {r.iso3: round(r.mva, 1) for r in d11[d11.iso3.isin(ASIA)].itertuples()})
-SHEETS['Fig9 credit-MVA'] = d11; src('Figure 9', 'Domestic credit to private sector; manufacturing value added', 'FS.AST.PRVT.GD.ZS; NV.IND.MANF.ZS', '% of GDP', f"{yrs(d1)} / {yrs(mv)}", f'{len(a11)} African countries + Asian comparators')
+SHEETS['Fig10 credit-MVA'] = d11; src('Figure 10', 'Domestic credit to private sector; manufacturing value added', 'FS.AST.PRVT.GD.ZS; NV.IND.MANF.ZS', '% of GDP', f"{yrs(d1)} / {yrs(mv)}", f'{len(a11)} African countries + Asian comparators')
 
 # ---------------------------------------------------------------- fact strip values for focus countries
 print('\n[FACT STRIPS]')
@@ -240,6 +240,7 @@ readme = pd.DataFrame({'README': [
     'Latest-value charts use the most recent non-empty value per country and drop values older than the cut-off stated in the Sources sheet; the year of each value is given in the data.',
     'No values were estimated, interpolated or imputed. Countries without data are left out.',
     'Regions follow the African Union regional groupings used in RITA charts. Asian comparators: China, Vietnam, Thailand, Malaysia, India, Indonesia, Bangladesh.',
+    'Sheet and figure numbers follow the paper: Figure 1 is the framework diagram, so chart file fig-01 is Figure 2, fig-02 is Figure 3, and so on to fig-09 (Figure 10).',
     'Rebuild the charts with make_figs.py in the paper folder.']})
 with pd.ExcelWriter(f'data/{SLUG}-data.xlsx') as xw:
     readme.to_excel(xw, sheet_name='README', index=False)
