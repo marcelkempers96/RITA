@@ -1,0 +1,31 @@
+[private credit % GDP] Africa n=51 years 2019-2025 median=17.2 min=3.2 (South Sudan) max=89.4 (South Africa)
+    ZAF 89.4 (2024)
+    NGA 13.2 (2023)
+    KEN 29.4 (2025)
+    GHA 7.9 (2025)
+    MAR 79.2 (2025)
+    CHN 194.3 (2024)
+    VNM 125.0 (2022)
+    THA 143.1 (2025)
+    MYS 117.9 (2025)
+    IND 44.0 (2025)
+    IDN 36.3 (2025)
+    BGD 34.5 (2025)
+  trend Bangladesh: 2005 29.3 -> 2024 35.8
+  trend Kenya: 2005 26.3 -> 2024 29.7
+  trend Morocco: 2005 nan -> 2024 77.8
+  trend Nigeria: 2005 8.4 -> 2023 13.2
+  trend South Africa: 2005 122.3 -> 2024 89.4
+  trend Sub-Saharan Africa: 2005 53.3 -> 2023 31.7
+  trend Vietnam: 2005 60.5 -> 2022 125.0
+[lending rate] Africa n=31 years 2018-2025 median=14.3 min=6.2 (Benin) max=60.0 (Madagascar)
+    ZAF 10.7 (2025)
+    NGA 18.5 (2025)
+    KEN 16.6 (2024)
+    CHN 4.3 (2024)
+    VNM 9.3 (2023)
+    THA 5.0 (2025)
+    MYS 4.8 (2025)
+    IND 8.6 (2022)
+    IDN 8.5 (2025)
+    BGD 8.6 (2025)

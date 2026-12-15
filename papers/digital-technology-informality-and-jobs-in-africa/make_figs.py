@@ -46,7 +46,7 @@ def yrange(d):
 # ---------------------------------------------------------------- two-panel versions of the kit's ranked charts
 # Long country lists (50+) are split into two side-by-side panels so that a chart fits half a page.
 def _panels(n_rows):
-    h = max(2.2, 0.75 + n_rows * 0.152)
+    h = max(2.2, 0.7 + n_rows * 0.132)
     return plt.subplots(1, 2, figsize=(rc.W, h))
 
 

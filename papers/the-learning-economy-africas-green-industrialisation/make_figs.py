@@ -127,7 +127,7 @@ tl = tt.sort_values('year').groupby('iso3').tail(1)
 flat = tt[tt.year >= 2015].groupby('iso3').value.agg(lambda s: s.round(3).nunique() == 1)
 tl['flat_since_2015'] = tl.iso3.map(flat)
 marks = {i: '*' for i in tl[tl.flat_since_2015].iso3}
-rc.hbar(tl, 'value', 'figs/mht-share', highlight=set(FOCUS) | set(ASIA), xmax=52, unit='%', fmt='{:.0f}', note_marks=marks)
+rc.hbar(tl, 'value', 'figs/mht-share', highlight=set(FOCUS) | set(ASIA), xmax=52, unit='%', fmt='{:.0f}', note_marks=marks, height_per=0.112)
 SHEETS['F_mht_share'] = tl[['iso3', 'country', 'year', 'value', 'flat_since_2015']]
 src('Medium- and high-tech share of manufacturing', 'Medium and high-tech manufacturing value added (NV.MNF.TECH.ZS.UN), from UNIDO CIP',
     '% of manufacturing value added', f'latest {tl.year.min()}-{tl.year.max()}', f'{tl.iso3.isin(rc.AFRICA).sum()} African countries and 7 Asian comparators',
@@ -150,7 +150,7 @@ print('Fig: high-tech exports')
 hx = latest_from_series('TX.VAL.TECH.MF.ZS', rc.AFRICA + ASIA, start=2015, min_year=2018)
 hx['label'] = hx.country + ' (' + hx.year.astype(str) + ')'
 hx.loc[hx.year >= 2023, 'label'] = hx.country
-rc.hbar(hx, 'value', 'figs/hightech-exports', label='label', highlight=set(FOCUS) | set(ASIA), xmax=68, unit='%', fmt='{:.1f}')
+rc.hbar(hx, 'value', 'figs/hightech-exports', label='label', highlight=set(FOCUS) | set(ASIA), xmax=68, unit='%', fmt='{:.1f}', height_per=0.105)
 SHEETS['F_hightech_exports'] = hx[['iso3', 'country', 'year', 'value']]
 af = hx[hx.iso3.isin(rc.AFRICA)]
 src('High-technology exports', 'High-technology exports (TX.VAL.TECH.MF.ZS)', '% of manufactured exports', f'latest 2018-2024',
@@ -203,7 +203,7 @@ for c in FOCUS:
 print('Fig: firms offering formal training')
 fr = latest_from_series('IC.FRM.TRNG.ZS', rc.AFRICA + ASIA, start=2000, min_year=2016)
 fr['label'] = fr.country + ' (' + fr.year.astype(str) + ')'
-rc.hbar(fr, 'value', 'figs/firm-training', label='label', highlight=set(FOCUS) | set(ASIA), xmax=88, unit='%', fmt='{:.0f}')
+rc.hbar(fr, 'value', 'figs/firm-training', label='label', highlight=set(FOCUS) | set(ASIA), xmax=88, unit='%', fmt='{:.0f}', height_per=0.105)
 SHEETS['F_firm_training'] = fr[['iso3', 'country', 'year', 'value']]
 af = fr[fr.iso3.isin(rc.AFRICA)]
 src('Firms offering formal training', 'Firms offering formal training (IC.FRM.TRNG.ZS), World Bank Enterprise Surveys', '% of firms',
@@ -264,7 +264,7 @@ for c in FOCUS:
 print('Fig: R&D expenditure')
 rd = latest_from_series('GB.XPD.RSDV.GD.ZS', rc.AFRICA + ASIA, start=2005, min_year=2010)
 rd['label'] = rd.country + ' (' + rd.year.astype(str) + ')'
-rc.hbar(rd, 'value', 'figs/rd-expenditure', label='label', highlight=set(FOCUS) | set(ASIA), xmax=3.0, unit='%', fmt='{:.2f}')
+rc.hbar(rd, 'value', 'figs/rd-expenditure', label='label', highlight=set(FOCUS) | set(ASIA), xmax=3.0, unit='%', fmt='{:.2f}', height_per=0.12)
 SHEETS['F_rd_expenditure'] = rd[['iso3', 'country', 'year', 'value']]
 af = rd[rd.iso3.isin(rc.AFRICA)]
 src('R&D expenditure', 'Research and development expenditure (GB.XPD.RSDV.GD.ZS), UNESCO Institute for Statistics', '% of GDP',
