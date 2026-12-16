@@ -251,6 +251,12 @@
   {\sffamily\scriptsize\color{ritamute}Photos: RITA, Nairobi, 2026\par}\end{figure}}
 \newcommand{\ritaphoto}[2]{\begin{figure}[!htbp]\noindent\begin{minipage}{\linewidth}\includegraphics[width=0.75\linewidth]{#1}\rita@photocap{#2 Photo: RITA, Nairobi, 2026.}\end{minipage}\end{figure}}
 
+% chapter-opening photo rows (not floats): set straight after \ritatakeaway
+\newcommand{\rita@ph}[3]{\begin{minipage}[t]{#1}\includegraphics[width=\linewidth]{#2}\par\vspace{1mm}{\sffamily\scriptsize\itshape\color{ritamute}\raggedright #3\par}\end{minipage}}
+\newcommand{\ritaphotostwo}[4]{\par\vspace{1mm}\noindent\rita@ph{0.49\linewidth}{#1}{#2}\hfill\rita@ph{0.49\linewidth}{#3}{#4}\par\vspace{1mm}{\sffamily\scriptsize\color{ritamute}Photos: RITA, Nairobi, 2026\par}\vspace{4mm}}
+\newcommand{\ritaphotosthree}[6]{\par\vspace{1mm}\noindent\rita@ph{0.32\linewidth}{#1}{#2}\hfill\rita@ph{0.32\linewidth}{#3}{#4}\hfill\rita@ph{0.32\linewidth}{#5}{#6}\par\vspace{1mm}{\sffamily\scriptsize\color{ritamute}Photos: RITA, Nairobi, 2026\par}\vspace{4mm}}
+\newcommand{\ritaphotoone}[2]{\par\vspace{1mm}\noindent\rita@ph{\linewidth}{#1}{#2 Photo: RITA, Nairobi, 2026.}\par\vspace{4mm}}
+
 % ---- big-number stat tiles (like a dashboard row) ----
 % \begin{ritastats}{4} \ritastat{19}{markets sell 100,000+ a year}{Explanation.}{malachite} ... \end{ritastats}
 \newlength{\rita@statw}
