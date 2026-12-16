@@ -32,6 +32,7 @@
 \RequirePackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \RequirePackage{booktabs,threeparttable,tabularx,array,multirow}
+\RequirePackage{float}
 \RequirePackage[style=apa,backend=biber,natbib=true,uniquename=false]{biblatex}
 \RequirePackage[british]{babel}
 \RequirePackage{csquotes}
@@ -93,10 +94,12 @@
 \frenchspacing
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em}
-\titleformat{\section}{\sffamily\LARGE\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000}{\thesection.}{0.6em}{}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000}{\thesection.}{0.6em}{}[{\suppressfloats[t]}]
 \titleformat{\subsection}{\sffamily\large\bfseries\color{ritaink}}{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{ritaink}}{\thesubsubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{1.6em}{0.6em}
+% float pages start at the top, not centred
+\setlength{\@fptop}{0pt}\setlength{\@fpsep}{10mm}\setlength{\@fpbot}{0pt plus 1fil}
 % each numbered section (chapter) starts on a new page
 \pretocmd{\section}{\clearpage}{}{}
 \titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
@@ -324,9 +327,18 @@
   \node[anchor=north west,font=\ttfamily\fontsize{5.5}{6.5}\selectfont,text=ritamute,inner sep=0] at (0,-6.7) {\MakeUppercase{#4}};
 \end{tikzpicture}}
 \colorlet{ritachgrey}{chartgrey}
+\AtBeginDocument{\colorlet{ritaprogdark}{ritaprog!80!black}}
 % ---- section takeaway box: \ritatakeaway{one or two plain sentences} or with \item list ----
-\newcommand{\ritatakeaway}[1]{\par\vspace{2mm}\noindent{\setlength{\fboxsep}{0pt}\colorbox{ritapaper}{\begin{minipage}{\linewidth}\vspace{3mm}\hspace*{4mm}\begin{minipage}{\dimexpr\linewidth-8mm}\sffamily
-  {\ttfamily\scriptsize\color{ritamute}IN SHORT\par}\vspace{1mm}{\small\raggedright #1\par}\end{minipage}\vspace{3mm}\end{minipage}}}\par\vspace{2mm}}
+\newcommand{\ritatakeaway}[1]{\par\vspace{1mm}\noindent\begin{tikzpicture}
+  \node[fill=ritaprog!11, inner xsep=5mm, inner ysep=4mm, text width=\dimexpr\linewidth-10mm\relax, align=left] (b) \bgroup
+  {\ttfamily\footnotesize\bfseries\color{ritaprogdark}IN SHORT\par}\vspace{1.5mm}%
+  \sffamily\fontsize{11.5}{16}\selectfont\color{ritaink}%
+  \begin{itemize}[leftmargin=1.1em, itemsep=0.45em, topsep=0pt, parsep=0pt, label={\color{ritaprogdark}\textbullet}]\in@{\item}{#1}\ifin@ #1\else\item #1\fi\end{itemize}\egroup;
+  \fill[ritaprog] (b.north west) rectangle ([xshift=1.4mm]b.south west);
+\end{tikzpicture}\par\vspace{3mm}}
+% interview quotations: \ritaquote{text} prints the quote, with marks, in an editorial italic
+\newfontfamily\ritaquotefont{IBMPlexSerif}[Path=\rita@fontdir, Extension=.ttf, UprightFont=*-Italic, BoldFont=*-SemiBoldItalic, Scale=1.02]
+\newcommand{\ritaquote}[1]{{\ritaquotefont\color{ritaink}\char"201C #1\char"201D}}
 \hypersetup{pdflang={en-GB},pdfdisplaydoctitle=true}
 
 % left-aligned (ragged-right) text in tabularx X columns, avoiding wide justified gaps
