@@ -94,8 +94,8 @@
 \frenchspacing
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em}
-\titleformat{\section}{\sffamily\LARGE\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000}{\thesection.}{0.6em}{}[{\suppressfloats[t]}]
-\titleformat{\subsection}{\sffamily\large\bfseries\color{ritaink}}{\thesubsection}{0.6em}{}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 }{\thesection.}{0.6em}{}[{\suppressfloats[t]}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 }{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{ritaink}}{\thesubsubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{1.6em}{0.6em}
 % let floats fill pages so text is not pushed away from them
@@ -136,8 +136,8 @@
     % title block
     \node[anchor=north west,inner sep=0,text width=166mm,text=\rita@coverfg,align=left]
       at ($(current page.north west)+(22mm,-62mm)$) {%
-        {\sffamily\fontsize{28}{32}\selectfont\bfseries \rita@title\par}
-        \ifx\rita@subtitle\empty\else\vspace{6mm}{\sffamily\fontsize{15}{19}\selectfont \rita@subtitle\par}\fi
+        {\sffamily\fontsize{28}{32}\selectfont\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 \rita@title\par}
+        \ifx\rita@subtitle\empty\else\vspace{6mm}{\sffamily\fontsize{15}{19}\selectfont\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 \rita@subtitle\par}\fi
         \vspace{12mm}{\sffamily\fontsize{13}{17}\selectfont Written by \rita@authors\par}};
     % footer band
     \draw[\rita@coverfg,line width=0.6pt] ($(current page.south west)+(22mm,40mm)$) -- ($(current page.south east)+(-22mm,40mm)$);
@@ -212,7 +212,7 @@
 % ---- abstract page ----
 \newcommand{\ritaabstract}[3]{%
   {\sffamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number\ \textbar\ \rita@date}\par}
-  \vspace{2mm}{\sffamily\LARGE\bfseries\raggedright \rita@title\par}
+  \vspace{2mm}{\sffamily\LARGE\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 \rita@title\par}
   \ifx\rita@subtitle\empty\else\vspace{2mm}{\sffamily\large\raggedright \rita@subtitle\par}\fi
   \vspace{4mm}{\sffamily Written by \rita@authors\par}
   \vspace{6mm}
@@ -231,7 +231,7 @@
 % Headline states the finding; standfirst gives the numbers; note explains the measure; source names the data.
 \newcommand{\ritachart}[8][tbp]{%
   \begin{figure}[#1]
-  \captionsetup{font={sf,large,bf},labelfont={sf,normalsize,up,color=ritamute},labelsep=quad,justification=raggedright,singlelinecheck=false,skip=1mm}
+  \captionsetup{font={sf,large,bf,ritanohyph},labelfont={sf,normalsize,up,color=ritamute},labelsep=quad,justification=raggedright,singlelinecheck=false,skip=1mm}
   {\ttfamily\scriptsize\color{ritamute}\MakeUppercase{#2}\par}\vspace{1.2mm}
   \caption{#3}\label{#8}\vspace{3mm}
   {\sffamily\small\color{ritamute}\raggedright #4\par}\vspace{4mm}
@@ -288,7 +288,7 @@
 \renewcommand{\ritaabstract}[3]{%
   \clearpage\thispagestyle{fancy}%
   {\ttfamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number\ \textperiodcentered\ \rita@date\ \textperiodcentered\ \rita@progname}\par}
-  \vspace{5mm}{\sffamily\fontsize{24}{28}\selectfont\bfseries\raggedright \rita@title\par}
+  \vspace{5mm}{\sffamily\fontsize{24}{28}\selectfont\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 \rita@title\par}
   \ifx\rita@subtitle\empty\else\vspace{3mm}{\sffamily\fontsize{14}{18}\selectfont\color{ritaink}\raggedright \rita@subtitle\par}\fi
   \vspace{6mm}{\sffamily\large\bfseries Written by \rita@authors\par}
   \vspace{10mm}
@@ -348,6 +348,10 @@
 \colorlet{ritachgrey}{chartgrey}
 \AtBeginDocument{\colorlet{ritaprogdark}{ritaprog!80!black}}
 % ---- section takeaway box: \ritatakeaway{one or two plain sentences} or with \item list ----
+\DeclareCaptionFont{ritanohyph}{\hyphenpenalty=10000\exhyphenpenalty=10000 }
+% numbers in headlines and chapter titles: accent colour of the cover theme
+\newcommand{\ritanum}[1]{{\color{ritaprogdark}#1}}
+\AtBeginDocument{\pdfstringdefDisableCommands{\let\ritanum\@firstofone}}
 \newcommand{\ritatakeaway}[1]{\par\vspace{1mm}\noindent\begin{tikzpicture}
   \node[fill=ritaprog!11, inner xsep=5mm, inner ysep=4mm, text width=\dimexpr\linewidth-10mm\relax, align=left] (b) \bgroup
   {\ttfamily\footnotesize\bfseries\color{ritaprogdark}IN SHORT\par}\vspace{1.5mm}%
