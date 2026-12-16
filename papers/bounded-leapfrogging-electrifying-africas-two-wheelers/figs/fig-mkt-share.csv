@@ -1,0 +1,7 @@
+country,year,electric,total,source,iso3,share,label,region
+Nigeria,2025,5100,340000,MarqStats (modelled),NGA,1.5,"Nigeria (2025, MarqStats (modelled))",West Africa
+Egypt,2025,8940,230000,MarqStats (estimate),EGY,3.88695652173913,"Egypt (2025, MarqStats (estimate))",North Africa
+South Africa,2024,1635,37693,"AMID via Creamer Media, TimesLIVE",ZAF,4.337675430451277,"South Africa (2024, AMID via Creamer Media, TimesLIVE)",Southern Africa
+Rwanda,2025,1150,14030,MarqStats (modelled),RWA,8.19672131147541,"Rwanda (2025, MarqStats (modelled))",East Africa
+Kenya,2025,25277,168286,"EMAK, KNBS, NTSA via CleanTechnica",KEN,15.02026312349215,"Kenya (2025, EMAK, KNBS, NTSA via CleanTechnica)",East Africa
+Uganda,2025,30000,140000,IEA via Chambers; MarqStats,UGA,21.428571428571427,"Uganda (2025, IEA via Chambers; MarqStats)",East Africa

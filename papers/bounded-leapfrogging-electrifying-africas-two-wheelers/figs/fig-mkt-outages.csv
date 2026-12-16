@@ -1,0 +1,20 @@
+iso3,country,year,value,label,region
+MAR,Morocco,2019,0.3,Morocco (2019),North Africa
+NAM,Namibia,2014,0.6,Namibia (2014),Southern Africa
+EGY,Egypt,2020,0.8,Egypt (2020),North Africa
+MOZ,Mozambique,2018,1.6,Mozambique (2018),Southern Africa
+RWA,Rwanda,2019,2.4,Rwanda (2019),East Africa
+CIV,Côte d'Ivoire,2016,3.5,Côte d'Ivoire (2016),West Africa
+KEN,Kenya,2018,3.8,Kenya (2018),East Africa
+ZWE,Zimbabwe,2016,4.5,Zimbabwe (2016),Southern Africa
+SEN,Senegal,2014,6.0,Senegal (2014),West Africa
+UGA,Uganda,2013,6.3,Uganda (2013),East Africa
+MWI,Malawi,2014,6.7,Malawi (2014),Southern Africa
+CMR,Cameroon,2016,7.6,Cameroon (2016),Central Africa
+ETH,Ethiopia,2015,8.2,Ethiopia (2015),East Africa
+GHA,Ghana,2013,8.4,Ghana (2013),West Africa
+TZA,Tanzania,2013,8.9,Tanzania (2013),East Africa
+COD,DR Congo,2013,12.3,DR Congo (2013),Central Africa
+ZMB,Zambia,2019,13.3,Zambia (2019),Southern Africa
+BEN,Benin,2016,28.0,Benin (2016),West Africa
+NGA,Nigeria,2014,32.8,Nigeria (2014),West Africa

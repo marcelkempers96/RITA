@@ -238,6 +238,16 @@
   \vspace{1mm}{\color{ritaline}\rule{\linewidth}{0.4pt}}
   \end{figure}}
 
+% ---- field photos (unnumbered) ----
+% \ritaphotos{figs/a.jpg}{Caption A}{figs/b.jpg}{Caption B}  -- two photos side by side
+% \ritaphoto{figs/a.jpg}{Caption}                            -- one photo
+\newcommand{\rita@photocap}[1]{\par\vspace{1mm}{\sffamily\scriptsize\itshape\color{ritamute}\raggedright #1\par}}
+\newcommand{\ritaphotos}[4]{\par\vspace{3mm}\noindent
+  \begin{minipage}[t]{0.485\linewidth}\includegraphics[width=\linewidth]{#1}\rita@photocap{#2}\end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}\includegraphics[width=\linewidth]{#3}\rita@photocap{#4}\end{minipage}\par\vspace{1mm}
+  {\sffamily\scriptsize\color{ritamute}Photos: RITA, Nairobi, 2026\par}\vspace{3mm}}
+\newcommand{\ritaphoto}[2]{\par\vspace{3mm}\noindent\begin{minipage}{\linewidth}\includegraphics[width=0.75\linewidth]{#1}\rita@photocap{#2 Photo: RITA, Nairobi, 2026.}\end{minipage}\par\vspace{3mm}}
+
 % ---- big-number stat tiles (like a dashboard row) ----
 % \begin{ritastats}{4} \ritastat{19}{markets sell 100,000+ a year}{Explanation.}{malachite} ... \end{ritastats}
 \newlength{\rita@statw}
