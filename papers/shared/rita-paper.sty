@@ -33,10 +33,33 @@
 \pgfplotsset{compat=1.18}
 \RequirePackage{booktabs,threeparttable,tabularx,array,multirow}
 \RequirePackage{float}
-\RequirePackage[style=apa,backend=biber,natbib=true,uniquename=false]{biblatex}
+\RequirePackage[style=numeric-comp,sorting=none,backend=biber,maxcitenames=2,mincitenames=1,maxbibnames=10,minbibnames=7,giveninits=true,uniquename=false,uniquelist=false,doi=true,url=true,isbn=false,eprint=false]{biblatex}
 \RequirePackage[british]{babel}
 \RequirePackage{csquotes}
-\DeclareLanguageMapping{british}{british-apa}
+% ---- citations: numbers [1] for authored works; (Organisation, year) for institutional authors ----
+% An institutional author is one written {{...}} in the .bib (no given name).
+\newtoggle{rita@corp}\newtoggle{rita@nopar}
+\newcounter{rita@open}% 0 nothing open, 1 square bracket open, 2 round bracket open
+\DeclareNameFormat{rita@corpcheck}{\ifdefvoid{\namepartgiven}{\global\toggletrue{rita@corp}}{}}
+\newbibmacro{rita@iscorp}{\global\togglefalse{rita@corp}\ifnameundef{labelname}{}{\printnames[rita@corpcheck][1-1]{labelname}}}
+\newcommand{\rita@yr}{\iffieldundef{labelyear}{\iffieldundef{year}{n.d.}{\printfield{year}}}{\printfield{labelyear}}}
+\newcommand{\rita@close}{\ifcase\value{rita@open}\or\bibcloseparen\or\iftoggle{rita@nopar}{}{\bibcloseparen}\fi}
+\newcommand{\rita@closebr}{\ifcase\value{rita@open}\or]\or\iftoggle{rita@nopar}{}{)}\fi}
+\newbibmacro{rita@item}{%
+  \usebibmacro{rita@iscorp}%
+  \iftoggle{rita@corp}
+    {\ifboolexpr{test {\ifnumequal{\value{rita@open}}{2}} and test {\ifnameequals{labelname}{\rita@lastname}}}
+       {\printtext{,\space}\rita@yr}
+       {\ifnumequal{\value{rita@open}}{2}{\printtext{;\space}}{\ifnumequal{\value{rita@open}}{1}{\printtext{]\space}}{}\iftoggle{rita@nopar}{}{\printtext{(}}}%
+        \printnames[family][1-1]{labelname}\printtext{,\space}\rita@yr}%
+     \savename{labelname}{\rita@lastname}\global\let\rita@lastname\rita@lastname\global\setcounter{rita@open}{2}}
+    {\ifnumequal{\value{rita@open}}{1}{\printtext{,\space}}{\ifnumequal{\value{rita@open}}{2}{\iftoggle{rita@nopar}{\printtext{\space}}{\printtext{)\space}}}{}\printtext{[}}%
+     \printfield{labelnumber}\global\setcounter{rita@open}{1}}}
+\newbibmacro{rita@post}{\iffieldundef{postnote}{}{\printtext{,\space}\printfield{postnote}}\printtext{\rita@closebr}\global\setcounter{rita@open}{0}}
+\DeclareCiteCommand{\citep}[]{\global\setcounter{rita@open}{0}\global\togglefalse{rita@nopar}\iffieldundef{prenote}{}{\printfield{prenote}\space}}{\usebibmacro{rita@item}}{}{\usebibmacro{rita@post}}
+\DeclareCiteCommand{\citealp}[]{\global\setcounter{rita@open}{0}\global\toggletrue{rita@nopar}\iffieldundef{prenote}{}{\printfield{prenote}\space}}{\usebibmacro{rita@item}}{}{\usebibmacro{rita@post}}
+% textual: Kempers [3]; World Bank (2024)
+\DeclareCiteCommand{\citet}{}{\usebibmacro{rita@iscorp}\iftoggle{rita@corp}{\printnames[family][1-1]{labelname}\printtext{\space(}\rita@yr\iffieldundef{postnote}{}{\printtext{,\space}\printfield{postnote}}\printtext{)}}{\printnames[family]{labelname}\printtext{\space[}\printfield{labelnumber}\iffieldundef{postnote}{}{\printtext{,\space}\printfield{postnote}}\printtext{]}}}{\multicitedelim}{}
 \RequirePackage{titlesec}
 \RequirePackage{fancyhdr}
 \RequirePackage{enumitem}
