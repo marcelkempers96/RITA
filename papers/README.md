@@ -11,3 +11,5 @@ Charts: `python3 make_figs.py` in the paper folder, using `shared/ritachart.py` 
 fetchers, RITA report-style charts). Fonts: IBM Plex (SIL Open Font Licence), bundled in `shared/fonts/`.
 The finished PDF is copied to `public/white-papers/<slug>.pdf` and the paper's JSON in `src/content/studies/` is updated
 from `web.md`, `references.txt` and `meta.json`.
+
+How the papers are designed, written and checked: see `PLAYBOOK.md`. Build and layout checks: `bash papers/tools/buildall.sh`.
