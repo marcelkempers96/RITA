@@ -100,13 +100,13 @@
   colour/.store in=\rita@colour, colour={},
 }
 \newcommand{\ritasetup}[1]{\pgfkeys{/rita,#1}%
-  \def\rita@progname{}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}%
+  \def\rita@progname{}\def\rita@subcol{ritaprog}\def\rita@iccol{ritaprogdark}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}%
   \definecolor{ritaaccent}{HTML}{F2A33A}%
   \ifdefstring{\rita@prog}{IND}{\colorlet{ritaprog}{malachite}\def\rita@progname{Green industrialisation \& policy}}{}
   \ifdefstring{\rita@prog}{MIN}{\definecolor{ritaaccent}{HTML}{F7DDB0}\colorlet{ritaprog}{laterite}\def\rita@progname{Transition minerals \& value chains}}{}
-  \ifdefstring{\rita@prog}{EN}{\colorlet{ritaaccent}{white}\colorlet{ritaprog}{sun}\def\rita@progname{Energy \& industry}\def\rita@coverfg{ritaink}\def\rita@logo{rita-logo-black}}{}
-  \ifdefstring{\rita@prog}{INN}{\colorlet{ritaprog}{ritaink}\def\rita@progname{Innovation, firms \& work}}{}
-  \ifdefempty{\rita@colour}{}{\definecolor{ritaaccent}{HTML}{F2A33A}\definecolor{ritaprog}{HTML}{\rita@colour}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}}%
+  \ifdefstring{\rita@prog}{EN}{\colorlet{ritaaccent}{white}\colorlet{ritaprog}{sun}\def\rita@progname{Energy \& industry}\def\rita@subcol{sun!60!black}\def\rita@iccol{sun!62!black}\def\rita@coverfg{ritaink}\def\rita@logo{rita-logo-black}}{}
+  \ifdefstring{\rita@prog}{INN}{\colorlet{ritaprog}{ritaink}\def\rita@progname{Innovation, firms \& work}\def\rita@subcol{ritaink!58!white}}{}
+  \ifdefempty{\rita@colour}{}{\definecolor{ritaaccent}{HTML}{F2A33A}\definecolor{ritaprog}{HTML}{\rita@colour}\def\rita@subcol{ritaprog}\def\rita@coverfg{white}\def\rita@logo{rita-logo-white}}%
   \hypersetup{pdftitle={\rita@title}, pdfauthor={RITA Research Team}, pdfsubject={RITA \rita@kind\space No. \rita@number}}%
 }
 \colorlet{ritaprog}{malachite}
@@ -117,10 +117,38 @@
 \frenchspacing
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em}
-\titleformat{\section}{\sffamily\LARGE\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 }{\thesection.}{0.6em}{}[{\suppressfloats[t]}]
+% Titles have a main part and an optional lighter second part: \section{Main\ritasub{second part}}.
+% On a chapter page the second part is a deck on its own line; in subsections and the contents it follows a colon.
+\DeclareRobustCommand{\ritasub}[1]{\rita@sub{#1}}
+\newcommand{\rita@subinline}[1]{{\mdseries\color{ritasubc}: #1}}
+\ExplSyntaxOn
+\cs_new:Npn \rita@capfirst #1 { \text_titlecase_first:n {#1} }
+\ExplSyntaxOff
+\newcommand{\rita@subdeck}[1]{\par\vspace{3mm}{\fontsize{17}{22}\selectfont\mdseries\color{ritasubc}\rita@capfirst{#1}\par}}
+\let\rita@sub\rita@subinline
+\AtBeginDocument{\pdfstringdefDisableCommands{\def\ritasub#1{: #1}}}
+% chapter opener: kicker, title, deck on the left; a line illustration in a tinted disc on the right
+\def\rita@nexticon{}
+% \ritatighten: in this chapter, set each paragraph one line shorter where the spacing allows (clears a short spill page)
+\newif\ifrita@tight
+\AddToHook{para/begin}{\ifrita@tight\looseness=-1\tolerance=1200 \emergencystretch=1em\else\tolerance=200 \emergencystretch=0pt\fi}
+\newcommand{\ritatighten}{\global\rita@tighttrue}
+\newcommand{\ritaicon}[1]{\gdef\rita@nexticon{#1}}
+\newcommand{\rita@chapopen}[1]{\global\rita@tightfalse
+  \ifx\rita@nexticon\empty\def\rita@tw{\linewidth}\else\def\rita@tw{\dimexpr\linewidth-46mm\relax}\fi
+  \begin{minipage}[b]{\rita@tw}
+    {\ttfamily\footnotesize\bfseries\color{ritaprogdark}CHAPTER \two@digits{\value{section}}\par}\vspace{4mm}
+    {\sffamily\fontsize{27}{31}\selectfont\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 \let\rita@sub\rita@subdeck #1\par}
+  \end{minipage}%
+  \ifx\rita@nexticon\empty\else\hfill\begin{minipage}[b]{40mm}\hfill\ritaiconart{\rita@nexticon}\end{minipage}\fi
+  \par\vspace{5mm}{\color{ritaprog}\rule{\linewidth}{1.2pt}}\par
+  \global\let\rita@nexticon\empty}
+\titleformat{\section}[block]{\sffamily}{}{0pt}{\rita@chapopen}[{\suppressfloats[t]}]
+\titleformat{name=\section,numberless}{\sffamily\LARGE\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 }{}{0pt}{}
 \titleformat{\subsection}{\sffamily\large\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 }{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{ritaink}}{\thesubsubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\section}{0pt}{-4mm}{-4mm}
+\titlespacing*{name=\section,numberless}{0pt}{1.6em}{0.6em}
 % let floats fill pages so text is not pushed away from them
 \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}
 \setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{4}
@@ -176,8 +204,7 @@
   {\small\sffamily
   \includegraphics[height=8mm]{\ritalogopath rita-logo-black}\par\vspace{6mm}
   \textbf{RITA \rita@kind\ No.\ \rita@number}\par
-  \rita@title\par\vspace{3mm}
-  Written by \rita@authors\par\vspace{6mm}
+  \rita@title\par\vspace{6mm}
   \textbf{Suggested citation}\par \rita@citation\par\vspace{6mm}
   \textbf{About RITA}\par The Research Institute for Transitions in Africa (RITA) is an independent research institute working on green industrialisation, transition minerals, energy and industry, and innovation, firms and work in Africa. RITA white papers and studies bring the institute's research together on one question for policymakers, firms and researchers.\par\vspace{6mm}
   \textbf{Disclaimer}\par The views expressed are those of the research team and do not necessarily represent those of RITA's partners and funders.\par\vspace{6mm}
@@ -197,7 +224,6 @@
   \rita@credit{Publication}{\textbf{RITA \rita@kind\ No.\ \rita@number}, \rita@date\newline \rita@title}
   \rita@credit{Written by}{\textbf{The research team at RITA}}
   \rita@credit{Programme}{\rita@progname}
-  \rita@credit{Research and writing}{The research team at RITA}
   \rita@credit{Data and charts}{Original RITA analysis of public data. Every chart names its source; the main sources are the World Bank World Development Indicators and Enterprise Surveys and Our World in Data. The data and code behind each chart are available from RITA on request.}
   \rita@credit{Editing and production}{RITA}
   \rita@credit{Design and typesetting}{RITA house style, set in IBM Plex Sans and IBM Plex Mono}
@@ -210,7 +236,7 @@
 
 % ---- contents page (every entry is a link) ----
 \setcounter{tocdepth}{2}
-\titlecontents{section}[0pt]{\addvspace{3.2mm}\sffamily\bfseries\small}{\contentslabel[\thecontentslabel]{7mm}}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{section}[0pt]{\addvspace{3.2mm}\sffamily\bfseries\small\let\rita@sub\rita@subinline}{\contentslabel[\thecontentslabel]{7mm}}{}{\titlerule*[0.6pc]{.}\contentspage}
 \titlecontents{subsection}[7mm]{\addvspace{0.6mm}\sffamily\footnotesize}{\contentslabel[\thecontentslabel]{9mm}}{}{\titlerule*[0.6pc]{.}\contentspage}
 \newcommand{\ritacontents}{%
   \thispagestyle{empty}%
@@ -237,7 +263,7 @@
   {\sffamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number\ \textbar\ \rita@date}\par}
   \vspace{2mm}{\sffamily\LARGE\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 \rita@title\par}
   \ifx\rita@subtitle\empty\else\vspace{2mm}{\sffamily\large\raggedright \rita@subtitle\par}\fi
-  \vspace{4mm}{\sffamily Written by \rita@authors\par}
+  \vspace{4mm}
   \vspace{6mm}
   \colorbox{ritapaper}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{2mm}
     {\sffamily\bfseries\small ABSTRACT}\par\vspace{1mm}\small #1\par\vspace{2mm}
@@ -313,8 +339,7 @@
   {\ttfamily\scriptsize\color{ritamute}\MakeUppercase{RITA \rita@kind\ No.\ \rita@number\ \textperiodcentered\ \rita@date\ \textperiodcentered\ \rita@progname}\par}
   \vspace{5mm}{\sffamily\fontsize{24}{28}\selectfont\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 \rita@title\par}
   \ifx\rita@subtitle\empty\else\vspace{3mm}{\sffamily\fontsize{14}{18}\selectfont\color{ritaink}\raggedright \rita@subtitle\par}\fi
-  \vspace{6mm}{\sffamily\large\bfseries Written by \rita@authors\par}
-  \vspace{10mm}
+  \vspace{12mm}
   {\sffamily\bfseries\large Abstract\par}\vspace{1.5mm}{\color{ritaprog}\rule{18mm}{2pt}}\par\vspace{4mm}
   \setbox0=\vbox{\hsize=\linewidth\sffamily\fontsize{11.5}{17.5}\selectfont\raggedright\setlength{\parskip}{0.8em}#1\par}%
   \ifdim\ht0>100mm
@@ -369,13 +394,15 @@
   \node[anchor=north west,font=\ttfamily\fontsize{5.5}{6.5}\selectfont,text=ritamute,inner sep=0] at (0,-6.7) {\MakeUppercase{#4}};
 \end{tikzpicture}}
 \colorlet{ritachgrey}{chartgrey}
-\AtBeginDocument{\colorlet{ritaprogdark}{ritaprog!80!black}}
+\AtBeginDocument{\colorlet{ritaprogdark}{ritaprog!80!black}\colorlet{ritasubc}{\rita@subcol}\colorlet{ritaicline}{\rita@iccol}}
+\def\rita@iccol{ritaprogdark}
+\def\rita@subcol{ritaprog}
 % ---- section takeaway box: \ritatakeaway{one or two plain sentences} or with \item list ----
 \DeclareCaptionFont{ritanohyph}{\hyphenpenalty=10000\exhyphenpenalty=10000 }
 % numbers in headlines and chapter titles: accent colour of the cover theme
 \newcommand{\ritanum}[1]{{\color{ritaprogdark}#1}}
 \AtBeginDocument{\pdfstringdefDisableCommands{\let\ritanum\@firstofone}}
-\newcommand{\ritatakeaway}[1]{\par\vspace{1mm}\noindent\begin{tikzpicture}
+\newcommand{\ritatakeaway}[1]{\par\vspace{1mm}\noindent\begin{tikzpicture}\rita@tightfalse
   \node[fill=ritaprog!11, inner xsep=5mm, inner ysep=4mm, text width=\dimexpr\linewidth-10mm\relax, align=left] (b) \bgroup
   {\ttfamily\footnotesize\bfseries\color{ritaprogdark}IN SHORT\par}\vspace{1.5mm}%
   \sffamily\fontsize{11.5}{16}\selectfont\color{ritaink}%
@@ -392,4 +419,5 @@
 % smaller italic captions for ordinary figures (diagrams, framework figures); \ritachart sets its own headline style
 \captionsetup{font={footnotesize,it},labelfont={bf,up},labelsep=period,justification=justified}
 \input{\ritalogopath rita-coverart.tex}
+\input{\ritalogopath rita-icons.tex}
 \endinput

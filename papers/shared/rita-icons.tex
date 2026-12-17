@@ -1,0 +1,299 @@
+% RITA chapter illustrations: quiet line drawings in a tinted disc, one per chapter.
+% Drawn in millimetres in a 40 x 40 box (disc centre 20,20). Lines in the theme's dark colour,
+% one tinted fill shape, a few faint details. Used with \ritaicon{<name>} before \section.
+\tikzset{
+  ic/.style={draw=ritaicline, line width=0.8pt, line cap=round, line join=round},
+  icthin/.style={draw=ritaicline, line width=0.5pt, line cap=round, line join=round},
+  icfaint/.style={draw=ritaicline, line width=0.45pt, draw opacity=0.45, line cap=round},
+  icacc/.style={fill=ritaprog!42, draw=none},
+  icaccd/.style={fill=ritaprog!42, draw=ritaicline, line width=0.8pt, line join=round},
+  icw/.style={fill=white, draw=ritaicline, line width=0.8pt, line join=round},
+}
+\newcommand{\ritaiconart}[1]{\begin{tikzpicture}[x=0.9mm,y=0.9mm,baseline=(current bounding box.south)]
+  \fill[ritaprog!9] (20,20) circle (20);
+  \begin{scope}\clip (20,20) circle (20);\csname rita@ic@#1\endcsname\end{scope}
+  \end{tikzpicture}}
+
+% ---- general chapters ----
+% introduction: a magnifying glass over a rising line
+\newcommand{\rita@ic@lens}{%
+  \draw[icfaint] (6,12) -- (34,12);
+  \fill[icacc] (16.5,23.5) circle (8.2);
+  \draw[icthin] (10,18) -- (14,21) -- (17,19.5) -- (21,25) -- (24,23);
+  \draw[ic] (16.5,23.5) circle (8.2);
+  \draw[ic, line width=2.2pt] (22.4,17.6) -- (29,11);
+}
+% literature: books on a shelf, one leaning
+\newcommand{\rita@ic@books}{%
+  \draw[ic] (7,9) -- (33,9);
+  \draw[ic] (9,9) rectangle (13.5,29); \draw[icthin] (9,25) -- (13.5,25) (9,13) -- (13.5,13);
+  \filldraw[icaccd] (13.5,9) rectangle (19,31); \draw[icthin] (13.5,27) -- (19,27);
+  \draw[ic] (19,9) rectangle (22.5,26); \draw[icthin] (19,22) -- (22.5,22);
+  \draw[ic] (22.5,9) -- (31,27) -- (27.6,28.6) -- (22.5,17.8);
+  \draw[icthin] (24.5,13.2) -- (27.9,11.6);
+}
+% framework: a network of linked nodes
+\newcommand{\rita@ic@network}{%
+  \draw[icthin] (11,27) -- (20,20) -- (29,28) (11,27) -- (12,12) -- (20,20) -- (28,11) -- (29,28) (12,12) -- (28,11);
+  \draw[icfaint] (11,27) -- (29,28);
+  \foreach \x/\y in {11/27,29/28,12/12,28/11}{\filldraw[icw] (\x,\y) circle (2.6);}
+  \filldraw[icaccd] (20,20) circle (3.8);
+}
+% method: interviews, two speech bubbles
+\newcommand{\rita@ic@interviews}{%
+  \filldraw[icaccd] (7,17) rectangle (24,29); \draw[ic, fill=ritaprog!42] (10,17) -- (9,13) -- (14,17);
+  \foreach \y in {25,21.5}{\draw[ic, draw=white] (10.5,\y) -- (20.5,\y);}
+  \filldraw[icw] (17,9) rectangle (33,20); \draw[icw] (29,9) -- (31,5.5) -- (25.5,9);
+  \draw[icw, draw=white, line width=1.2pt] (25.8,9) -- (28.8,9);
+  \foreach \y in {16.5,12.8}{\draw[icthin] (20,\y) -- (30,\y);}
+}
+% evidence: a bar chart with a trend
+\newcommand{\rita@ic@barchart}{%
+  \draw[ic] (8,31) -- (8,9) -- (33,9);
+  \draw[ic] (11.5,9) rectangle (15.5,15); \draw[ic] (17.5,9) rectangle (21.5,19);
+  \filldraw[icaccd] (23.5,9) rectangle (27.5,26); \draw[ic] (29.5,9) rectangle (31.5,22);
+  \draw[icthin, dash pattern=on 1.2pt off 1.2pt] (13.5,18) -- (19.5,22) -- (25.5,29.5);
+  \filldraw[icw] (25.5,29.5) circle (1.2);
+}
+% discussion: a balance
+\newcommand{\rita@ic@scale}{%
+  \draw[ic] (20,8) -- (20,30) (13,8) -- (27,8);
+  \draw[ic] (8,27) -- (32,29);
+  \filldraw[icw] (20,30) circle (1.4);
+  \draw[icthin] (8,27) -- (4.5,19) (8,27) -- (11.5,19) (32,29) -- (28.5,21) (32,29) -- (35.5,21);
+  \filldraw[icaccd] (4,19) arc (180:360:4 and 2.4) -- cycle;
+  \draw[ic] (28,21) arc (180:360:4 and 2.4) -- cycle;
+}
+% conclusion: a target hit
+\newcommand{\rita@ic@target}{%
+  \draw[ic] (18,19) circle (11); \draw[ic] (18,19) circle (7);
+  \fill[icacc] (18,19) circle (3.2); \draw[ic] (18,19) circle (3.2);
+  \draw[ic] (18,19) -- (31,32);
+  \draw[ic] (31,32) -- (31,27.5) (31,32) -- (35.5,32) (28.6,29.6) -- (28.6,25.6) (28.6,29.6) -- (32.6,29.6);
+}
+% policy: a public building
+\newcommand{\rita@ic@pillars}{%
+  \filldraw[icaccd] (7,25) -- (20,32) -- (33,25) -- cycle;
+  \draw[ic] (8,23) -- (32,23) (7,9) -- (33,9) (8,11) -- (32,11);
+  \foreach \x in {11,17,23,29}{\draw[ic] (\x,11) -- (\x,23);}
+}
+% further research: an open path to a horizon with a flag
+\newcommand{\rita@ic@path}{%
+  \draw[icfaint] (5,24) -- (35,24);
+  \fill[icacc] (11,6) .. controls (18,12) and (14,18) .. (19,24) -- (21,24) .. controls (20,18) and (26,12) .. (27,6) -- cycle;
+  \draw[ic] (11,6) .. controls (18,12) and (14,18) .. (19,24);
+  \draw[ic] (27,6) .. controls (26,12) and (20,18) .. (21,24);
+  \draw[ic] (24,24) -- (24,33); \filldraw[icw] (24,33) -- (29.5,31) -- (24,29) -- cycle;
+}
+
+% ---- two-wheelers ----
+\newcommand{\rita@ic@motorbike}{%
+  \draw[icfaint] (3,8) -- (37,8);
+  \draw[ic] (9.5,14) circle (5.6); \draw[ic] (30.5,14) circle (5.6);
+  \filldraw[icw] (9.5,14) circle (1.2); \filldraw[icw] (30.5,14) circle (1.2);
+  \filldraw[icaccd] (14,14) -- (24,14) -- (25.5,19.5) -- (13,19.5) -- cycle;
+  \draw[icthin, draw=white] (16,16.8) -- (22.5,16.8);
+  \draw[ic] (9.5,14) -- (14,14) (24,14) -- (30.5,14);
+  \filldraw[icw] (11,19.5) -- (20,19.5) -- (19,22.5) -- (12.5,22.5) -- cycle;
+  \draw[ic] (30.5,14) -- (26.5,26.5) -- (24,27.5) (26.5,26.5) -- (29.5,27.5);
+  \draw[ic] (25.5,19.5) -- (27.8,22.5);
+  \filldraw[icw] (5,17.5) -- (9,19.5) -- (12.5,19.5);
+}
+\newcommand{\rita@ic@plug}{%
+  \draw[ic] (16.5,27) -- (16.5,32) (23.5,27) -- (23.5,32);
+  \filldraw[icaccd] (12,27) -- (28,27) -- (27,20) .. controls (26,17) and (14,17) .. (13,20) -- cycle;
+  \draw[ic] (20,17.8) -- (20,13) .. controls (20,7) and (28,5) .. (34,8);
+  \draw[icthin, fill=white] (21.5,25.5) -- (18.4,21.6) -- (20.6,21.6) -- (19,18.9) -- (22.2,22.8) -- (20,22.8) -- cycle;
+}
+\newcommand{\rita@ic@wrench}{%
+  \begin{scope}[rotate around={-45:(20,20)}]
+    \filldraw[icw] (17.8,5) rectangle (22.2,22);
+    \filldraw[icaccd] (20,26) circle (6.4);
+    \fill[ritaprog!9] (18,28) rectangle (22,33);
+    \draw[ic] (18,32.3) -- (18,28) -- (22,28) -- (22,32.3);
+    \filldraw[icw] (20,8) circle (1);
+  \end{scope}
+}
+\newcommand{\rita@ic@loop}{%
+  \draw[ic, -{Stealth[length=2.6mm,width=2.4mm]}] (20,20) ++(200:11) arc (200:340:11);
+  \draw[ic, -{Stealth[length=2.6mm,width=2.4mm]}] (20,20) ++(20:11) arc (20:160:11);
+  \filldraw[icaccd] (20,20) circle (3.8);
+  \foreach \a in {90,270}{\filldraw[icw] (20,20) ++(\a:11) circle (1.6);}
+}
+\newcommand{\rita@ic@swap}{%
+  \filldraw[icaccd] (8,11) rectangle (17,27); \draw[ic] (10.5,27) rectangle (14.5,29);
+  \draw[icthin, draw=white] (10,16) -- (15,16) (10,20) -- (15,20);
+  \draw[ic] (23,11) rectangle (32,27); \draw[ic] (25.5,27) rectangle (29.5,29);
+  \draw[icthin] (25,16) -- (30,16);
+  \draw[icthin, -{Stealth[length=1.8mm]}] (18,31) .. controls (19,34) and (22,34) .. (23,31);
+  \draw[icthin, -{Stealth[length=1.8mm]}] (23,7) .. controls (22,4) and (19,4) .. (18,7);
+}
+\newcommand{\rita@ic@map}{%
+  \filldraw[icw] (6,10) -- (15,13) -- (15,32) -- (6,29) -- cycle;
+  \filldraw[icaccd] (15,13) -- (25,10) -- (25,29) -- (15,32) -- cycle;
+  \filldraw[icw] (25,10) -- (34,13) -- (34,32) -- (25,29) -- cycle;
+  \draw[icthin, dash pattern=on 1pt off 1.2pt] (9,15) .. controls (14,20) and (22,16) .. (29,24);
+  \filldraw[icw] (29,24) circle (1.4);
+}
+\newcommand{\rita@ic@case}{% a workshop building with a garage door
+  \draw[icfaint] (4,8) -- (36,8);
+  \draw[ic] (7,8) -- (7,23) -- (20,31) -- (33,23) -- (33,8);
+  \filldraw[icaccd] (12,8) rectangle (24,19);
+  \foreach \y in {11,13.7,16.4}{\draw[icthin] (12,\y) -- (24,\y);}
+  \draw[ic] (27,8) rectangle (30.5,16);
+  \draw[icthin] (17,25) circle (2.2);
+}
+
+% ---- energy ----
+\newcommand{\rita@ic@sun}{%
+  \filldraw[icaccd] (20,20) circle (7);
+  \foreach \a in {0,45,...,315}{\draw[ic] (20,20) ++(\a:10.5) -- ++(\a:4.5);}
+}
+\newcommand{\rita@ic@turbine}{%
+  \draw[icfaint] (4,7) -- (36,7);
+  \draw[ic] (18.8,7) -- (19.4,24) (21.2,7) -- (20.6,24);
+  \foreach \b in {80,200,320}{\filldraw[icaccd] (20,25) -- ++(\b-6:2) -- ++(\b:11) -- ++(\b+170:3) -- cycle;}
+  \filldraw[icw] (20,25) circle (1.7);
+}
+\newcommand{\rita@ic@solar}{%
+  \draw[icfaint] (4,8) -- (36,8);
+  \filldraw[icaccd] (6,15) -- (30,15) -- (35,26) -- (11,26) -- cycle;
+  \draw[icthin, draw=white] (14,15) -- (19,26) (22,15) -- (27,26) (8.5,20.5) -- (32.5,20.5);
+  \draw[ic] (6,15) -- (30,15) -- (35,26) -- (11,26) -- cycle;
+  \draw[ic] (14,15) -- (14,8) (27,15) -- (27,8);
+  \draw[ic] (31,33) circle (2.6);
+}
+\newcommand{\rita@ic@molecule}{%
+  \draw[ic] (14,22) -- (26,22);
+  \filldraw[icaccd] (12,22) circle (6.5); \filldraw[icw] (28,22) circle (6.5);
+  \node[font=\sffamily\bfseries\footnotesize, text=white] at (12,22) {H};
+  \node[font=\sffamily\bfseries\footnotesize, text=ritaicline] at (28,22) {H};
+  \foreach \x in {12,20,28}{\draw[icfaint] (\x,11) circle (1.2);}
+}
+\newcommand{\rita@ic@battery}{%
+  \draw[ic] (8,12) rectangle (30,28); \draw[ic] (30,17) rectangle (33,23);
+  \foreach \x in {10.5,16.5}{\filldraw[icacc] (\x,14.5) rectangle (\x+4.5,25.5);}
+  \draw[icthin] (22.5,14.5) rectangle (27,25.5);
+}
+\newcommand{\rita@ic@pylon}{%
+  \draw[icfaint] (4,6) -- (36,6);
+  \draw[ic] (14,6) -- (18.5,32) -- (21.5,32) -- (26,6);
+  \draw[icthin] (15,12) -- (25,12) (16,18) -- (24,18) (14.6,9) -- (24.4,15) (25.4,9) -- (15.6,15) (16.6,15) -- (23,22) (23.4,15) -- (17,22);
+  \draw[ic] (10,26) -- (30,26) (13,31) -- (27,31);
+  \filldraw[icaccd] (9,24.5) rectangle (11,26) (29,24.5) rectangle (31,26) (12,29.5) rectangle (14,31) (26,29.5) rectangle (28,31);
+  \draw[icfaint] (0,22) .. controls (4,20) and (6,20) .. (10,24.5) (30,24.5) .. controls (34,20) and (36,20) .. (40,22);
+}
+\newcommand{\rita@ic@scar}{% output that drops in a crisis and recovers to a lower path
+  \draw[ic] (6,31) -- (6,8) -- (35,8);
+  \draw[icfaint, dash pattern=on 1.2pt off 1.2pt] (17,24) -- (34,30);
+  \fill[icacc] (17,24) -- (20,13) -- (24,18) -- (34,22) -- (34,30) -- cycle;
+  \draw[ic] (8,20) -- (17,24) -- (20,13) -- (24,18) -- (34,22);
+  \draw[icthin, fill=white] (20.6,30.5) -- (18.4,26.8) -- (20.2,26.8) -- (19,24.4);
+}
+\newcommand{\rita@ic@factory}{%
+  \draw[icfaint] (4,8) -- (36,8);
+  \draw[ic] (7,8) -- (7,20) -- (13,24) -- (13,20) -- (19,24) -- (19,20) -- (25,24) -- (25,8);
+  \filldraw[icaccd] (25,8) rectangle (30,30);
+  \draw[icthin] (10,12) rectangle (13,15) (16,12) rectangle (19,15);
+  \draw[icfaint] (27.5,32) .. controls (25,34) and (30,35) .. (28,37);
+}
+
+% ---- minerals and trade ----
+\newcommand{\rita@ic@crystal}{%
+  \filldraw[icaccd] (20,33) -- (28,26) -- (28,13) -- (20,6) -- (12,13) -- (12,26) -- cycle;
+  \draw[icthin, draw=white] (20,33) -- (20,6) (12,26) -- (20,19.5) -- (28,26) (12,13) -- (20,19.5) -- (28,13);
+  \draw[ic] (20,33) -- (28,26) -- (28,13) -- (20,6) -- (12,13) -- (12,26) -- cycle;
+}
+\newcommand{\rita@ic@mountain}{%
+  \draw[ic] (3,9) -- (37,9);
+  \filldraw[icaccd] (17,9) -- (26,26) -- (35,9) -- cycle;
+  \draw[ic] (5,9) -- (14,24) -- (21,15);
+  \foreach \y/\a/\b in {13/22.6/32.9,17/24.7/30.8}{\draw[icthin, draw=white] (\a,\y) -- (\b,\y);}
+  \draw[icfaint] (8,14) -- (16.6,14) (10.8,19) -- (15,19);
+}
+\newcommand{\rita@ic@ship}{%
+  \draw[icfaint] (3,9) .. controls (8,7) and (12,11) .. (17,9) .. controls (22,7) and (26,11) .. (31,9) .. controls (34,8) and (36,9) .. (38,9);
+  \draw[ic] (6,15) -- (34,15) -- (30,10) -- (9,10) -- cycle;
+  \filldraw[icaccd] (11,15) rectangle (17,20); \draw[ic] (17,15) rectangle (23,20); \filldraw[icaccd] (14,20) rectangle (20,25);
+  \draw[ic] (26,15) -- (26,26) -- (31,26) -- (31,15);
+}
+\newcommand{\rita@ic@route}{% a strategy in moves: stepping stones to a flag
+  \draw[icthin, dash pattern=on 1.2pt off 1.3pt] (8,10) .. controls (20,10) and (10,20) .. (20,21) .. controls (30,22) and (22,30) .. (30,31);
+  \foreach \x/\y/\n in {8/10/1,16/15/2,22/21.5/3,26/27/4}{\filldraw[icw] (\x,\y) circle (2.6); \node[font=\sffamily\bfseries\tiny, text=ritaicline] at (\x,\y) {\n};}
+  \draw[ic] (30.5,28) -- (30.5,37); \filldraw[icaccd] (30.5,37) -- (36,35) -- (30.5,33) -- cycle;
+}
+
+% ---- finance, firms and work ----
+\newcommand{\rita@ic@coins}{%
+  \foreach \y in {9,12.5,16}{\filldraw[icw] (13,\y) ellipse (6.5 and 2); \draw[ic] (6.5,\y) -- (6.5,\y-1.6) arc (180:360:6.5 and 2) -- (19.5,\y);}
+  \filldraw[icaccd] (27,21) circle (7.5);
+  \draw[icthin, draw=white] (27,21) circle (5);
+  \node[font=\sffamily\bfseries\small, text=white] at (27,21) {\$};
+}
+\newcommand{\rita@ic@bank}{%
+  \filldraw[icaccd] (7,25) -- (20,32) -- (33,25) -- cycle;
+  \draw[ic] (8,23) -- (32,23) (7,9) -- (33,9);
+  \foreach \x in {11,17,23,29}{\draw[ic] (\x,11) -- (\x,23);}
+  \draw[ic] (8,11) -- (32,11);
+  \draw[icthin, draw=white] (20,28.5) circle (1.4);
+}
+\newcommand{\rita@ic@phone}{%
+  \filldraw[icw] (12,6) rectangle (25,32);
+  \fill[icacc] (14,11) rectangle (23,28);
+  \draw[icthin] (17,8.5) -- (20,8.5);
+  \foreach \r in {4,7.5,11}{\draw[ic] (27,26) ++(15:\r) arc (15:75:\r);}
+}
+\newcommand{\rita@ic@people}{%
+  \filldraw[icw] (13,24) circle (3.6); \draw[ic] (6,8) -- (6,12) .. controls (6,19) and (20,19) .. (20,12) -- (20,8);
+  \filldraw[icaccd] (27,25) circle (3.6); \filldraw[icaccd] (20,8) -- (20,12.5) .. controls (20,20) and (34,20) .. (34,12.5) -- (34,8) -- cycle;
+  \draw[ic] (4,8) -- (36,8);
+}
+\newcommand{\rita@ic@gear}{%
+  \filldraw[icaccd] (20,20) circle (8.5);
+  \foreach \a in {0,45,...,315}{\filldraw[icaccd, rotate around={\a:(20,20)}] (18,27.5) rectangle (22,31.5);}
+  \filldraw[ritaprog!42] (20,20) circle (8.4);
+  \filldraw[icw] (20,20) circle (3.6);
+}
+\newcommand{\rita@ic@sapling}{%
+  \draw[ic] (5,8) -- (35,8);
+  \draw[ic] (8,8) -- (8,12) -- (15,12) -- (15,16) -- (22,16) -- (22,20) -- (29,20) -- (29,8);
+  \draw[ic] (25.5,20) -- (25.5,30);
+  \filldraw[icaccd] (25.5,26) .. controls (19,27) and (18,33) .. (19,35) .. controls (24,34) and (25.5,30) .. (25.5,26);
+  \filldraw[icaccd] (25.5,24) .. controls (31,24) and (34,29) .. (33.5,31) .. controls (28.5,31) and (25.5,28) .. (25.5,24);
+}
+\newcommand{\rita@ic@globe}{%
+  \filldraw[icacc] (20,20) circle (11);
+  \draw[ic] (20,20) circle (11) (9,20) -- (31,20);
+  \draw[icthin] (20,20) ellipse (5 and 11) (20,9) -- (20,31);
+  \draw[icthin] (11,26) .. controls (16,27.5) and (24,27.5) .. (29,26) (11,14) .. controls (16,12.5) and (24,12.5) .. (29,14);
+}
+\newcommand{\rita@ic@border}{% crossing borders
+  \draw[icfaint, dash pattern=on 1.4pt off 1.4pt] (20,4) -- (20,36);
+  \filldraw[icaccd] (11,20) circle (5);
+  \draw[ic] (29,20) circle (5);
+  \draw[ic, -{Stealth[length=2.4mm,width=2.2mm]}] (13,28) .. controls (17,33) and (23,33) .. (27,28);
+  \draw[icthin] (10,18) -- (12,22) (27.6,17.8) -- (30.4,22.2);
+}
+% ---- chapter scenes: one per chapter, drawn in the cover-art style ----
+% Box 50 x 34 mm, origin at the left end of the ground line (ground at y=0, art up to y=34).
+% Name: \rita@sc@<coverart>-<nn>, chapter nn of that paper. Selected with \ritaicon{<coverart>-<nn>}.
+\tikzset{
+  sl/.style={draw=ritaicline, line width=0.6pt, line cap=round, line join=round},
+  slfaint/.style={draw=ritaicline, line width=0.45pt, draw opacity=0.45, line cap=round, line join=round},
+  slacc/.style={fill=ritaprog!45, draw=none},
+  slw/.style={fill=white, draw=ritaicline, line width=0.6pt, line join=round},
+}
+\newcommand{\rita@scdots}[1]{\foreach \sx/\sy in {#1}{\fill[ritaicline, opacity=0.6] (\sx,\sy) circle (0.35);}}
+\newcommand{\rita@scground}{\draw[sl] (0,0) -- (50,0);}
+\newcommand{\ritasceneart}[1]{\begin{tikzpicture}[x=1mm,y=1mm,baseline=(current bounding box.south)]
+  \path[use as bounding box] (0,-1) rectangle (50,35);
+  \csname rita@sc@#1\endcsname
+  \end{tikzpicture}}
+\IfFileExists{\ritalogopath icons/learning.tex}{\input{\ritalogopath icons/learning.tex}}{}
+\IfFileExists{\ritalogopath icons/minerals.tex}{\input{\ritalogopath icons/minerals.tex}}{}
+\IfFileExists{\ritalogopath icons/energy.tex}{\input{\ritalogopath icons/energy.tex}}{}
+\IfFileExists{\ritalogopath icons/builds.tex}{\input{\ritalogopath icons/builds.tex}}{}
+\IfFileExists{\ritalogopath icons/scars.tex}{\input{\ritalogopath icons/scars.tex}}{}
+\IfFileExists{\ritalogopath icons/twowheel.tex}{\input{\ritalogopath icons/twowheel.tex}}{}
+\IfFileExists{\ritalogopath icons/digital.tex}{\input{\ritalogopath icons/digital.tex}}{}
+\endinput
