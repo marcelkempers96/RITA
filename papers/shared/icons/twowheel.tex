@@ -1,0 +1,309 @@
+% Chapter scenes for "Bounded leapfrogging: electrifying Africa's two-wheelers" (cover art key: twowheel).
+% Box 50 x 34 mm; ground at y=0. Styles sl, slfaint, slacc, slw from rita-icons.tex.
+
+% ---- helpers ----
+% small motorcycle, side view facing right, about 20 x 12 mm at scale 1.
+% #1 scope options (shift, scale, xscale=-1), #2 battery: 1 = tinted (electric), 0 = petrol tank only
+\newcommand{\rita@tw@bike}[2]{%
+  \begin{scope}[#1]
+    \draw[slw] (3.5,3.2) circle (3.2); \draw[slw] (16.5,3.2) circle (3.2);
+    \draw[slfaint] (3.5,3.2) circle (1.1); \draw[slfaint] (16.5,3.2) circle (0.7);
+    \draw[sl] (3.5,3.2) -- (8.2,5.2) -- (13.4,7.6);
+    \draw[sl] (16.5,3.2) -- (13.8,10.8) -- (12.2,11.6);
+    \draw[sl] (1.8,8.2) -- (11.4,8.8) -- (14.3,9.6);
+    \draw[sl] (1.8,8.2) -- (3,7.2) -- (8.2,7.4);
+    \draw[sl] (15.2,8.3) arc (90:-60:0.9);
+    \ifnum#2=1
+      \fill[slacc, rounded corners=0.5] (8,5.6) rectangle (12,8.2);
+    \else
+      \draw[sl] (9.6,8.8) .. controls (10.2,10.6) and (13,10.8) .. (13.6,9.4);
+      \draw[slfaint] (3.5,3.2) -- (1,2.6);
+    \fi
+  \end{scope}}
+% standing person, feet on the ground at x = #1, about 17 mm tall; #2 scope options
+\newcommand{\rita@tw@person}[2]{%
+  \begin{scope}[shift={(#1,0)}, #2]
+    \draw[sl] (0,15.6) circle (1.6);
+    \draw[sl] (0,13.8) -- (0,6.8);
+    \draw[sl] (0,6.8) -- (-1.3,0) (0,6.8) -- (1.3,0);
+    \draw[sl] (0,12.4) -- (-1.8,8) (0,12.4) -- (1.8,8);
+  \end{scope}}
+% rider sitting on a bike drawn with \rita@tw@bike at the same scope
+\newcommand{\rita@tw@rider}[1]{%
+  \begin{scope}[#1]
+    \draw[sl] (7.8,19.2) circle (1.5);
+    \draw[sl] (7.6,17.5) -- (7,9.2);
+    \draw[sl] (7.5,15.8) -- (12.6,11.6);
+    \draw[sl] (7,9.2) -- (11.2,8.9) -- (10.6,4.6);
+  \end{scope}}
+% charging post at x = #1, about 15 mm tall
+\newcommand{\rita@tw@post}[1]{%
+  \begin{scope}[shift={(#1,0)}]
+    \draw[slw, rounded corners=0.8] (0,0) -- (0,15) -- (5,15) -- (5,0);
+    \draw[sl, rounded corners=0.4] (1,9.5) rectangle (4,13.2);
+    \draw[sl] (2.2,12.3) -- (2.9,11.3) -- (2.1,11.3) -- (2.8,10.3);
+  \end{scope}}
+
+% 01 Introduction: one electric motorcycle stands at the stage among petrol bikes; viable, not yet the norm.
+\expandafter\newcommand\csname rita@sc@twowheel-01\endcsname{%
+  \rita@scground
+  \rita@tw@bike{shift={(1,0)}, scale=0.8}{0}
+  \rita@tw@bike{shift={(9,0)}, scale=0.8}{0}
+  \rita@tw@bike{shift={(27,0)}, scale=1.05}{1}
+  \rita@tw@person{24.5}{}
+  \rita@scdots{4/28, 14/31, 36/30, 46/26}
+}
+
+% 02 Africa's two-wheelers: power lines reach the town but stop short of the next; a rider works the road between.
+\expandafter\newcommand\csname rita@sc@twowheel-02\endcsname{%
+  \rita@scground
+  % wind turbine
+  \draw[sl] (5,0) -- (5,22);
+  \draw[sl] (5,22) -- (5.6,30) (5,22) -- (-1.4,18.8) (5,22) -- (11.4,19.4);
+  \draw[slw] (5,22) circle (0.9);
+  % poles and sagging line that stops at the third pole
+  \foreach \px in {16,27}{\draw[sl] (\px,0) -- (\px,18) (\px-1.5,17) -- (\px+1.5,17);}
+  \draw[sl] (5,17) .. controls (10,14) .. (16,17) .. controls (21.5,14) .. (27,17);
+  % lit house at the end of the line, dark house beyond
+  \draw[sl] (24,0) -- (24,6) -- (27,9) -- (30,6) -- (30,0);
+  \fill[slacc] (25.9,2.4) rectangle (28.1,4.6);
+  \draw[slfaint] (39,0) -- (39,6) -- (42,9) -- (45,6) -- (45,0) (40.9,2.4) rectangle (43.1,4.6);
+  % rider on the road
+  \rita@tw@bike{shift={(31,0)}, scale=0.55}{1}
+  \rita@tw@rider{shift={(31,0)}, scale=0.55}
+  \rita@scdots{20/30, 34/28, 44/32, 47/18}
+}
+
+% 03 Kenya: a boda boda stage under a shade roof, riders waiting, a petrol pump on the corner.
+\expandafter\newcommand\csname rita@sc@twowheel-03\endcsname{%
+  \rita@scground
+  % stage roof on two posts
+  \draw[sl] (3,0) -- (3,22) (29,0) -- (29,22);
+  \draw[sl] (0.5,21) -- (16,26) -- (31.5,21) -- cycle;
+  \rita@tw@person{8}{}
+  \rita@tw@person{14}{}
+  \rita@tw@bike{shift={(13,0)}, scale=0.75}{0}
+  % petrol pump with nozzle
+  \draw[slw, rounded corners=0.8] (37,0) rectangle (45,18);
+  \fill[slacc, rounded corners=0.4] (38.5,11) rectangle (43.5,16);
+  \draw[sl] (45,13) -- (47,13) -- (47,4) -- (45.8,4);
+  \draw[slfaint] (38.5,7) -- (43.5,7) (38.5,5) -- (43.5,5);
+  \rita@scdots{6/30, 22/31, 38/27, 48/30}
+}
+
+% 04 Literature: from path dependence to leapfrogging: an old keyboard, a gap, and a leap to the mobile phone.
+\expandafter\newcommand\csname rita@sc@twowheel-04\endcsname{%
+  \rita@scground
+  % typewriter keyboard (path dependence)
+  \draw[slw, rounded corners=0.8] (2,0) -- (4,9) -- (18,9) -- (20,0) -- cycle;
+  \foreach \kx in {5.5,8.5,11.5,14.5}{\draw[sl] (\kx,6.5) circle (0.9);}
+  \foreach \kx in {4.5,7.5,10.5,13.5,16.5}{\draw[sl] (\kx,3) circle (0.9);}
+  % gap in the ground
+  \draw[slfaint] (23,0) -- (25,-1) -- (29,-1) -- (31,0);
+  % leap arc
+  \draw[sl, dash pattern=on 1.4pt off 1.4pt] (12,11) .. controls (18,30) and (34,30) .. (38,21);
+  \draw[sl] (36.4,22.7) -- (38,21) -- (38.4,23.3);
+  % mobile phone (leapfrogging)
+  \draw[slw, rounded corners=1.2] (35,0) rectangle (45,18);
+  \fill[slacc, rounded corners=0.4] (36.6,4) rectangle (43.4,15.4);
+  \draw[sl] (38.8,16.6) -- (41.2,16.6);
+  \foreach \r in {3,5}{\draw[slfaint] (40,19) ++(50:\r) arc (50:130:\r);}
+  \rita@scdots{4/26, 9/31, 26/33, 47/28}
+}
+
+% 05 Constraint or lock-in: a stone on the road that a rider can steer around, and a closed loop with a padlock.
+\expandafter\newcommand\csname rita@sc@twowheel-05\endcsname{%
+  \rita@scground
+  % constraint: a stone with a path around it
+  \draw[slw] (6,0) .. controls (6,5) and (13,6) .. (15,0);
+  \draw[sl, dash pattern=on 1.4pt off 1.4pt] (2,3) .. controls (5,13) and (16,13) .. (19,3);
+  \draw[sl] (17.4,4.2) -- (19,3) -- (19.5,5);
+  % divider
+  \draw[slfaint] (25,2) -- (25,30);
+  % lock-in: closed loop of arrows with a padlock inside
+  \draw[sl] (38,17) ++(110:10) arc (110:390:10);
+  \draw[sl] (38,17) ++(30:10) -- ++(120:-2.2) (38,17) ++(30:10) -- ++(200:2.2);
+  \draw[sl] (35.6,17) arc (180:0:2.4) -- (40.4,15);
+  \fill[slacc, rounded corners=0.6] (34.2,10.5) rectangle (41.8,15.6);
+  \draw[sl] (38,13.6) -- (38,12);
+  \rita@scdots{6/26, 13/31, 21/24, 47/31}
+}
+
+% 06 Framework: hard blocks and soft dashed ones, linked by couplings; a rider's route weaves through.
+\expandafter\newcommand\csname rita@sc@twowheel-06\endcsname{%
+  \rita@scground
+  % hard barriers (solid) and soft ones (dashed)
+  \fill[slacc, rounded corners=0.6] (8,0) rectangle (16,9);
+  \draw[slw, rounded corners=0.6] (30,0) rectangle (37,12);
+  \draw[slw, rounded corners=0.6] (21,18) rectangle (27,24);
+  \draw[sl, dash pattern=on 1.2pt off 1.2pt, rounded corners=0.6] (40,15) rectangle (46,21);
+  \draw[sl, dash pattern=on 1.2pt off 1.2pt, rounded corners=0.6] (4,17) rectangle (10,23);
+  % couplings
+  \draw[slfaint] (16,7) -- (21,19) (27,20) -- (30,11) (37,10) -- (40,16);
+  % navigation route weaving around the hard ones, through the soft ones
+  \draw[sl, dash pattern=on 1.4pt off 1.4pt] (1,12) .. controls (7,14) and (12,14) .. (18,12)
+    .. controls (24,9) and (25,14) .. (28,15) .. controls (33,17) and (38,20) .. (43,18);
+  \draw[sl] (41.2,19.6) -- (43,18) -- (40.9,17.3);
+  \rita@scdots{14/31, 30/30, 38/32, 47/28}
+}
+
+% 07 Research design: a researcher with a notebook listens to a rider sitting on his bike at the stage.
+\expandafter\newcommand\csname rita@sc@twowheel-07\endcsname{%
+  \rita@scground
+  \rita@tw@bike{shift={(22,0)}, scale=1.1}{1}
+  \rita@tw@rider{shift={(22,0)}, scale=1.1}
+  % researcher holding a notebook
+  \begin{scope}[shift={(10,0)}]
+    \draw[sl] (0,15.6) circle (1.6);
+    \draw[sl] (0,13.8) -- (0,6.8);
+    \draw[sl] (0,6.8) -- (-1.3,0) (0,6.8) -- (1.3,0);
+    \draw[sl] (0,12.4) -- (-1.6,8) (0,12.4) -- (2.4,9.6);
+    \draw[slw] (2.2,8.6) -- (5.6,9.6) -- (5.2,13.6) -- (1.8,12.6) -- cycle;
+    \draw[slfaint] (2.6,10.4) -- (4.8,11) (2.5,11.6) -- (4.7,12.2);
+  \end{scope}
+  % conversation
+  \foreach \r in {2.5,4.5}{\draw[slfaint] (19,25) ++(150:\r) arc (150:210:\r);}
+  \foreach \r in {2.5,4.5}{\draw[slfaint] (16,25) ++(-30:\r) arc (-30:30:\r);}
+  \rita@scdots{4/28, 9/32, 38/31, 46/27}
+}
+
+% 08 Barriers: charging is the anchor barrier: three bikes queue at a single charging post, a clock above.
+\expandafter\newcommand\csname rita@sc@twowheel-08\endcsname{%
+  \rita@scground
+  \rita@tw@post{42}
+  \draw[sl] (42,8) .. controls (38,8) and (39,4) .. (36.8,5.8);
+  \rita@tw@bike{shift={(22,0)}, scale=0.8}{1}
+  \rita@tw@bike{shift={(9.5,0)}, scale=0.6}{1}
+  \rita@tw@bike{shift={(0,0)}, scale=0.45}{1}
+  \rita@tw@person{37}{scale=0.95}
+  % clock
+  \draw[slw] (28,25) circle (4);
+  \draw[sl] (28,25) -- (28,27.6) (28,25) -- (30,24);
+  \rita@scdots{6/22, 12/30, 40/30, 47/24}
+}
+
+% 09 The repair economy: a roadside mechanic with his spanner, a sealed battery box with a padlock he cannot open.
+\expandafter\newcommand\csname rita@sc@twowheel-09\endcsname{%
+  \rita@scground
+  % umbrella
+  \draw[sl] (13,0) -- (13,28);
+  \draw[sl] (1,22) .. controls (5,30) and (21,30) .. (25,22);
+  \draw[slfaint] (1,22) .. controls (5,23.5) and (9,23.5) .. (13,22) .. controls (17,23.5) and (21,23.5) .. (25,22);
+  % crouching mechanic
+  \draw[sl] (20,13.6) circle (1.6);
+  \draw[sl] (19.6,11.8) -- (18,5.2);
+  \draw[sl] (18,5.2) -- (22,6.4) -- (21.5,0);
+  \draw[sl] (18,5.2) -- (17,0);
+  \draw[sl] (19.2,10) -- (24.6,8.6);
+  % spanner in hand
+  \draw[sl] (24.6,8.6) -- (28.4,9.6);
+  \draw[sl] (28.4,9.6) ++(100:1.4) arc (100:-160:1.4);
+  % toolbox
+  \draw[slw, rounded corners=0.4] (3,0) rectangle (10,4);
+  \draw[sl] (5,4) -- (5,5.4) -- (8,5.4) -- (8,4);
+  % sealed battery box with padlock
+  \draw[slw, rounded corners=0.8] (32,0) rectangle (46,12);
+  \draw[slfaint] (34,4) -- (44,4) (34,8) -- (36,8);
+  \draw[sl] (37.6,12) arc (180:0:1.6);
+  \fill[slacc, rounded corners=0.4] (36.6,6.6) rectangle (41.4,10.6);
+  \draw[sl] (39,9.1) -- (39,8);
+  \rita@scdots{30/26, 36/31, 44/22, 48/30}
+}
+
+% 10 Couplings: the income feedback loop: waiting time, daily repayment and repair chase each other round a resting rider.
+\expandafter\newcommand\csname rita@sc@twowheel-10\endcsname{%
+  \rita@scground
+  % loop of three arcs with arrowheads
+  \foreach \a in {90,210,330}{
+    \draw[sl] (25,17) ++(\a+22:14) arc (\a+22:\a+98:14);
+    \draw[sl] (25,17) ++(\a+98:14) -- ++(\a+98-30:-1.9);
+    \draw[sl] (25,17) ++(\a+98:14) -- ++(\a+98+60:-1.9);
+  }
+  % clock at the top
+  \draw[slw] (25,31) circle (3);
+  \draw[sl] (25,31) -- (25,33) (25,31) -- (26.5,30.4);
+  % coins at the lower right (daily repayment)
+  \fill[slacc] (37.1,10) ellipse (3 and 1.1);
+  \foreach \cy in {4,6,8}{\draw[sl] (34.1,\cy) arc (180:360:3 and 1.1);}
+  \draw[sl] (34.1,4) -- (34.1,10) (40.1,4) -- (40.1,10);
+  \draw[sl] (37.1,10) ellipse (3 and 1.1);
+  % spanner at the lower left (repair)
+  \draw[sl] (8.6,5) -- (15,11);
+  \draw[sl] (15,11) ++(225:-1.5) ++(-35:1.2) arc (-35:250:1.3);
+  % rider sitting, head down
+  \draw[sl] (25.6,15) circle (1.5);
+  \draw[sl] (24.8,13.5) -- (23.6,7) -- (27.4,7) -- (27.4,3.5);
+  \draw[sl] (24.4,11.8) -- (27.2,8.4);
+  \draw[slw] (21.6,3.5) rectangle (29.6,4.6);
+  \rita@scdots{4/30, 9/24, 43/30, 47/22}
+}
+
+% 11 Firm strategies: riding on what exists: a charger set under the old fuel-station canopy beside the petrol pump.
+\expandafter\newcommand\csname rita@sc@twowheel-11\endcsname{%
+  \rita@scground
+  % canopy
+  \draw[slw] (2,24) rectangle (36,28);
+  \draw[sl] (6,0) -- (6,24) (32,0) -- (32,24);
+  % petrol pump
+  \draw[slw, rounded corners=0.8] (9,0) rectangle (15,13);
+  \draw[sl, rounded corners=0.4] (10.2,8) rectangle (13.8,11.6);
+  \draw[slfaint] (10.2,5.4) -- (13.8,5.4);
+  % new charging post (accent screen) with cable to the bike
+  \draw[slw, rounded corners=0.8] (19,0) rectangle (24,15);
+  \fill[slacc, rounded corners=0.4] (20,9.5) rectangle (23,13.2);
+  \draw[sl] (21.1,12.4) -- (21.8,11.4) -- (21,11.4) -- (21.7,10.4);
+  \draw[sl] (24,8) .. controls (28,8) and (29,3) .. (34.3,5.8);
+  \rita@tw@bike{shift={(28,0)}, scale=0.95}{1}
+  \rita@scdots{12/31, 26/32, 42/30, 47/22}
+}
+
+% 12 Spiro: a rider lifts a fresh battery from a swap cabinet; across the border the stations thin out.
+\expandafter\newcommand\csname rita@sc@twowheel-12\endcsname{%
+  \rita@scground
+  % swap cabinet with locker doors
+  \draw[slw, rounded corners=0.6] (1,0) rectangle (14,22);
+  \foreach \cx in {1,7.5}{\foreach \cy in {1.5,8,14.5}{\draw[sl, rounded corners=0.4] (\cx+1.2,\cy) rectangle (\cx+5.3,\cy+5);}}
+  % rider carrying a battery
+  \rita@tw@person{20}{}
+  \fill[slacc, rounded corners=0.4] (21,5.6) rectangle (25,10.4);
+  \draw[sl] (22,10.4) -- (22,11.4) -- (24,11.4) -- (24,10.4);
+  % border
+  \draw[slfaint, dash pattern=on 1.4pt off 1.4pt] (31,0) -- (31,30);
+  \draw[sl] (29,0) -- (29,8) (29,7) -- (35,7);
+  % a single distant cabinet
+  \draw[slfaint, rounded corners=0.4] (41,0) rectangle (47,10) (42,1) rectangle (46,5) (42,5.6) rectangle (46,9.2);
+  \rita@scdots{18/30, 26/33, 37/27, 47/31}
+}
+
+% 13 Discussion: bounded leapfrogging: the rider leaps a soft dashed hurdle but must build the hard wall brick by brick.
+\expandafter\newcommand\csname rita@sc@twowheel-13\endcsname{%
+  \rita@scground
+  % soft hurdle (dashed) and leap
+  \draw[sl, dash pattern=on 1.2pt off 1.2pt] (18,0) -- (18,8) -- (24,8) -- (24,0);
+  \draw[sl, dash pattern=on 1.4pt off 1.4pt] (10,14) .. controls (14,28) and (26,28) .. (30,15);
+  \draw[sl] (28.4,16.5) -- (30,15) -- (30.6,17.1);
+  \rita@tw@bike{shift={(0,0)}, scale=0.6}{1}
+  \rita@tw@rider{shift={(0,0)}, scale=0.6}
+  % hard wall, partly built
+  \foreach \by/\bx in {0/34, 0/40, 4/31, 4/37, 4/43, 8/34, 8/40, 12/37}{
+    \draw[slw] (\bx,\by) rectangle (\bx+6,\by+4);}
+  \fill[slacc] (43.5,13.6) rectangle (49.5,17.6);
+  \draw[slfaint] (46.5,18.8) -- (44.5,16.8);
+  \rita@scdots{6/28, 14/32, 38/30, 47/26}
+}
+
+% 14 Conclusion: the road ahead: an electric rider heads toward the rising sun past chargers still to be built.
+\expandafter\newcommand\csname rita@sc@twowheel-14\endcsname{%
+  \rita@scground
+  % rising sun
+  \fill[slacc] (40,0) ++(180:8) arc (180:0:8) -- cycle;
+  \draw[slfaint] (40,0) ++(180:12) arc (180:0:12);
+  % chargers along the road: one built, then outlines still to come
+  \rita@tw@post{20}
+  \draw[slfaint, dash pattern=on 1pt off 1.2pt, rounded corners=0.6] (28,0) -- (28,10) -- (31.5,10) -- (31.5,0);
+  \draw[slfaint, dash pattern=on 1pt off 1.2pt, rounded corners=0.6] (34,0) -- (34,7) -- (36.5,7) -- (36.5,0);
+  % rider
+  \rita@tw@bike{shift={(1,0)}, scale=0.75}{1}
+  \rita@tw@rider{shift={(1,0)}, scale=0.75}
+  \rita@scdots{6/28, 18/32, 30/29, 46/31}
+}
