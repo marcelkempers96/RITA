@@ -1,0 +1,171 @@
+% Chapter scenes for White Paper 04 (coverart=builds). Box x 0..50, y -1..34 (mm).
+% helper: a standing person at x (head, torso, legs; arms drawn per scene)
+\newcommand{\rita@bd@person}[1]{%
+  \draw[sl] (#1,13) circle (1.6);
+  \draw[sl] (#1,11.2) -- (#1,5) (#1-1.8,0) -- (#1,5) -- (#1+1.8,0);}
+% helper: sawtooth factory from x=#1 to #1+3*#3, wall height #2, tooth width #3
+\newcommand{\rita@bd@factory}[3]{%
+  \draw[sl] (#1,0) -- (#1,#2) -- ++(#3,5) -- ++(0,-5) -- ++(#3,5) -- ++(0,-5) -- ++(#3,5) -- ++(0,-5-#2);}
+
+% 01 Introduction: a plan in hand is only paper; a firm lifts the block that builds the wall
+\expandafter\newcommand\csname rita@sc@builds-01\endcsname{%
+  \rita@scground
+  \rita@bd@person{7}
+  \draw[sl] (7,10.5) -- (10,10);
+  \draw[slw] (9.5,7.5) rectangle (15.5,13.5);
+  \draw[slfaint] (10.8,11.8) -- (14.2,11.8) (10.8,10.3) -- (14.2,10.3) (10.8,8.8) -- (13,8.8);
+  % half-built wall
+  \draw[sl] (20,0) rectangle (38,3) (20,3) rectangle (34,6) (20,6) rectangle (28,9);
+  \draw[slfaint] (24,0) -- (24,3) (29,0) -- (29,3) (34,0) -- (34,3) (22,3) -- (22,6) (27,3) -- (27,6) (31,3) -- (31,6) (24,6) -- (24,9);
+  % crane
+  \draw[sl] (44,0) -- (44,30) (46,0) -- (46,30) (26,30) -- (49,30) (45,30) -- (45,33) -- (26,30) (45,33) -- (49,30);
+  \foreach \yy in {0,5,...,25}{\draw[slfaint] (44,\yy) -- (46,\yy+5);}
+  \draw[sl] (31,30) -- (31,17);
+  \fill[slacc] (28.5,17) rectangle (33.5,13);
+  \draw[sl] (28.5,17) rectangle (33.5,13);
+  \rita@scdots{6/28, 15/32, 20/22, 38/24}
+}
+
+% 02 Literature: four views of one problem, three fitted, the missing piece is the question of structure
+\expandafter\newcommand\csname rita@sc@builds-02\endcsname{%
+  \rita@scground
+  \draw[sl] (16,2) -- (4,2) -- (4,26) -- (28,26) -- (28,14);
+  \draw[sl] (16,14) -- (16,18.4) arc (-90:90:1.6) -- (16,26);
+  \draw[sl] (4,14) -- (8.4,14) arc (180:0:1.6) -- (16,14);
+  \draw[sl] (16,2) -- (16,6.4) arc (-90:90:1.6) -- (16,14);
+  \draw[sl] (16,14) -- (20.4,14) arc (180:360:1.6) -- (28,14);
+  \draw[slfaint, dash pattern=on 1pt off 1pt] (16,2) rectangle (28,14);
+  % the missing piece, held up
+  \rita@bd@person{40}
+  \draw[sl] (40,10.5) -- (36.5,15.5) (40,10.5) -- (42.5,7);
+  \fill[slacc] (30,15) rectangle (37,22);
+  \draw[sl] (30,15) rectangle (37,22);
+  \rita@scdots{8/31, 22/32, 36/29, 46/24}
+}
+
+% 03 Projects or producers: one stack of capital, two destinations (panels standing alone, or a workshop that makes them)
+\expandafter\newcommand\csname rita@sc@builds-03\endcsname{%
+  \rita@scground
+  \foreach \px in {2,11}{%
+    \draw[sl] (\px+4,0) -- (\px+4,5);
+    \draw[slw] (\px,5) -- (\px+7,5) -- (\px+8.5,11) -- (\px+1.5,11) -- cycle;
+    \draw[slfaint] (\px+3.6,5) -- (\px+4.6,11) (\px+0.75,8) -- (\px+7.75,8);}
+  % capital
+  \foreach \k in {1,...,5}{\draw[slw] (25,\k*2.4) ellipse (3.4 and 1.1);}
+  \fill[slacc] (25,12) ellipse (3.4 and 1.1);
+  \draw[sl] (25,12) ellipse (3.4 and 1.1);
+  \draw[slfaint, -{Stealth[length=1.6mm]}] (22,16) .. controls (19,20) and (14,19) .. (12,15);
+  \draw[slfaint, -{Stealth[length=1.6mm]}] (28,16) .. controls (31,21) and (37,22) .. (40,19);
+  % producer: workshop
+  \rita@bd@factory{34}{10}{5}
+  \draw[sl] (40,0) -- (40,6) -- (43,6) -- (43,0);
+  \rita@scdots{4/28, 16/31, 30/30, 46/28}
+}
+
+% 04 Framework: the compact, state, firm and financier carry one beam together, the plant rides on it
+\expandafter\newcommand\csname rita@sc@builds-04\endcsname{%
+  \rita@scground
+  \foreach \px in {9,25,41}{\rita@bd@person{\px}\draw[sl] (\px,10.5) -- (\px-1.6,16) (\px,10.5) -- (\px+1.6,16);}
+  \fill[slacc] (3,16) rectangle (47,18.5);
+  \draw[sl] (3,16) rectangle (47,18.5);
+  \draw[sl] (15,18.5) -- (15,24) -- ++(6,5) -- ++(0,-5) -- ++(6,5) -- ++(0,-5) -- ++(6,5) -- ++(0,-10.5);
+  \draw[sl] (23,18.5) rectangle (27,21.5);
+  \rita@scdots{5/28, 10/32, 40/31, 46/26}
+}
+
+% 05 Evidence: credit is a thin, costly trickle; one firm gets a few drops, the next waits with an empty bucket
+\expandafter\newcommand\csname rita@sc@builds-05\endcsname{%
+  \rita@scground
+  \draw[sl] (8,0) -- (8,24) -- (19,24) -- (19,21.5);
+  \draw[sl] (14,24) -- (14,26.5) (12,26.5) -- (16,26.5);
+  \node[text=ritaicline, font=\sffamily\tiny] at (4.5,27) {\%};
+  \fill[ritaicline, opacity=0.6] (19,19.5) circle (0.5) (19,16.8) circle (0.5);
+  \rita@bd@person{27}
+  \draw[sl] (27,10.5) -- (22,12.5) (27,10.5) -- (29,6);
+  \fill[slacc] (16.8,10.4) -- (21.2,10.4) -- (21.6,11.3) -- (16.4,11.3) -- cycle;
+  \draw[sl] (16,14) -- (17,9.5) -- (21,9.5) -- (22,14);
+  \rita@bd@person{39}
+  \draw[sl] (39,10.5) -- (42,6.5) (39,10.5) -- (37,6);
+  \draw[sl] (40.5,6.5) -- (41.2,2.5) -- (44,2.5) -- (44.7,6.5);
+  \rita@scdots{26/30, 34/27, 44/31, 48/22}
+}
+
+% 06 Beyond money: support creates a rent; the compact works only if someone pulls the stake from the plant that fails
+\expandafter\newcommand\csname rita@sc@builds-06\endcsname{%
+  \rita@scground
+  \draw[sl] (12,0) -- (12,22);
+  \draw[slfaint] (14.5,0) -- (14.5,14) (12,12) -- (14.5,12);
+  \draw[sl] (12,16) .. controls (8,17) and (7,20) .. (8,22) .. controls (11,21) and (12,19) .. (12,16);
+  \draw[sl] (12,10) .. controls (16,10) and (17,13) .. (17,15) .. controls (14,14.5) and (12,13) .. (12,10);
+  \fill[slacc] (12,22) .. controls (9,24) and (10,28) .. (12,30) .. controls (14,28) and (15,24) .. (12,22);
+  \draw[sl] (12,22) .. controls (9,24) and (10,28) .. (12,30) .. controls (14,28) and (15,24) .. (12,22);
+  % wilting plant
+  \draw[sl] (26,0) .. controls (26,9) and (27,12) .. (29,12) .. controls (31,12) and (32,10) .. (32,7);
+  \draw[sl] (32,7) .. controls (30.5,6) and (31,4) .. (32,3.2) .. controls (33,4) and (33.5,6) .. (32,7);
+  \draw[sl] (26.4,6) .. controls (24,6) and (23,4) .. (23,2.5) .. controls (25,3) and (26,4) .. (26.4,6);
+  % the stake, pulled away
+  \draw[sl] (29,0.5) -- (36.5,12.5);
+  \rita@bd@person{42}
+  \draw[sl] (42,10.5) -- (36.5,12.3) (42,10.5) -- (37.5,10);
+  \rita@scdots{22/24, 30/30, 40/28, 47/22}
+}
+
+% 07 Discussion: savings sit deep in the tank, but the channel to long-payback industry breaks off before it arrives
+\expandafter\newcommand\csname rita@sc@builds-07\endcsname{%
+  \rita@scground
+  \fill[slacc] (3,0) rectangle (15,13);
+  \draw[sl] (3,0) -- (3,19) (15,0) -- (15,19);
+  \draw[slfaint] (3,13) -- (15,13);
+  \draw[sl] (15,4) -- (25,4) (15,6) -- (25,6) (25,4) -- (25,6);
+  \fill[ritaicline, opacity=0.6] (26,2.7) circle (0.35) (26.4,1.2) circle (0.35);
+  \draw[slfaint, dash pattern=on 1pt off 1pt] (25.5,5) -- (31,5);
+  \draw[sl] (31,4) -- (35,4) (31,6) -- (35,6) (31,4) -- (31,6);
+  \rita@bd@factory{35}{10}{4.5}
+  \draw[sl] (40,0) -- (40,5) (43,0) -- (43,5) (40,5) -- (43,5);
+  \rita@scdots{6/26, 18/30, 28/24, 44/28}
+}
+
+% 08 Conclusion: capital lowered into the factory floor itself, where firms invest, learn and adapt
+\expandafter\newcommand\csname rita@sc@builds-08\endcsname{%
+  \draw[sl] (0,0) -- (50,0);
+  \draw[sl] (6,0) -- (6,30) (8,0) -- (8,30) (2,30) -- (42,30) (7,30) -- (7,33) -- (2,30) (7,33) -- (42,30);
+  \foreach \yy in {0,5,...,25}{\draw[slfaint] (6,\yy) -- (8,\yy+5);}
+  \draw[sl] (2,30) rectangle (5,27);
+  \draw[sl] (31,30) -- (31,21.5);
+  \fill[slacc] (28.5,21.5) rectangle (33.5,17.5);
+  \draw[sl] (28.5,21.5) rectangle (33.5,17.5);
+  % factory with open roof bay
+  \draw[sl] (18,0) -- (18,10) -- (24,15) -- (24,10) (36,10) -- (42,15) -- (42,10) -- (48,15) -- (48,0);
+  \draw[slfaint, dash pattern=on 1pt off 1pt] (24,10) -- (36,10);
+  \draw[sl] (21,0) -- (21,5) -- (24,5) -- (24,0);
+  \foreach \wx in {38,43}{\draw[slfaint] (\wx,4) rectangle ++(3,3);}
+  \rita@scdots{14/22, 22/26, 40/24, 47/29}
+}
+
+% 09 Policy implications: five moves, five stepping stones across the river to the producer's bank
+\expandafter\newcommand\csname rita@sc@builds-09\endcsname{%
+  \draw[sl] (0,0) -- (10,0) (39,0) -- (50,0);
+  \draw[slfaint] (10,-0.6) .. controls (13,0.2) and (16,-1) .. (19,-0.4) .. controls (23,0.3) and (27,-1) .. (31,-0.4) .. controls (34,0.2) and (36,-0.8) .. (39,-0.6);
+  \foreach \sx in {13,18,23,33}{\draw[slw] (\sx,0.3) ellipse (2 and 0.8);}
+  \fill[slacc] (28,0.3) ellipse (2 and 0.8);
+  \draw[sl] (28,0.3) ellipse (2 and 0.8);
+  % person mid-stride on the third stone
+  \draw[sl] (23,14.1) circle (1.6) (23,12.3) -- (23.4,6.1) (21.6,1.1) -- (23.4,6.1) -- (26,2.6) (23,11.6) -- (20.5,8) (23,11.6) -- (26,9.5);
+  \rita@bd@factory{39}{9}{3.5}
+  \rita@scdots{4/22, 14/30, 30/28, 46/26}
+}
+
+% 10 Further research: the link between green projects and local suppliers is unmapped; a torch on the missing data
+\expandafter\newcommand\csname rita@sc@builds-10\endcsname{%
+  \rita@scground
+  \foreach \px in {1,9}{%
+    \draw[sl] (\px+3.5,0) -- (\px+3.5,4);
+    \draw[slw] (\px,4) -- (\px+6,4) -- (\px+7.2,9) -- (\px+1.2,9) -- cycle;}
+  \rita@bd@factory{37}{7}{4}
+  \draw[slfaint, dash pattern=on 1pt off 1.2pt] (12,10) .. controls (18,27) and (34,27) .. (41,13);
+  \fill[slacc] (27.5,11.6) -- (22.5,21.5) -- (31.5,22.5) -- cycle;
+  \rita@bd@person{27}
+  \draw[sl] (27,10.5) -- (27.5,11.6) (27,10.5) -- (24.5,6.5);
+  \node[text=ritaicline, font=\sffamily\bfseries\scriptsize] at (27.2,18.5) {?};
+  \rita@scdots{4/24, 10/31, 40/30, 47/24}
+}
