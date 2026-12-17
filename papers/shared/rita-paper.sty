@@ -135,12 +135,12 @@
 \newcommand{\ritatighten}{\global\rita@tighttrue}
 \newcommand{\ritaicon}[1]{\gdef\rita@nexticon{#1}}
 \newcommand{\rita@chapopen}[1]{\global\rita@tightfalse
-  \ifx\rita@nexticon\empty\def\rita@tw{\linewidth}\else\def\rita@tw{\dimexpr\linewidth-46mm\relax}\fi
+  \ifx\rita@nexticon\empty\def\rita@tw{\linewidth}\else\def\rita@tw{\dimexpr\linewidth-58mm\relax}\fi
   \begin{minipage}[b]{\rita@tw}
     {\ttfamily\footnotesize\bfseries\color{ritaprogdark}CHAPTER \two@digits{\value{section}}\par}\vspace{4mm}
     {\sffamily\fontsize{27}{31}\selectfont\bfseries\color{ritaink}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 \let\rita@sub\rita@subdeck #1\par}
   \end{minipage}%
-  \ifx\rita@nexticon\empty\else\hfill\begin{minipage}[b]{40mm}\hfill\ritaiconart{\rita@nexticon}\end{minipage}\fi
+  \ifx\rita@nexticon\empty\else\hfill\begin{minipage}[b]{52mm}\hfill\ritasceneart{\rita@nexticon}\end{minipage}\fi
   \par\vspace{5mm}{\color{ritaprog}\rule{\linewidth}{1.2pt}}\par
   \global\let\rita@nexticon\empty}
 \titleformat{\section}[block]{\sffamily}{}{0pt}{\rita@chapopen}[{\suppressfloats[t]}]
