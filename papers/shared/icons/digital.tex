@@ -1,0 +1,186 @@
+% Chapter scenes for "Connected but informal" (coverart = digital).
+% Helpers: standing person with feet at (#1,#2); scale-free, height ~16 mm.
+\newcommand{\rita@dg@person}[2]{%
+  \draw[sl] (#1-1.4,#2) -- (#1,#2+6) -- (#1+1.4,#2) (#1,#2+6) -- (#1,#2+12);
+  \draw[sl] (#1-2.2,#2+7.4) -- (#1,#2+11) -- (#1+2.2,#2+7.4);
+  \draw[sl] (#1,#2+14) circle (1.8);}
+% small stall: umbrella over a table, centred at x=#1
+\newcommand{\rita@dg@stall}[1]{%
+  \draw[sl] (#1-4.5,11) arc (180:0:4.5 and 2.6) -- cycle;
+  \draw[sl] (#1,11) -- (#1,0);
+  \draw[sl] (#1-3.4,5) -- (#1+3.4,5) (#1-3,5) -- (#1-3,0) (#1+3,5) -- (#1+3,0);}
+\newcommand{\rita@dg@gear}[3]{% centre (#1,#2), radius #3
+  \foreach \ga in {0,45,...,315}{\draw[sl, line width=1.2pt] (#1,#2) ++(\ga:#3) -- ++(\ga:1.2);}
+  \fill[slacc] (#1,#2) circle (#3); \draw[sl] (#1,#2) circle (#3); \draw[sl] (#1,#2) circle (#3*0.35);}
+
+% 01 Introduction: a tailor at her machine; the phone on the table is connected, the question is whether it brings in orders.
+\expandafter\newcommand\csname rita@sc@digital-01\endcsname{%
+  \rita@scground
+  % stool and seated tailor
+  \draw[sl] (5,5) -- (11,5) (6,5) -- (6,0) (10,5) -- (10,0);
+  \draw[sl] (8.5,5.6) -- (8.5,13) (8.5,5.6) -- (13,5.6) -- (13,0);
+  \draw[sl] (8.5,12) -- (14,10.4) -- (19,10.6);
+  \draw[sl] (8.5,15.6) circle (1.8);
+  % table
+  \draw[sl] (15,9) -- (39,9) (17,9) -- (17,0) (37,9) -- (37,0);
+  % sewing machine
+  \draw[slw] (18,9) rectangle (31,10.6);
+  \draw[slw] (29,10.6) -- (29,17.5) -- (20,17.5) -- (20,13.4) -- (22.4,13.4) -- (22.4,15.2) -- (26.6,15.2) -- (26.6,10.6) -- cycle;
+  \draw[sl] (21.2,13.4) -- (21.2,11.2);
+  \draw[sl] (30.6,15) circle (1.3);
+  \draw[slfaint] (19,10.8) .. controls (15,13) and (14,11) .. (15.5,9.2);
+  % phone with signal
+  \fill[slacc] (32.6,9.4) rectangle (35.6,14.6);
+  \draw[sl, rounded corners=0.5] (32.6,9.4) rectangle (35.6,14.6);
+  \foreach \r in {2,3.6,5.2}{\draw[slfaint] (34.1,16) ++(45:\r) arc (45:135:\r);}
+  % an order slip on its way in
+  \draw[slw] (42,24) -- (47,24) -- (47,28) -- (42,28) -- cycle;
+  \draw[slfaint] (43,26.8) -- (46,26.8) (43,25.2) -- (45,25.2);
+  \draw[slfaint, dash pattern=on 1pt off 1.4pt] (41.5,23.5) .. controls (39,21) .. (36.5,19);
+  \rita@scdots{6/28, 14/31, 26/29, 33/32}
+}
+
+% 02 Literature: the intensive margin; a user stands on the first step (messages), the steps of payments and selling stay unclimbed.
+\expandafter\newcommand\csname rita@sc@digital-02\endcsname{%
+  \rita@scground
+  \draw[sl] (12,0) -- (12,6) -- (21,6) -- (21,12) -- (30,12) -- (30,18) -- (39,18) -- (39,24) -- (48,24) -- (48,0);
+  % person on first step with phone
+  \rita@dg@person{16}{6}
+  \fill[slacc] (17.6,13) rectangle (19.4,16); \draw[sl] (17.6,13) rectangle (19.4,16);
+  % step 2: message, step 3: payment coin, top: a storefront
+  \draw[slfaint] (23.5,12.6) rectangle (28,15.6) (23.5,15.6) -- (25.75,13.9) -- (28,15.6);
+  \draw[slfaint] (34.5,20.2) circle (1.7); \draw[slfaint] (34.5,19.2) -- (34.5,21.2);
+  \draw[slfaint] (40.5,24) rectangle (46.5,29) (40,29) -- (47,29) -- (46,31) -- (41,31) -- cycle (42.5,24) -- (42.5,27) -- (44.5,27) -- (44.5,24);
+  \draw[slfaint, dash pattern=on 1pt off 1.4pt] (19,22) .. controls (26,29) and (33,31) .. (38,30.5);
+  \rita@scdots{4/24, 8/31, 27/27, 48/33}
+}
+
+% 03 Framework: connectivity is a place's (the tower's signal), capability is the firm's (the gear inside); only the firm's gear turns access into jobs.
+\expandafter\newcommand\csname rita@sc@digital-03\endcsname{%
+  \rita@scground
+  % tower
+  \draw[sl] (3,0) -- (7,24) -- (11,0);
+  \draw[slfaint] (3.9,5.5) -- (10.1,5.5) (4.8,11) -- (9.2,11) (5.7,16.5) -- (8.3,16.5) (3.9,5.5) -- (9.2,11) (10.1,5.5) -- (4.8,11);
+  \foreach \r in {3,5.5,8}{\draw[slfaint] (7,25) ++(-15:\r) arc (-15:60:\r);}
+  % firm building with gear window
+  \draw[slw] (17,0) -- (17,15) -- (25,21) -- (33,15) -- (33,0) -- cycle;
+  \rita@dg@gear{25}{8.5}{4}
+  % jobs walking out
+  \draw[sl, -{Stealth[length=1.6mm,width=1.4mm]}] (34.5,8) -- (38,8);
+  \begin{scope}[shift={(41,0)}, scale=0.75]\rita@dg@person{0}{0}\end{scope}
+  \begin{scope}[shift={(47,0)}, scale=0.75]\rita@dg@person{0}{0}\end{scope}
+  \rita@scdots{20/30, 30/32, 40/27, 46/31}
+}
+
+% 04 Landscape: the sky fills with signal, every vendor now has a phone, yet the stalls below look exactly as they did.
+\expandafter\newcommand\csname rita@sc@digital-04\endcsname{%
+  \rita@scground
+  \foreach \x in {6,18,30}{\rita@dg@stall{\x}
+    \draw[sl, rounded corners=0.3] (\x+0.6,5.3) rectangle (\x+2,7.6);
+    \draw[slfaint] (\x-2.4,6) circle (0.7) (\x-1,6) circle (0.7);}
+  % tower
+  \draw[sl] (40,0) -- (43,22) -- (46,0);
+  \draw[slfaint] (40.8,6) -- (45.2,6) (41.6,12) -- (44.4,12) (40.8,6) -- (44.4,12) (45.2,6) -- (41.6,12);
+  \fill[slacc] (43,23) circle (1.4); \draw[sl] (43,23) circle (1.4);
+  \foreach \r in {3.2,5.6,8}{\draw[slfaint] (43,23) ++(95:\r) arc (95:175:\r);}
+  \foreach \r in {3.2,5.6}{\draw[slfaint] (43,23) ++(5:\r) arc (5:85:\r);}
+  \rita@scdots{4/26, 12/31, 22/28, 28/33}
+}
+
+% 05 Evidence: the same technology cuts both ways; the connected workshop adds hands (+), the phone replaces the errand runner (-), leaving an empty stool.
+\expandafter\newcommand\csname rita@sc@digital-05\endcsname{%
+  \rita@scground
+  % left: computer and growing team
+  \draw[sl] (2,8) -- (13,8) (3,8) -- (3,0) (12,8) -- (12,0);
+  \fill[slacc] (4.5,9.3) rectangle (10.5,14); \draw[sl] (4.5,9.3) rectangle (10.5,14) (7.5,8) -- (7.5,9.3);
+  \begin{scope}[shift={(16.5,0)}, scale=0.85]\rita@dg@person{0}{0}\end{scope}
+  \begin{scope}[shift={(21.5,0)}, scale=0.85]\rita@dg@person{0}{0}\end{scope}
+  \draw[sl] (12,24) -- (16,24) (14,22) -- (14,26);
+  \draw[slfaint, dash pattern=on 1pt off 1.4pt] (25.5,2) -- (25.5,30);
+  % right: phone user and the empty stool
+  \rita@dg@person{32}{0}
+  \fill[slacc] (33.8,7.6) rectangle (35.4,10.4); \draw[sl] (33.8,7.6) rectangle (35.4,10.4);
+  \draw[sl] (39,5) -- (45,5) (40,5) -- (40,0) (44,5) -- (44,0);
+  \draw[slfaint, dash pattern=on 1pt off 1.2pt] (42,5.5) -- (42,12) (42,14) circle (1.8);
+  \draw[sl] (36,24) -- (40,24);
+  \rita@scdots{3/29, 8/32, 46/30, 48/26}
+}
+
+% 06 Discussion: the kiosk works faster with its phone but stays the same size; the bigger shop it could become is only a dashed outline.
+\expandafter\newcommand\csname rita@sc@digital-06\endcsname{%
+  % the shop it does not become
+  \draw[slfaint, dash pattern=on 1.2pt off 1.4pt] (6,0) -- (6,22) -- (44,22) -- (44,0)
+    (10,10) rectangle (16,16) (34,10) rectangle (40,16) (22,22) -- (25,27) -- (28,22);
+  \rita@scground
+  % kiosk
+  \draw[slw] (17,0) rectangle (33,7);
+  \draw[sl] (17.6,7) -- (17.6,14) (32.4,7) -- (32.4,14);
+  \fill[slacc] (16,14) -- (34,14) -- (33,17) -- (17,17) -- cycle;
+  \draw[sl] (16,14) -- (34,14) -- (33,17) -- (17,17) -- cycle;
+  % vendor behind the counter, phone in hand, goods on the counter
+  \draw[sl] (24,7) -- (24,10.4) (24,9.6) -- (27,9.4);
+  \draw[sl] (24,12) circle (1.5);
+  \draw[sl, rounded corners=0.3] (27,8.4) rectangle (28.4,11);
+  \draw[sl] (19,7) rectangle (21.4,8.8);
+  \draw[slfaint] (29.4,11.4) -- (30.8,12.2) (29.6,9.8) -- (31,9.8) (29.4,8.2) -- (30.8,7.6);
+  \rita@scdots{3/28, 12/31, 38/32, 47/27}
+}
+
+% 07 Conclusion: connected, but not plugged in; the phone has full signal, the plug to the workshop machine lies on the ground beside the socket.
+\expandafter\newcommand\csname rita@sc@digital-07\endcsname{%
+  \rita@scground
+  % phone
+  \draw[slw, rounded corners=1.4] (5,0.6) rectangle (15,19);
+  \fill[slacc] (6.6,3.4) rectangle (13.4,16.6);
+  \draw[sl] (8.8,17.8) -- (11.2,17.8);
+  \foreach \r in {2.5,4.5,6.5}{\draw[slfaint] (10,21) ++(45:\r) arc (45:135:\r);}
+  % cable and loose plug
+  \draw[sl] (15,3) .. controls (19,3) and (17,0.6) .. (22,0.6) -- (25.5,0.6);
+  \draw[slw] (25.5,0) rectangle (28,2);
+  \draw[sl] (28,0.6) -- (29.4,0.6) (28,1.4) -- (29.4,1.4);
+  % workshop machine with socket
+  \draw[slw] (33,0) rectangle (47,13);
+  \draw[sl] (33,4) rectangle (35.2,8.2);
+  \fill[ritaicline] (34.1,5.4) circle (0.3) (34.1,6.8) circle (0.3);
+  \draw[sl] (40,18) circle (3.4); \draw[sl] (40,18) circle (0.8) (40,13) -- (40,14.6);
+  \draw[slfaint] (38,10) -- (45,10) (38,7.5) -- (45,7.5);
+  \rita@scdots{22/27, 30/31, 46/29, 3/30}
+}
+
+% 08 Policy implications: build the bridge plank by plank (skills, finance, links) from the informal stall to formal markets, without demanding the crossing first.
+\expandafter\newcommand\csname rita@sc@digital-08\endcsname{%
+  \rita@scground
+  \draw[slw] (0,0) -- (0,10) -- (13,10) -- (16,0);
+  \draw[slw] (34,0) -- (37,10) -- (50,10) -- (50,0);
+  \draw[slfaint] (19,3) .. controls (20.5,4) and (21.5,2) .. (23,3) (27,3) .. controls (28.5,4) and (29.5,2) .. (31,3) (22,6) .. controls (23.5,7) and (24.5,5) .. (26,6);
+  % stall on left bank
+  \begin{scope}[shift={(0,10)}, scale=0.8]\rita@dg@stall{8}\end{scope}
+  % formal building on right bank
+  \draw[slw] (39,10) rectangle (48,24);
+  \draw[slfaint] (41,20) rectangle (43,22) (44,20) rectangle (46,22) (41,16) rectangle (43,18) (44,16) rectangle (46,18) (42.5,10) rectangle (44.5,13.5);
+  % bridge: laid planks and missing ones
+  \foreach \x in {13,15.4,...,23.6}{\draw[sl] (\x,10) rectangle (\x+2.2,11);}
+  \draw[slfaint, dash pattern=on 1pt off 1.2pt] (25.8,10) -- (37,10) (25.8,11) -- (37,11);
+  \draw[slfaint] (13,15) .. controls (20,13) .. (26,14.5);
+  % builder carrying the next plank
+  \begin{scope}[shift={(0,11)}, scale=0.8]\rita@dg@person{25}{0}\end{scope}
+  \fill[slacc] (22.6,21.2) -- (30.6,22.4) -- (30.4,23.6) -- (22.4,22.4) -- cycle;
+  \draw[sl] (22.6,21.2) -- (30.6,22.4) -- (30.4,23.6) -- (22.4,22.4) -- cycle;
+  \rita@scdots{4/29, 12/32, 34/31, 47/30}
+}
+
+% 09 Further research: follow the same small enterprise over time, with a clipboard, to see whether it grows.
+\expandafter\newcommand\csname rita@sc@digital-09\endcsname{%
+  \rita@scground
+  \rita@dg@person{5}{0}
+  \fill[slacc] (6.6,8) rectangle (9.6,12); \draw[sl] (6.6,8) rectangle (9.6,12);
+  \draw[slfaint] (7.3,10.8) -- (8.9,10.8) (7.3,9.4) -- (8.9,9.4);
+  \begin{scope}[shift={(17,0)}, scale=0.8]\rita@dg@stall{0}\end{scope}
+  \begin{scope}[shift={(29,0)}, scale=0.8]\rita@dg@stall{0}\end{scope}
+  \begin{scope}[shift={(42,0)}, scale=0.8]\rita@dg@stall{0}\end{scope}
+  \draw[slfaint, dash pattern=on 1pt off 1.4pt, -{Stealth[length=1.6mm,width=1.4mm]}] (13,21) -- (48,21);
+  \foreach \x in {17,29,42}{\fill[ritaicline] (\x,21) circle (0.5);}
+  \draw[slfaint, dash pattern=on 1pt off 1.2pt] (35.5,0) -- (35.5,12) -- (48.5,12) -- (48.5,0);
+  \node[text=ritaicline, font=\sffamily\small] at (42,14.5) {?};
+  \rita@scdots{4/28, 14/31, 26/29, 35/32}
+}
