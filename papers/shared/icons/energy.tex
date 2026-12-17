@@ -1,0 +1,213 @@
+% ---- chapter scenes for White Paper 03 (coverart=energy): sun, wind and hydrogen ----
+% Helpers (local to this file)
+% solar panel on a leg: #1 x of left foot of the panel face, #2 height of panel bottom edge
+\newcommand{\rita@en@panel}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[slw] (0,0) -- (10,0) -- (8,5) -- (-2,5) -- cycle;
+    \draw[slfaint] (2.5,0) -- (0.5,5) (5,0) -- (3,5) (7.5,0) -- (5.5,5) (-1,2.5) -- (9,2.5);
+    \draw[sl] (4,0) -- (4,-#2);
+  \end{scope}}
+% wind turbine: #1 x, #2 hub height, #3 blade rotation, #4 blade length
+\newcommand{\rita@en@turbine}[4]{%
+  \draw[sl] (#1-0.8,0) -- (#1-0.3,#2) (#1+0.3,#2) -- (#1+0.8,0);
+  \draw[sl] (#1,#2) circle (0.8);
+  \foreach \b in {0,120,240}{\draw[sl] (#1,#2) ++(#3+\b:0.8) -- ++(#3+\b:#4) -- ++(#3+\b+165:1.8) -- (#1,#2);}}
+% person standing: #1 x, #2 y of feet
+\newcommand{\rita@en@body}[2]{%
+  \draw[sl] (#1,#2+11.2) circle (1.5);
+  \draw[sl] (#1,#2+9.5) -- (#1,#2+4.6) (#1-1.4,#2) -- (#1,#2+4.6) -- (#1+1.4,#2);}
+
+% 01 Introduction: panels go up fast, but every one arrives boxed from a ship that docked elsewhere.
+\expandafter\newcommand\csname rita@sc@energy-01\endcsname{%
+  % water and ship at left
+  \draw[slfaint] (0,1.2) .. controls (2,2) and (3,0.4) .. (5,1.2) .. controls (7,2) and (8,0.4) .. (10,1.2) .. controls (12,2) and (13,0.4) .. (15,1.2);
+  \draw[sl] (1,2) -- (14,2) -- (12.5,-0.6) -- (2.5,-0.6) -- cycle;
+  \draw[sl] (3,2) rectangle (7,5) (7,2) rectangle (11,5) (5,5) rectangle (9,8);
+  % quay and crane swinging a container
+  \draw[sl] (15,0) -- (50,0);
+  \draw[sl] (17,0) -- (17,26) -- (9,26) (17,22) -- (13,26);
+  \draw[sl] (11,26) -- (11,19);
+  \fill[slacc] (6.5,13) rectangle (15.5,19);
+  \draw[sl] (6.5,13) rectangle (15.5,19);
+  \draw[slfaint] (8.5,13.5) -- (8.5,18.5) (11,13.5) -- (11,18.5) (13.5,13.5) -- (13.5,18.5);
+  % new panels already standing
+  \rita@en@panel{24}{4}
+  \rita@en@panel{38}{4}
+  \rita@en@panel{31}{11}
+  \rita@scdots{4/30, 24/31, 36/27, 46/32}
+}
+
+% 02 Literature: a latecomer does not take on the whole turbine; she lifts one segment of it.
+\expandafter\newcommand\csname rita@sc@energy-02\endcsname{%
+  \rita@scground
+  % whole turbine, faint, in the background
+  \draw[slfaint] (43.2,0) -- (43.7,24) (44.3,24) -- (44.8,0);
+  \draw[slfaint] (44,24) circle (0.8);
+  \foreach \b in {90,210,330}{\draw[slfaint] (44,24) ++(\b:0.8) -- ++(\b:9) -- ++(\b+165:1.8) -- (44,28);}
+  % the same turbine laid out as segments on the ground
+  \draw[slw] (2,0) -- (3,6) -- (8,6) -- (9,0) -- cycle;          % tower section
+  \draw[slw] (11,0) -- (11,4) -- (19,4) -- (19,0) -- cycle;      % nacelle
+  \draw[slw] (21,0) -- (21,1.6) -- (34,1.2) -- (34,0.4) -- cycle; % blade
+  % a worker lifting one tower ring (the accent segment)
+  \rita@en@body{30}{0}
+  \fill[slacc] (26,14) -- (34,14) -- (33,20) -- (27,20) -- cycle;
+  \draw[sl] (26,14) -- (34,14) -- (33,20) -- (27,20) -- cycle;
+  \draw[sl] (30,9) -- (27.5,14) (30,9) -- (32.5,14);
+  \rita@scdots{6/28, 18/31, 26/25, 36/30}
+}
+
+% 03 Deployment is not capture: a fitter carries her toolbox from the finished array to the next one.
+\expandafter\newcommand\csname rita@sc@energy-03\endcsname{%
+  \rita@scground
+  \rita@en@panel{3}{4}
+  \rita@en@panel{9}{11}
+  % the next project, still pegged out
+  \draw[slfaint, dash pattern=on 1.2pt off 1.2pt] (38,4) -- (48,4) -- (46,9) -- (36,9) -- cycle;
+  \draw[slfaint] (42,0) -- (42,4);
+  \draw[sl] (36,0) -- (36,3) (48,0) -- (48,3);
+  % fitter walking right with a toolbox
+  \draw[sl] (25,11.2) circle (1.5);
+  \draw[sl] (25,9.5) -- (25.6,4.6) (23.6,0) -- (25.6,4.6) -- (27.4,0);
+  \draw[sl] (25.2,8.5) -- (27.6,5.6);
+  \fill[slacc] (26.4,2.2) rectangle (30.6,5.2);
+  \draw[sl] (26.4,2.2) rectangle (30.6,5.2) (27.6,5.2) -- (27.6,5.9) -- (29.4,5.9) -- (29.4,5.2);
+  % footsteps from old to new
+  \foreach \fx in {18,20.5,32,34.5}{\draw[slfaint] (\fx,0.8) -- (\fx+0.9,0.8);}
+  \draw[slfaint, -{Stealth[length=1.6mm]}] (21,20) .. controls (27,25) and (33,25) .. (39,16);
+  \rita@scdots{4/28, 14/32, 30/30, 46/27}
+}
+
+% 04 Framework: next to the project the first step is low; the factory step far away is a wall.
+\expandafter\newcommand\csname rita@sc@energy-04\endcsname{%
+  \rita@scground
+  \rita@en@panel{3}{5}
+  % low step, close to the panel (the capturable segment)
+  \fill[slacc] (14,0) rectangle (22,3);
+  \draw[sl] (14,0) -- (14,3) -- (22,3) -- (22,0);
+  % a person stepping up onto it
+  \draw[sl] (19,14.2) circle (1.5);
+  \draw[sl] (19,12.5) -- (19,7.6) (17.8,3) -- (19,7.6) -- (20.6,5.2) -- (21.2,3);
+  \draw[sl] (19,11.5) -- (16.5,9) (19,11.5) -- (21.5,9.5);
+  % high wall far away with a wafer cell on top
+  \draw[slw] (36,0) rectangle (46,24);
+  \draw[slfaint] (36,8) -- (46,8) (36,16) -- (46,16) (41,0) -- (41,8) (38.5,8) -- (38.5,16) (43.5,8) -- (43.5,16) (41,16) -- (41,24);
+  \draw[sl] (38.5,24) rectangle (43.5,28);
+  \draw[slfaint] (39.75,24) -- (39.75,28) (41,24) -- (41,28) (42.25,24) -- (42.25,28) (38.5,26) -- (43.5,26);
+  \rita@scdots{6/28, 18/31, 28/26, 48/31}
+}
+
+% 05 The data: the sun pours onto the panels outside, while the workshop's lamp is out.
+\expandafter\newcommand\csname rita@sc@energy-05\endcsname{%
+  \rita@scground
+  \fill[slacc] (8,27) circle (3.2);
+  \foreach \a in {0,45,...,315}{\draw[slfaint] (8,27) ++(\a:4.4) -- ++(\a:1.6);}
+  \rita@en@panel{3}{5}
+  \rita@en@panel{9}{12}
+  % workshop
+  \draw[sl] (24,0) -- (24,18) -- (36,24) -- (48,18) -- (48,0);
+  % hanging lamp, unlit
+  \draw[sl] (36,24) -- (36,17);
+  \draw[slw] (34,17) -- (38,17) -- (37,15) -- (35,15) -- cycle;
+  \draw[slfaint, dash pattern=on 0.8pt off 0.8pt] (35.2,15) arc (180:360:0.8);
+  % worker at the bench, waiting
+  \draw[sl] (29,0) -- (29,6.5) -- (44,6.5) -- (44,0);
+  \draw[sl] (38.5,11.2) circle (1.5);
+  \draw[sl] (38.5,9.5) -- (38.5,4.6) (37.1,0) -- (38.5,4.6) -- (39.9,0) (38.5,8.5) -- (36.5,6.6);
+  % cable from the panels stops short of the shed
+  \draw[slfaint] (13,1) -- (18,1);
+  \draw[sl] (18,0.2) rectangle (19.6,1.8) (19.6,0.6) -- (20.6,0.6) (19.6,1.4) -- (20.6,1.4);
+  \draw[sl] (22.6,0.4) rectangle (24,1.6);
+  \rita@scdots{20/30, 30/31, 44/28}
+}
+
+% 06 Technologies: the near-term prize is the steel and the spanner work, not the cell factory.
+\expandafter\newcommand\csname rita@sc@energy-06\endcsname{%
+  \rita@scground
+  \rita@en@turbine{42}{27}{80}{9}
+  % mounting frame being bolted (accent)
+  \fill[slacc] (4,7) -- (22,7) -- (20.6,10) -- (2.6,10) -- cycle;
+  \draw[sl] (4,7) -- (22,7) -- (20.6,10) -- (2.6,10) -- cycle;
+  \draw[sl] (6,0) -- (6,7) (20,0) -- (20,7) (6,0) -- (13,7) (20,0) -- (13,7);
+  % technician with a spanner at the frame
+  \draw[sl] (28,11.2) circle (1.5);
+  \draw[sl] (28,9.5) -- (28,4.6) (26.6,0) -- (28,4.6) -- (29.4,0) (28,8.5) -- (23.4,8.4);
+  \draw[sl] (23.4,8.4) -- (21.6,9.4);
+  % tower ring waiting on the ground
+  \draw[slw] (33,0) -- (33.6,4.5) -- (38.4,4.5) -- (39,0) -- cycle;
+  \rita@scdots{6/28, 16/31, 26/24, 32/30}
+}
+
+% 07 Discussion: one hydrogen tank, two pipes: most goes to the export ship, a share stays home to feed the field.
+\expandafter\newcommand\csname rita@sc@energy-07\endcsname{%
+  \draw[sl] (0,0) -- (37,0);
+  \draw[slfaint] (37,0.6) .. controls (39,1.4) and (40,-0.2) .. (42,0.6) .. controls (44,1.4) and (45,-0.2) .. (47,0.6) .. controls (48.5,1.2) .. (50,0.6);
+  % tank
+  \draw[slw] (19,0) -- (19,11) arc (180:0:4) -- (27,0) -- cycle;
+  \draw[slfaint] (19,5.5) -- (27,5.5);
+  % molecule above the tank
+  \draw[sl] (20.5,21) -- (25.5,23);
+  \draw[slw] (20.5,21) circle (1.6); \draw[slw] (25.5,23) circle (1.6);
+  % export pipe to a jetty and a ship
+  \draw[sl] (27,12) -- (36,12) -- (36,4.4) -- (40,4.4);
+  \draw[sl] (39,2.6) -- (50,2.6) -- (48.5,0.2) -- (40.5,0.2) -- cycle;
+  \draw[sl] (41,2.6) rectangle (45,6) (45,2.6) rectangle (49,6) (43,6) rectangle (47,9);
+  % home pipe to a sprouting field (accent)
+  \draw[sl] (19,4) -- (13,4) -- (13,1.6);
+  \fill[slacc] (1,0) rectangle (13,1.6);
+  \foreach \sx in {3,7,11}{\draw[sl] (\sx,1.6) -- (\sx,5.5); \draw[sl] (\sx,4) .. controls (\sx-1.5,4.8) .. (\sx-2,6); \draw[sl] (\sx,4.6) .. controls (\sx+1.5,5.4) .. (\sx+2,6.6);}
+  \rita@scdots{6/28, 14/32, 36/29, 47/31}
+}
+
+% 08 Conclusion: the prize sits next to the project: a local workshop at the foot of the turbines.
+\expandafter\newcommand\csname rita@sc@energy-08\endcsname{%
+  \rita@scground
+  \rita@en@turbine{30}{24}{15}{8.5}
+  \rita@en@turbine{44}{21}{70}{7}
+  % small workshop with open door (accent)
+  \draw[sl] (3,0) -- (3,11) -- (10,15) -- (17,11) -- (17,0);
+  \fill[slacc] (8,0) rectangle (12,7);
+  \draw[sl] (8,0) -- (8,7) -- (12,7) -- (12,0);
+  % technician walking from workshop to tower
+  \draw[sl] (22,11.2) circle (1.5);
+  \draw[sl] (22,9.5) -- (22.5,4.6) (20.6,0) -- (22.5,4.6) -- (24.3,0) (22.3,8.5) -- (24.6,6);
+  \draw[sl] (24.6,6) -- (25.6,4.2);
+  \draw[slfaint, dash pattern=on 1pt off 1pt] (13,0.9) -- (19,0.9) (26,0.9) -- (28.5,0.9);
+  \rita@scdots{6/26, 14/31, 40/32, 48/30}
+}
+
+% 09 Policy implications: run the line from the solar field straight into the factory, and its window lights up.
+\expandafter\newcommand\csname rita@sc@energy-09\endcsname{%
+  \rita@scground
+  \rita@en@panel{3}{5}
+  \rita@en@panel{9}{12}
+  % pylon
+  \draw[sl] (20,0) -- (23,22) -- (26,0) (21,8) -- (25,8) (21.9,15) -- (24.1,15) (20,0) -- (25,8) -- (21.9,15) (26,0) -- (21,8) -- (24.1,15);
+  \draw[sl] (19,22) -- (27,22);
+  \draw[sl] (17,17) .. controls (17.6,20) .. (19,22);
+  \draw[sl] (27,22) .. controls (30.5,17) .. (34,13.5);
+  \foreach \rx/\ry/\ex/\ey in {41.5/11.8/41.5/13.6, 36.2/8/34.8/8, 46.8/8/48.2/8}{\draw[slfaint] (\rx,\ry) -- (\ex,\ey);}
+  % factory with sawtooth roof and a lit window
+  \draw[sl] (34,0) -- (34,16) -- (39,20) -- (39,16) -- (44,20) -- (44,16) -- (49,20) -- (49,0);
+  \fill[slacc] (37,5) rectangle (46,11);
+  \draw[sl] (37,5) rectangle (46,11) (41.5,5) -- (41.5,11);
+  \rita@scdots{6/28, 16/31, 32/30, 46/27}
+}
+
+% 10 Further research: weighing what stays: a crate on the scale, a researcher with a clipboard.
+\expandafter\newcommand\csname rita@sc@energy-10\endcsname{%
+  \rita@scground
+  \rita@en@panel{36}{5}
+  % platform scale
+  \draw[sl] (8,0) -- (8,2) -- (24,2) -- (24,0);
+  \draw[sl] (22,2) -- (22,16);
+  \draw[slw] (22,19) circle (3);
+  \draw[sl] (22,19) -- (23.8,20.6);
+  % crate on the scale (accent)
+  \fill[slacc] (9.5,2) rectangle (19.5,10);
+  \draw[sl] (9.5,2) rectangle (19.5,10) (9.5,2) -- (19.5,10) (9.5,10) -- (19.5,2);
+  % researcher with clipboard
+  \draw[sl] (30,11.2) circle (1.5);
+  \draw[sl] (30,9.5) -- (30,4.6) (28.6,0) -- (30,4.6) -- (31.4,0) (30,8.5) -- (27.8,7.4);
+  \draw[sl] (26.4,6) -- (27.6,9.2) -- (29.2,8.6) -- (28,5.4) -- cycle;
+  \rita@scdots{6/28, 14/32, 34/27, 46/31}
+}

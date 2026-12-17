@@ -1,0 +1,242 @@
+% Chapter scenes for White Paper 01, The learning economy (cover art: learning).
+% Box 50 x 34 mm, ground at y=0. Styles: sl, slfaint, slacc, slw, \rita@scdots, \rita@scground.
+
+% 01 Introduction: ore leaves the dock raw on a conveyor while the ship's crane lowers a finished solar panel ashore.
+\expandafter\newcommand\csname rita@sc@learning-01\endcsname{%
+  \rita@scground
+  \foreach \wx in {26,33,40,47}{\draw[slfaint] (\wx-2,-0.7) .. controls (\wx-1,-0.1) and (\wx,-0.1) .. (\wx+1,-0.7);}
+  % dock with a heap of ore
+  \draw[sl] (0,4) -- (21,4) -- (21,0);
+  \draw[sl] (1,4) .. controls (2,8.5) and (7,8.5) .. (9,4);
+  \foreach \ox/\oy in {3.5/5.5, 5.5/6.6, 7/5.2}{\draw[slfaint] (\ox,\oy) circle (0.5);}
+  % conveyor up into the ship's hold
+  \draw[sl] (7,7.6) -- (30,12.6) (7.4,6) -- (30.4,11);
+  \draw[sl] (17,8.5) -- (17,4);
+  \foreach \cx in {11,15,19,23,27}{\draw[slfaint] (\cx,{6.9+0.217*(\cx-7)}) -- (\cx+0.3,{8.4+0.217*(\cx-7)});}
+  % ship
+  \draw[slw] (24,6.5) -- (49,6.5) -- (46,0.4) -- (27,0.4) -- cycle;
+  \draw[sl] (28,6.5) .. controls (29,9.5) and (34,9.5) .. (36,6.5);
+  \draw[slw] (40,6.5) rectangle (47,11);
+  \draw[slfaint] (42,9) -- (45,9);
+  % ship's crane lowering a panel onto the dock
+  \draw[sl] (44,11) -- (44,30);
+  \draw[sl] (44,30) -- (16,27) (44,24) -- (30,28.5);
+  \draw[sl] (16,27) -- (16,19.5);
+  \draw[sl] (16,19.5) -- (12,16.5) (16,19.5) -- (20,16.5);
+  \fill[slacc] (10,11.5) -- (22,11.5) -- (20.5,16.5) -- (11.5,16.5) -- cycle;
+  \draw[sl] (10,11.5) -- (22,11.5) -- (20.5,16.5) -- (11.5,16.5) -- cycle;
+  \draw[slfaint] (14,11.5) -- (14.5,16.5) (18,11.5) -- (17.5,16.5) (10.8,14) -- (21.2,14);
+  \rita@scdots{4/30, 9/24, 28/33, 36/20, 48/17}
+}
+
+% 02 Literature: four guy ropes, each pegged to the ground, hold one turbine mast upright together.
+\expandafter\newcommand\csname rita@sc@learning-02\endcsname{%
+  \rita@scground
+  \draw[sl] (24.4,0) -- (24.6,26) -- (25.4,26) -- (25.6,0);
+  % four guy ropes meeting at one ring
+  \foreach \px in {3,14,36,47}{\draw[sl] (25,17) -- (\px,0.8); \draw[sl] (\px-1,0) -- (\px,2.2) -- (\px+1,0);}
+  \draw[slw] (25,17) circle (1.3);
+  \draw[slfaint] (25,9) -- (8.5,0.8) (25,9) -- (41.5,0.8);
+  % rotor
+  \fill[slacc] (25,27.5) circle (1.6);
+  \draw[sl] (25,27.5) circle (1.6);
+  \foreach \b in {20,140,260}{\draw[sl] (25,27.5) ++(\b:1.6) -- ++(\b:6) -- ++(\b+160:1.6) -- (25,27.5);}
+  \rita@scdots{5/28, 11/20, 40/30, 46/22, 34/14}
+}
+
+% 03 Concepts: a technician holding her certificate stands at the locked gate of a factory whose chimney is cold.
+\expandafter\newcommand\csname rita@sc@learning-03\endcsname{%
+  \rita@scground
+  % factory behind the gate
+  \draw[sl] (29,0) -- (29,12) -- (34,16) -- (34,12) -- (39,16) -- (39,12) -- (44,16) -- (44,12) -- (49,12) -- (49,0);
+  \draw[sl] (45,12) -- (45,25) -- (48,25) -- (48,12);
+  \draw[slfaint] (32,4) rectangle (36,8) (40,4) rectangle (44,8);
+  % locked gate
+  \draw[sl] (17,0) -- (17,13) (27,0) -- (27,13);
+  \draw[sl] (17,10) -- (27,10) (17,2) -- (27,2);
+  \foreach \gx in {19,21,23,25}{\draw[sl] (\gx,2) -- (\gx,10.8);}
+  \draw[sl] (22,10) -- (22,2);
+  \draw[slw] (22,6) circle (1.1);
+  \draw[sl] (21.2,6.8) arc (180:0:0.8);
+  % technician with a rolled certificate
+  \draw[sl] (8,13.2) circle (1.8);
+  \draw[sl] (8,11.3) -- (8,5.2) (8,5.2) -- (6.4,0) (8,5.2) -- (9.6,0);
+  \draw[sl] (8,10) -- (6.5,6.2);
+  \draw[sl] (8,10) -- (11,8.8);
+  \fill[slacc] (10.6,7.6) rectangle (15,9.6);
+  \draw[sl] (10.6,7.6) rectangle (15,9.6);
+  \draw[slfaint] (12.8,7.6) -- (12.8,9.6);
+  \rita@scdots{4/28, 12/22, 24/30, 38/28, 30/22}
+}
+
+% 04 Framework: a demand anchor drives a belt between two gears (firm learning, knowledge linkages) while a figure turns the crank.
+\expandafter\newcommand\csname rita@sc@learning-04\endcsname{%
+  \rita@scground
+  % anchor resting on the ground
+  \draw[sl] (7,2) -- (7,11);
+  \draw[slw] (7,12.2) circle (1.2);
+  \draw[sl] (4.8,9) -- (9.2,9);
+  \draw[sl] (2,4.5) .. controls (3,1) and (11,1) .. (12,4.5);
+  \draw[sl] (1,5.5) -- (2,4.5) -- (3.2,5.4) (13,5.5) -- (12,4.5) -- (10.8,5.4);
+  % rope to the big gear
+  \draw[sl] (7,13.4) .. controls (9,18) and (13,20) .. (16.5,20);
+  % big gear (firm learning)
+  \fill[slacc] (21,20) circle (4.6);
+  \draw[sl] (21,20) circle (4.6);
+  \foreach \a in {0,30,...,330}{\draw[sl] (21,20) ++(\a:4.6) -- ++(\a:1.3);}
+  \draw[slw] (21,20) circle (1.1);
+  \draw[sl] (21,15.4) -- (19,0) (21,15.4) -- (23,0);
+  % belt to the small gear (knowledge linkages)
+  \draw[sl] (21,24.6) -- (36,23.4) (21,15.4) -- (36,16.6);
+  \draw[sl] (36,20) circle (3.4);
+  \foreach \a in {0,45,...,315}{\draw[sl] (36,20) ++(\a:3.4) -- ++(\a:1.1);}
+  \draw[slw] (36,20) circle (0.9);
+  \draw[sl] (36,16.6) -- (34.5,0) (36,16.6) -- (37.5,0);
+  % crank and the figure turning it (learning state)
+  \draw[sl] (36,20) -- (40,23);
+  \draw[sl] (46,15.5) circle (1.8);
+  \draw[sl] (46,13.6) -- (46,6) (46,6) -- (44.4,0) (46,6) -- (47.6,0);
+  \draw[sl] (46,12.4) -- (40,23) (46,12.4) -- (42,10);
+  \rita@scdots{4/30, 12/27, 30/32, 44/30, 48/24}
+}
+
+% 05 Evidence: inside an open shed a worker bends over her own drawings while a loaded truck crosses a raised border boom.
+\expandafter\newcommand\csname rita@sc@learning-05\endcsname{%
+  \rita@scground
+  % open workshop
+  \draw[sl] (1,17) -- (23,20);
+  \draw[sl] (2,0) -- (2,17.1) (22,0) -- (22,19.8);
+  \draw[sl] (12,9) -- (20,9) (13,9) -- (13,0) (19,9) -- (19,0);
+  \draw[slfaint] (14,10) -- (18.5,10) -- (18,11.5) -- (14.5,11.5) -- cycle;
+  % worker bending over the bench
+  \draw[sl] (9.5,13) circle (1.7);
+  \draw[sl] (8.6,11.5) -- (6.5,6) (6.5,6) -- (5.5,0) (6.5,6) -- (7.8,0);
+  \draw[sl] (8,10) -- (14.5,10.6);
+  % truck crossing the border
+  \fill[slacc] (24,2.6) rectangle (34,10);
+  \draw[sl] (24,2.6) rectangle (34,10);
+  \draw[sl] (34,2.6) -- (34,8) -- (37,8) -- (39,5) -- (39,2.6) -- cycle;
+  \draw[slfaint] (34.8,7) -- (36.6,7) -- (37.8,5.2) -- (34.8,5.2) -- cycle;
+  \draw[slw] (27,1.5) circle (1.5);
+  \draw[slw] (36,1.5) circle (1.5);
+  % raised border boom
+  \draw[sl] (44,0) -- (44,9);
+  \draw[slw] (44,9) circle (0.9);
+  \draw[sl] (43.4,9.7) -- (36,22) (44.6,9.7) -- (37.2,22.4);
+  \draw[slfaint, dash pattern=on 1.2pt off 1.4pt] (47,0) -- (47,14);
+  \rita@scdots{6/28, 15/30, 28/24, 32/31, 48/26}
+}
+
+% 06 Instruments: one water tower feeds two pipes; one waters a sapling, the other pours onto a stack of coins.
+\expandafter\newcommand\csname rita@sc@learning-06\endcsname{%
+  \rita@scground
+  % tower
+  \draw[slw] (19,22) rectangle (31,30);
+  \draw[slfaint] (19,26) -- (31,26);
+  \draw[sl] (21,22) -- (20,0) (29,22) -- (30,0);
+  \draw[slfaint] (20.6,14) -- (29.4,8) (20.4,8) -- (29.6,14);
+  % two pipes
+  \draw[sl] (19,24.5) -- (10,24.5) -- (10,15);
+  \draw[sl] (31,24.5) -- (40,24.5) -- (40,15);
+  \foreach \dy in {12.5,10}{\draw[sl] (10,\dy) -- (10,\dy-1);}
+  \foreach \dy in {12.5,10}{\draw[sl] (40,\dy) -- (40,\dy-1);}
+  % sapling (capability)
+  \draw[sl] (10,0) -- (10,7);
+  \fill[slacc] (10,4.5) .. controls (6,5) and (5,8) .. (5.5,9.5) .. controls (8.5,9) and (10,7) .. (10,4.5);
+  \fill[slacc] (10,3) .. controls (14,3.5) and (15,6.5) .. (14.5,8) .. controls (11.5,7.5) and (10,5.5) .. (10,3);
+  % stack of coins (rents)
+  \foreach \cy in {0,1.6,3.2,4.8}{\draw[slw] (36.5,\cy) rectangle (43.5,\cy+1.6);}
+  \draw[sl] (40,7.2) ellipse (3.5 and 0.7);
+  \rita@scdots{4/30, 8/20, 36/32, 46/22, 15/14}
+}
+
+% 07 Discussion: under a roadside awning a master shows an apprentice how to open and repair a battery pack.
+\expandafter\newcommand\csname rita@sc@learning-07\endcsname{%
+  \rita@scground
+  % awning
+  \draw[sl] (2,20) -- (25,25) -- (48,20);
+  \draw[sl] (4,0) -- (4,20.4) (46,0) -- (46,20.4);
+  \foreach \ax in {8,14,20,30,36,42}{\draw[slfaint] (\ax,{\ax<25 ? 20.9+0.217*(\ax-2) : 25-0.217*(\ax-25)}) -- (\ax,{\ax<25 ? 19.6+0.217*(\ax-2) : 23.7-0.217*(\ax-25)});}
+  % bench with a battery pack
+  \draw[sl] (15,8) -- (35,8) (16.5,8) -- (16.5,0) (33.5,8) -- (33.5,0);
+  \fill[slacc] (20,8) rectangle (29,13);
+  \draw[sl] (20,8) rectangle (29,13);
+  \draw[sl] (22,13) -- (22,14.2) (27,13) -- (27,14.2);
+  \draw[slfaint] (20,10.5) -- (29,10.5);
+  % apprentice (shorter) with a screwdriver
+  \draw[sl] (11,12.6) circle (1.6);
+  \draw[sl] (11,11) -- (11,5) (11,5) -- (9.6,0) (11,5) -- (12.4,0);
+  \draw[sl] (11,9.8) -- (16,11) -- (20.5,11.8);
+  % master (taller) pointing
+  \draw[sl] (40,16.6) circle (1.8);
+  \draw[sl] (40,14.7) -- (40,6) (40,6) -- (38.4,0) (40,6) -- (41.6,0);
+  \draw[sl] (40,13.4) -- (34,14) -- (29.8,13.6);
+  \draw[sl] (40,13.4) -- (41.5,8.5);
+  \rita@scdots{8/30, 16/32, 34/31, 44/28, 28/18}
+}
+
+% 08 Conclusion: a figure carries a block toward a half-built stair that climbs from the low ground to a plateau with a turbine.
+\expandafter\newcommand\csname rita@sc@learning-08\endcsname{%
+  \rita@scground
+  % plateau with turbine
+  \draw[slw] (37,0) -- (37,19) -- (50,19) -- (50,0);
+  \draw[sl] (43.6,19) -- (43.8,29) -- (44.2,29) -- (44.4,19);
+  \draw[sl] (44,29.5) circle (0.9);
+  \foreach \b in {80,200,320}{\draw[sl] (44,29.5) ++(\b:0.9) -- ++(\b:4.2) -- ++(\b+160:1.1) -- (44,29.5);}
+  % stair built so far, and the missing steps
+  \draw[sl] (15,0) -- (15,4) -- (19,4) -- (19,8) -- (23,8) -- (23,12) -- (27,12) -- (27,0);
+  \draw[slfaint, dash pattern=on 1.2pt off 1.4pt] (27,12) -- (27,16) -- (32,16) -- (32,19) -- (37,19);
+  % figure carrying the next block
+  \draw[sl] (7,14.6) circle (1.8);
+  \draw[sl] (7,12.7) -- (7,5.2) (7,5.2) -- (5.4,0) (7,5.2) -- (8.6,0);
+  \draw[sl] (7,11.4) -- (9.6,9.6) (7,11.4) -- (10.4,11.2);
+  \fill[slacc] (9.6,8.4) rectangle (13.6,12.4);
+  \draw[sl] (9.6,8.4) rectangle (13.6,12.4);
+  \rita@scdots{3/28, 14/24, 22/31, 30/26, 33/12}
+}
+
+% 09 Policy implications: a figure carries a certified part along the path from an informal roadside shed to a factory.
+\expandafter\newcommand\csname rita@sc@learning-09\endcsname{%
+  \rita@scground
+  % informal shed
+  \draw[sl] (1,14) -- (8,17) -- (15,14);
+  \draw[sl] (2,0) -- (2,14.4) (14,0) -- (14,14.4);
+  \draw[sl] (4,6) -- (12,6) (5,6) -- (5,0) (11,6) -- (11,0);
+  \draw[slfaint] (6,6) -- (6,8.5) -- (9.5,8.5) -- (9.5,6);
+  % factory
+  \draw[sl] (33,0) -- (33,12) -- (37,15) -- (37,12) -- (41,15) -- (41,12) -- (45,15) -- (45,12) -- (49,12) -- (49,0);
+  \draw[slw] (38,0) rectangle (44,8);
+  \draw[slfaint] (41,0) -- (41,8);
+  % path and the figure with a certified part
+  \draw[slfaint, dash pattern=on 1.2pt off 1.4pt] (15,1.4) -- (37,1.4);
+  \draw[sl] (22,14.6) circle (1.8);
+  \draw[sl] (22,12.7) -- (22,5.2) (22,5.2) -- (20.4,0) (22,5.2) -- (23.6,0);
+  \draw[sl] (22,11.4) -- (25,9.4) (22,11.4) -- (19.6,7.4);
+  \fill[slacc] (24.4,6.6) rectangle (29.6,11.2);
+  \draw[sl] (24.4,6.6) rectangle (29.6,11.2);
+  \draw[sl] (25.6,9) -- (26.6,7.9) -- (28.4,10);
+  \rita@scdots{4/28, 10/22, 22/30, 30/24, 45/26}
+}
+
+% 10 Further research: a researcher with a clipboard surveys a heap of discarded panels and batteries in a recovery yard.
+\expandafter\newcommand\csname rita@sc@learning-10\endcsname{%
+  \rita@scground
+  % researcher
+  \draw[sl] (9,15.2) circle (1.8);
+  \draw[sl] (9,13.3) -- (9,5.6) (9,5.6) -- (7.4,0) (9,5.6) -- (10.6,0);
+  \draw[sl] (9,12) -- (12.2,9.6) (9,12) -- (11.4,12.4);
+  \fill[slacc] (11.8,8) rectangle (15.4,13.2);
+  \draw[sl] (11.8,8) rectangle (15.4,13.2);
+  \draw[slfaint] (12.6,11.6) -- (14.6,11.6) (12.6,10.4) -- (14.6,10.4) (12.6,9.2) -- (14,9.2);
+  % heap of e-waste
+  \draw[slfaint] (21,0) .. controls (25,6) and (41,6) .. (48,0);
+  \draw[slw] (27,3) -- (31,16) -- (38,14.2) -- (34.4,1.6) -- cycle;
+  \draw[slfaint] (29,9.5) -- (36.2,7.9) (30.4,2.3) -- (34.5,15.1);
+  \draw[slw] (38,1.5) rectangle (45,6.5);
+  \draw[sl] (40,6.5) -- (40,7.6) (43,6.5) -- (43,7.6);
+  \draw[slw] (22,1) rectangle (27,4.5);
+  \draw[slfaint] (38,4) -- (45,4);
+  \foreach \bx in {23.5,25.5}{\draw[slw] (\bx,4.5) rectangle (\bx+1.4,8);}
+  \draw[slfaint, dash pattern=on 1.1pt off 1.4pt] (15.8,13) -- (27,17);
+  \rita@scdots{4/28, 18/30, 26/24, 40/30, 47/20}
+}
